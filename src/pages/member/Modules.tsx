@@ -3,6 +3,7 @@ import { ModuleCard, ProgressBar } from "@/components/member";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
 import { displayProductName } from "@/lib/brand";
+import { displayModuleDescription } from "@/lib/novaEstrutura";
 
 export default function Modules() {
   const {
@@ -82,7 +83,7 @@ export default function Modules() {
                   <ModuleCard
                     key={module.id}
                     title={module.title}
-                    subtitle={module.description || ""}
+                    subtitle={displayModuleDescription(module.slug, module.description)}
                     slug={module.slug}
                     progress={moduleProgress}
                     status={status}

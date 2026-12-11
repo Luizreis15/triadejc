@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Gift } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ProgressBar, ModuleCard } from "@/components/member";
 import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
 import { displayProductName } from "@/lib/brand";
+import { displayModuleDescription } from "@/lib/novaEstrutura";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -225,7 +226,7 @@ export default function Home() {
                     >
                       <ModuleCard
                         title={module.title}
-                        subtitle={module.description || ""}
+                        subtitle={displayModuleDescription(module.slug, module.description)}
                         slug={module.slug}
                         progress={moduleProgress}
                         status={status}
@@ -248,6 +249,23 @@ export default function Home() {
           </motion.section>
         ))
       )}
+
+      {/* Presente: Planner da Presença. Fica fora do progresso. */}
+      <motion.section variants={itemVariants}>
+        <Link
+          to="/membros/app/planner"
+          className="flex items-center gap-4 rounded-2xl border border-[hsl(var(--al-gold)/0.45)] bg-gradient-to-br from-[hsl(var(--al-gold)/0.12)] to-[hsl(var(--al-rust)/0.06)] p-5 transition-colors hover:border-[hsl(var(--al-gold))]"
+        >
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[hsl(var(--al-gold)/0.2)] text-[hsl(var(--al-gold-text))]">
+            <Gift className="h-6 w-6" />
+          </div>
+          <div className="flex-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--al-gold-text))]">Presente para você</p>
+            <p className="font-serif text-lg font-semibold text-foreground">Planner da Presença</p>
+          </div>
+          <ArrowRight className="h-5 w-5 text-muted-foreground" />
+        </Link>
+      </motion.section>
 
       {catalogs.length === 1 && (
         <motion.section

@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { isRetiredModule, isVisiblePdf } from "@/lib/novaEstrutura";
 import { SignedFileLink } from "@/components/member/SignedFileLink";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 
@@ -23,7 +24,7 @@ export default function Library() {
         .select("*")
         .order("order_index");
       if (error) throw error;
-      return data;
+      return data.filter((module) => !isRetiredModule(module.slug));
     },
   });
 
@@ -49,7 +50,7 @@ export default function Library() {
         .select("*, modules(title, slug)")
         .order("order_index");
       if (error) throw error;
-      return data;
+      return data.filter(isVisiblePdf);
     },
   });
 
@@ -180,8 +181,8 @@ export default function Library() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/30 transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">
-                  <FileDown className="w-5 h-5 text-red-600" />
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <FileDown className="w-5 h-5 text-primary" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-medium text-foreground truncate">{pdf.title}</h3>

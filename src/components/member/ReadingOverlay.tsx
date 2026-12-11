@@ -14,7 +14,7 @@ import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberSt
 import { useMemberTheme } from "@/components/member/MemberTheme";
 import { CelebrateBurst } from "@/components/member/CelebrateBurst";
 import { fetchRemoteCardScroll, loadCardScroll, saveReadingPlace, syncReadingPosition } from "@/lib/readingPlace";
-import { ReadingReflection } from "@/components/member/ReadingReflection";
+import { cleanContent, displayCardTitle } from "@/lib/novaEstrutura";
 import { cn } from "@/lib/utils";
 
 const SIZE_KEY = "ju.reading.size";
@@ -196,7 +196,7 @@ export function ReadingSession({ cardId, moduleSlug, onClose }: ReadingSessionPr
               {moduleTitle}
             </p>
             <h1 className="truncate font-serif text-lg font-semibold text-foreground">
-              {card.title}
+              {displayCardTitle(card.title)}
             </h1>
           </div>
           <div className="flex items-center rounded-full border border-border bg-card">
@@ -237,45 +237,27 @@ export function ReadingSession({ cardId, moduleSlug, onClose }: ReadingSessionPr
           )}
           <article className="member-reading-prose pb-10 text-foreground" style={{ fontSize }}>
             {card.content_md ? (
-              <MarkdownContent content={card.content_md} />
+              <MarkdownContent content={cleanContent(card.content_md)} />
             ) : (
               <p className="italic text-muted-foreground">
                 O conteúdo desta leitura está sendo preparado.
               </p>
             )}
           </article>
-          {card.content_md && (
-            <ReadingReflection
-              cardId={cardId}
-              cardTitle={card.title}
-              moduleSlug={moduleSlug}
-              content={card.content_md}
-            />
-          )}
         </div>
       </div>
 
       <footer className="shrink-0 border-t border-border/60 bg-background/95 px-4 py-4 backdrop-blur-lg">
         <div className="mx-auto flex max-w-lg gap-3">
-          <Button
-            variant="outline"
-            className="h-12 flex-1"
-            onClick={() => {
-              document.getElementById("reading-reflection")?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-          >
-            <PenLine className="mr-2 h-4 w-4" />
-            Escrever reflexão
-          </Button>
           {isCompleted ? (
             <Button variant="secondary" className="h-12 flex-1" disabled>
               <CheckCircle2 className="mr-2 h-4 w-4" />
-              Concluído
+              Capítulo concluído
             </Button>
           ) : (
             <Button className="member-read-cta h-12 flex-1" onClick={() => { void handleComplete(); }} disabled={markCardComplete.isPending || burst !== null}>
               <CheckCircle2 className="mr-2 h-4 w-4" />
-              Concluir
+              Concluir capítulo
             </Button>
           )}
         </div>

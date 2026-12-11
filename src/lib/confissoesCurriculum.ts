@@ -54,7 +54,7 @@ export const CONFISSOES_CURRICULUM: ConfissaoModule[] = [
     title: "Pausa",
     lessons: [
       { title: "Amada incondicionalmente", dayNumbers: [15], pdf: true },
-      { title: "Selá", dayNumbers: [16], pdf: false },
+      // A aula "Selá" (dia 16) saiu: o Momento Selá não faz mais parte da jornada.
       { title: "Sabedoria", dayNumbers: [17], pdf: false },
     ],
   },

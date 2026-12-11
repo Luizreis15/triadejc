@@ -1,14 +1,13 @@
-import { useParams, Link, useSearchParams } from "react-router-dom";
+import { useParams, Link, useSearchParams, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Play, BookOpen, PenLine, CheckCircle2, Circle, Heart, Sparkles, Lock, Calendar, ChevronDown } from "lucide-react";
+import { ArrowLeft, BookOpen, PenLine, CheckCircle2, Sparkles, Lock, ChevronRight, Feather } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { VideoPlayer, ProgressBar } from "@/components/member";
+import { ProgressBar } from "@/components/member";
 import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
 import { MarkdownPreview } from "@/components/member/MarkdownPreview";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 import { useModuleDays } from "@/hooks/useModuleDays";
@@ -17,7 +16,10 @@ import { ReadingOverlay } from "@/components/member/ReadingOverlay";
 import { toast } from "@/hooks/use-toast";
 import { useQuery as useRQQuery } from "@tanstack/react-query";
 import ProductDetail from "./ProductDetail";
-import { trackFor, trackLessonUnits, isLessonUnlocked } from "@/lib/trackCurriculum";
+import { trackFor, trackLessonUnits, isLessonDone } from "@/lib/trackCurriculum";
+import { ThemeChapterOverlay } from "@/components/member/ChapterOverlay";
+import { FinalReflectionOverlay, useFinalReflection } from "@/components/member/FinalReflection";
+import { isRetiredModule, isVisibleCard, isSelahCard, displayCardTitle, displayModuleDescription, finaleFor } from "@/lib/novaEstrutura";
 import { countModuleSteps } from "@/lib/moduleProgress";
 import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
 
@@ -43,11 +45,12 @@ export default function ModuleDetail() {
   // Refs for scroll
   const introRef = useRef<HTMLDivElement>(null);
   const readingRef = useRef<HTMLDivElement>(null);
-  const selahRef = useRef<HTMLDivElement>(null);
   const closureRef = useRef<HTMLDivElement>(null);
   const activityRef = useRef<HTMLDivElement>(null);
-  const journeyRef = useRef<HTMLDivElement>(null);
   const [readingCardId, setReadingCardId] = useState<string | null>(null);
+  const [openChapter, setOpenChapter] = useState<number | null>(null);
+  const [completingChapter, setCompletingChapter] = useState(false);
+  const [reflectionOpen, setReflectionOpen] = useState(false);
 
   useEffect(() => {
     const cardId = searchParams.get("ler");
@@ -98,7 +101,8 @@ export default function ModuleDetail() {
         .eq("module_id", module.id)
         .order("order_index");
       if (error) throw error;
-      return data as ModuleCard[];
+      // Momento Selá e leituras que saíram ficam guardados no banco, mas fora da tela.
+      return (data as ModuleCard[]).filter(isVisibleCard);
     },
     enabled: !!module?.id,
   });
@@ -107,7 +111,8 @@ export default function ModuleDetail() {
   const { isCardCompleted, markCardComplete } = useProgress(module?.id);
   
   // Use module days hook
-  const { days: moduleDays, isDayCompleted, isDayUnlocked } = useModuleDays(module?.id);
+  const { days: allModuleDays, isDayCompleted, markDayComplete } = useModuleDays(module?.id);
+  const moduleDays = allModuleDays.filter((day) => !isSelahCard({ title: day.title }));
 
   // Calculate progress based on actual completions
   // Leituras e aulas contam juntas: um módulo de aulas não fecha só com a abertura lida.
@@ -131,12 +136,54 @@ export default function ModuleDetail() {
         .sort((a, b) => a.order_index - b.order_index)[0]
     : undefined;
 
-  // Group cards by SECTION (not type)
+  // Estrutura nova: Abertura, Capítulos, Exercício, Reflexão final, Encerramento.
   const introCards = cards.filter(c => c.section === "intro");
   const readingCards = cards.filter(c => c.section === "reading");
-  const selahCards = cards.filter(c => c.section === "selah");
   const closureCards = cards.filter(c => c.section === "closure");
   const activityCards = cards.filter(c => c.section === "activity");
+
+  // Confissões de Fé: cada tema vira um capítulo, lido inteiro numa tela.
+  const track = trackFor(slug);
+  const units = track ? trackLessonUnits(track.curriculum, moduleDays) : [];
+  const chapters = track
+    ? track.curriculum
+        .map((theme) => {
+          const themeUnits = units.filter((unit) => unit.module.index === theme.index);
+          return {
+            title: theme.title,
+            lessons: themeUnits.map((unit) => ({ title: unit.lesson.title, days: unit.days })),
+            dayIds: themeUnits.flatMap((unit) => unit.days.map((day) => day.id)),
+            done: themeUnits.length > 0 && themeUnits.every((unit) => isLessonDone(unit, isDayCompleted)),
+          };
+        })
+        .filter((chapter) => chapter.lessons.length > 0)
+    : [];
+  // Fora das trilhas, dias soltos ainda abrem pela página do dia.
+  const looseDays = track ? [] : moduleDays;
+  const currentChapterIndex = chapters.findIndex((chapter) => !chapter.done);
+  const currentReadingId = readingCards.find((card) => !isCardCompleted(card.id))?.id;
+
+  const finale = finaleFor(slug);
+  const { data: reflectionEntry } = useFinalReflection(slug ?? "");
+  const reflectionSaved = !!reflectionEntry;
+
+  const completeChapter = async (index: number) => {
+    const chapter = chapters[index];
+    if (!chapter || !slug) return;
+    setCompletingChapter(true);
+    try {
+      for (const dayId of chapter.dayIds) {
+        if (!isDayCompleted(dayId)) {
+          await markDayComplete.mutateAsync({ dayId, moduleSlug: slug });
+        }
+      }
+      toast({ title: "Capítulo concluído ✨", description: "Seu progresso foi salvo." });
+    } catch {
+      toast({ title: "Erro ao salvar", description: "Tente novamente.", variant: "destructive" });
+    } finally {
+      setCompletingChapter(false);
+    }
+  };
 
   // Scroll to section helper
   const scrollToSection = (ref: React.RefObject<HTMLDivElement>) => {
@@ -160,6 +207,11 @@ export default function ModuleDetail() {
       });
     }
   };
+
+  // Caminhar com Consciência saiu da Jornada. O progresso fica guardado no banco.
+  if (isRetiredModule(slug)) {
+    return <Navigate to="/membros/app" replace />;
+  }
 
   if (moduleError) {
     return (
@@ -229,9 +281,9 @@ export default function ModuleDetail() {
         <h1 className="font-serif text-2xl font-semibold text-foreground">
           {module.title}
         </h1>
-        {module.description && (
+        {displayModuleDescription(module.slug, module.description) && (
           <p className="text-muted-foreground leading-relaxed">
-            {module.description}
+            {displayModuleDescription(module.slug, module.description)}
           </p>
         )}
         
@@ -248,10 +300,10 @@ export default function ModuleDetail() {
         </div>
       </section>
 
-      {/* SEÇÃO 1 — Começar por aqui (intro) — logo após os botões */}
+      {/* ABERTURA */}
       {introCards.length > 0 && (
         <div ref={introRef}>
-          <ContentSection title="Começar por aqui" icon={<Sparkles className="w-5 h-5 text-primary" />}>
+          <ContentSection title="Abertura" icon={<Sparkles className="w-5 h-5 text-primary" />}>
             {introCards.map((card) => (
               <ContentCard
                 key={card.id}
@@ -265,245 +317,106 @@ export default function ModuleDetail() {
         </div>
       )}
 
-      {/* JORNADA DIÁRIA — Sub-módulos colapsáveis */}
-      {moduleDays.length > 0 && (() => {
-        // Group days into sub-modules by ranges
-        const lessonMeta = new Map<string, { title: string; dayIds: string[] }>();
-        const track = trackFor(slug);
-        const units = track ? trackLessonUnits(track.curriculum, moduleDays) : [];
-        const unitIndexByDay = new Map<string, number>();
-        units.forEach((unit, index) => {
-          unitIndexByDay.set(unit.days[0].id, index);
-          lessonMeta.set(unit.days[0].id, { title: unit.lesson.title, dayIds: unit.days.map((day) => day.id) });
-        });
-        // Nas trilhas a liberação segue a ordem das aulas; fora delas, a ordem dos dias.
-        const isUnlocked = (dayId: string) => {
-          const unitIndex = unitIndexByDay.get(dayId);
-          if (unitIndex !== undefined) return isLessonUnlocked(units, unitIndex, isDayCompleted);
-          return isDayUnlocked(moduleDays.findIndex((d) => d.id === dayId));
-        };
-        const subModules = track
-          ? track.curriculum.map((mod) => {
-              const days = units.filter((unit) => unit.module.index === mod.index).map((unit) => unit.days[0]);
-              return { title: mod.title, subtitle: `${days.length} aulas`, days, isSelah: false };
-            }).filter((group) => group.days.length > 0)
-          : [
-          { title: "Presença, Entrega e Direção", subtitle: "Dias 1–5", days: moduleDays.filter(d => d.day_number >= 1 && d.day_number <= 5), isSelah: false },
-          { title: "Presença que Ilumina", subtitle: "Dias 6–10 · Luz & Influência", days: moduleDays.filter(d => d.day_number >= 6 && d.day_number <= 10), isSelah: false },
-          { title: "Vitória & Propósito", subtitle: "Dias 11–15 · Coragem para Continuar", days: moduleDays.filter(d => d.day_number >= 11 && d.day_number <= 15), isSelah: false },
-          { title: "Momento Selá", subtitle: "Checkpoint · Pausa e Revisão", days: moduleDays.filter(d => d.day_number === 16), isSelah: true },
-          { title: "Direção & Renovo", subtitle: "Dias 17–20 · Nova Fase", days: moduleDays.filter(d => d.day_number >= 17 && d.day_number <= 20), isSelah: false },
-          { title: "Paz que Transborda", subtitle: "Dias 21–25 · Coração & Relacionamentos", days: moduleDays.filter(d => d.day_number >= 21 && d.day_number <= 25), isSelah: false },
-          { title: "Valor & Continuidade", subtitle: "Dias 26–30 · Identidade Inabalável", days: moduleDays.filter(d => d.day_number >= 26 && d.day_number <= 30), isSelah: false },
-        ].filter(g => g.days.length > 0);
-
-        return (
-          <div ref={journeyRef} className="space-y-3">
-            {subModules.map((group) => {
-              // Selá: render as a single clickable card (no collapsible)
-              if (group.isSelah && group.days.length === 1) {
-                const selahDay = group.days[0];
-                const completed = isDayCompleted(selahDay.id);
-                const unlocked = isUnlocked(selahDay.id);
-
-                if (unlocked) {
-                  return (
-                    <Link
-                      key={group.title}
-                      to={`/membros/app/modulos/${slug}/dia/${selahDay.id}`}
-                      className={cn(
-                        "flex items-center justify-between p-4 rounded-2xl border transition-colors",
-                        completed
-                          ? "bg-accent/10 border-accent/35 hover:border-accent/35"
-                          : "bg-primary/5 border-primary/20 hover:border-primary/40"
-                      )}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className={cn(
-                          "w-12 h-12 rounded-xl flex items-center justify-center text-lg",
-                          completed ? "bg-accent/15 text-accent" : "bg-primary/10 text-primary"
-                        )}>
-                          {completed ? <CheckCircle2 className="w-6 h-6" /> : "✦"}
-                        </div>
-                        <div className="text-left">
-                          <div className="flex items-center gap-2">
-                            <h2 className={cn("font-serif text-lg font-semibold", completed ? "text-muted-foreground" : "text-foreground")}>
-                              {group.title}
-                            </h2>
-                            {!completed && (
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                                Checkpoint
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {completed ? "Concluído" : "Pausa e Revisão · Dia 16"}
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronDown className="w-5 h-5 text-muted-foreground -rotate-90" />
-                    </Link>
-                  );
-                }
-
-                return (
-                  <div
-                    key={group.title}
-                    className="flex items-center justify-between p-4 rounded-2xl border bg-muted/30 border-border/30 opacity-60"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center text-lg text-muted-foreground">✦</div>
-                      <div className="text-left">
-                        <div className="flex items-center gap-2">
-                          <h2 className="font-serif text-lg font-semibold text-muted-foreground">{group.title}</h2>
-                          <Lock className="w-3.5 h-3.5 text-muted-foreground" />
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-0.5">Conclua o dia anterior para avançar</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-
-              // Normal collapsible group
-              return (
-                <Collapsible key={group.title}>
-                  <CollapsibleTrigger className="w-full">
-                    <div className="flex items-center justify-between p-4 bg-card rounded-2xl border border-border/50 hover:border-primary/20 transition-colors group">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                          <Calendar className="w-6 h-6" />
-                        </div>
-                        <div className="text-left">
-                          <h2 className="font-serif text-lg font-semibold text-foreground">{group.title}</h2>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {group.days.filter((d) => {
-                              const ids = lessonMeta.get(d.id)?.dayIds ?? [d.id];
-                              return ids.every((id) => isDayCompleted(id));
-                            }).length} de {group.days.length} {track ? "aulas" : "dias concluídos"}
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronDown className="w-5 h-5 text-muted-foreground group-data-[state=open]:rotate-180 transition-transform" />
-                    </div>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <div className="space-y-2 mt-3 pl-2">
-                      {group.days.map((day) => {
-                        const relatedIds = lessonMeta.get(day.id)?.dayIds ?? [day.id];
-                        const completed = relatedIds.every((id) => isDayCompleted(id));
-                        const unlocked = isUnlocked(day.id);
-                        const lessonTitle = lessonMeta.get(day.id)?.title ?? day.title;
-                        const lessonPosition = group.days.findIndex((item) => item.id === day.id) + 1;
-                        return (
-                          <div key={day.id} className="flex items-center gap-3">
-                            <div className="flex flex-col items-center">
-                              <div className={cn(
-                                "w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold",
-                                completed
-                                  ? "bg-accent/15 text-accent"
-                                  : unlocked
-                                    ? "bg-primary/10 text-primary"
-                                    : "bg-muted text-muted-foreground"
-                              )}>
-                                {completed ? <CheckCircle2 className="w-4 h-4" /> : track ? lessonPosition : day.day_in_module}
-                              </div>
-                              {group.days.indexOf(day) < group.days.length - 1 && (
-                                <div className={cn(
-                                  "w-0.5 h-4",
-                                  completed ? "bg-accent/25" : "bg-border"
-                                )} />
-                              )}
-                            </div>
-                            {unlocked ? (
-                              <Link
-                                to={`/membros/app/modulos/${slug}/dia/${day.id}`}
-                                className={cn(
-                                  "flex-1 p-3 rounded-xl border transition-colors",
-                                  completed
-                                    ? "bg-accent/10 border-accent/35 hover:border-accent/35"
-                                    : "bg-card border-border/50 hover:border-primary/30"
-                                )}
-                              >
-                                <h3 className={cn(
-                                  "font-medium text-sm",
-                                  completed ? "text-muted-foreground" : "text-foreground"
-                                )}>
-                                  {lessonTitle}
-                                </h3>
-                                <p className="text-xs text-muted-foreground mt-0.5">
-                                  {track
-                                    ? `Aula ${lessonPosition}${completed ? " · Concluída" : ""}`
-                                    : `Dia ${day.day_number} · ${completed ? "Concluído" : "Disponível"}`}
-                                </p>
-                              </Link>
-                            ) : (
-                              <div className="flex-1 p-3 rounded-xl border bg-muted/30 border-border/30 opacity-60">
-                                <div className="flex items-center gap-2">
-                                  <h3 className="font-medium text-sm text-muted-foreground">{lessonTitle}</h3>
-                                  <Lock className="w-3.5 h-3.5 text-muted-foreground" />
-                                </div>
-                                <p className="text-xs text-muted-foreground mt-0.5">{track ? "Conclua a aula anterior para avançar" : "Conclua o dia anterior para avançar"}</p>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </CollapsibleContent>
-                </Collapsible>
-              );
-            })}
-          </div>
-        );
-      })()}
-
-      {/* SEÇÃO 2 — Leituras Principais (reading) */}
-      {readingCards.length > 0 && (
+      {/* CAPÍTULOS: leituras numeradas, ou os temas de Confissões de Fé */}
+      {(readingCards.length > 0 || chapters.length > 0 || looseDays.length > 0) && (
         <div ref={readingRef}>
-          <ContentSection title="Leituras Principais" icon={<BookOpen className="w-5 h-5 text-primary" />}>
+          <ContentSection title="Capítulos" icon={<BookOpen className="w-5 h-5 text-primary" />}>
             {readingCards.map((card) => (
               <ContentCard
                 key={card.id}
                 card={card}
                 isCompleted={isCardCompleted(card.id)}
+                isCurrent={card.id === currentReadingId}
                 onRead={() => setReadingCardId(card.id)}
               />
+            ))}
+            {chapters.map((chapter, index) => {
+              const unlocked = index === 0 || chapter.done || chapters[index - 1].done;
+              const isCurrent = index === currentChapterIndex;
+              return (
+                <ChapterRow
+                  key={chapter.title}
+                  number={index + 1}
+                  title={chapter.title}
+                  subtitle={`${chapter.lessons.length} ${chapter.lessons.length === 1 ? "leitura" : "leituras"}`}
+                  done={chapter.done}
+                  current={isCurrent}
+                  locked={!unlocked}
+                  onOpen={() => setOpenChapter(index)}
+                />
+              );
+            })}
+            {looseDays.map((day) => (
+              <Link
+                key={day.id}
+                to={`/membros/app/modulos/${slug}/dia/${day.id}`}
+                className="block p-4 rounded-xl border bg-card border-border/50 hover:border-primary/30 transition-colors"
+              >
+                <h3 className="font-medium text-foreground">{day.title}</h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {isDayCompleted(day.id) ? "Concluído" : `Dia ${day.day_number}`}
+                </p>
+              </Link>
             ))}
           </ContentSection>
         </div>
       )}
 
-      {/* SEÇÃO 3 — Momentos Selá */}
-      {selahCards.length > 0 && (
-        <div ref={selahRef}>
-          <ContentSection 
-            title="Momentos Selá" 
-            icon={<Heart className="w-5 h-5 text-primary" />}
-            className="bg-primary/5 -mx-4 px-4 py-6 rounded-2xl"
+      {/* EXERCÍCIO DO MÓDULO */}
+      {activityCards.length > 0 && (
+        <div ref={activityRef}>
+          <ContentSection
+            title={finale ? `Exercício · ${finale.exercise}` : "Exercício"}
+            icon={<PenLine className="w-5 h-5 text-accent" />}
           >
-            <p className="text-sm text-muted-foreground mb-4">
-              Selá é uma pausa para integrar. Não é leitura, é reflexão guiada.
-            </p>
-            {selahCards.map((card) => (
-              <SelahCard
+            {activityCards.map((card) => (
+              <ActivityCard
                 key={card.id}
                 card={card}
                 moduleSlug={slug!}
                 isCompleted={isCardCompleted(card.id)}
-                onRead={() => setReadingCardId(card.id)}
-                onComplete={() => handleCompleteCard(card.id)}
               />
             ))}
           </ContentSection>
         </div>
       )}
 
-      {/* SEÇÃO 4 — Encerramento do Módulo (closure) */}
+      {/* REFLEXÃO FINAL: três perguntas, uma vez, que vão para o Caderno */}
+      {finale && (
+        <ContentSection title="Reflexão final" icon={<Feather className="w-5 h-5 text-primary" />}>
+          <div className={cn(
+            "p-5 rounded-xl border space-y-3",
+            reflectionSaved ? "bg-accent/10 border-accent/35" : "bg-card border-primary/20"
+          )}>
+            <ol className="space-y-1.5 text-sm text-muted-foreground list-decimal pl-5">
+              {finale.questions.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ol>
+            <Button
+              type="button"
+              variant={reflectionSaved ? "outline" : "default"}
+              className="member-read-cta w-full"
+              onClick={() => setReflectionOpen(true)}
+            >
+              {reflectionSaved ? (
+                <><CheckCircle2 className="w-4 h-4 mr-2" />Ver minha reflexão</>
+              ) : (
+                <><PenLine className="w-4 h-4 mr-2" />Escrever minha reflexão</>
+              )}
+            </Button>
+            <p className="text-xs text-muted-foreground text-center">
+              Suas respostas ficam guardadas no seu Caderno.
+            </p>
+          </div>
+        </ContentSection>
+      )}
+
+      {/* ENCERRAMENTO */}
       {closureCards.length > 0 && (
         <div ref={closureRef}>
-          <ContentSection 
-            title="Encerramento" 
+          <ContentSection
+            title="Encerramento"
             icon={<Sparkles className="w-5 h-5 text-[hsl(var(--al-rust))]" />}
             className="bg-gradient-to-br from-[hsl(var(--al-rust)/0.06)] to-[hsl(var(--al-gold)/0.06)] -mx-4 px-4 py-6 rounded-2xl"
           >
@@ -513,22 +426,6 @@ export default function ModuleDetail() {
                 card={card}
                 isCompleted={isCardCompleted(card.id)}
                 onRead={() => setReadingCardId(card.id)}
-              />
-            ))}
-          </ContentSection>
-        </div>
-      )}
-
-      {/* SEÇÃO 5 — Atividade do Módulo */}
-      {activityCards.length > 0 && (
-        <div ref={activityRef}>
-          <ContentSection title="Atividade do Módulo" icon={<PenLine className="w-5 h-5 text-accent" />}>
-            {activityCards.map((card) => (
-              <ActivityCard 
-                key={card.id} 
-                card={card} 
-                moduleSlug={slug!}
-                isCompleted={isCardCompleted(card.id)}
               />
             ))}
           </ContentSection>
@@ -570,11 +467,35 @@ export default function ModuleDetail() {
           if (!open) setReadingCardId(null);
         }}
       />
+
+      {openChapter !== null && chapters[openChapter] && (
+        <ThemeChapterOverlay
+          open
+          onOpenChange={(open) => {
+            if (!open) setOpenChapter(null);
+          }}
+          chapterNumber={openChapter + 1}
+          themeTitle={chapters[openChapter].title}
+          lessons={chapters[openChapter].lessons}
+          declarationLabel={track?.declarationLabel ?? "Confissão de Fé"}
+          done={chapters[openChapter].done}
+          completing={completingChapter}
+          onComplete={() => void completeChapter(openChapter)}
+        />
+      )}
+
+      {finale && slug && (
+        <FinalReflectionOverlay
+          moduleSlug={slug}
+          moduleTitle={module.title}
+          questions={finale.questions}
+          open={reflectionOpen}
+          onOpenChange={setReflectionOpen}
+        />
+      )}
     </div>
   );
 }
-
-// Quick Action Button Component
 
 // Content Section Component
 function ContentSection({ 
@@ -604,18 +525,20 @@ function ContentCard({
   card,
   isCompleted,
   onRead,
-  isIntro
+  isIntro,
+  isCurrent
 }: {
   card: ModuleCard;
   isCompleted?: boolean;
   onRead: () => void;
   isIntro?: boolean;
+  isCurrent?: boolean;
 }) {
   return (
     <div className={cn(
       "p-4 rounded-xl border transition-colors",
-      isIntro && !isCompleted 
-        ? "bg-gradient-to-br from-primary/5 to-accent/5 border-primary/30" 
+      (isIntro || isCurrent) && !isCompleted
+        ? "bg-gradient-to-br from-primary/5 to-accent/5 border-primary/30"
         : "bg-card border-border/50 hover:border-primary/30"
     )}>
       <div className="flex items-center gap-3">
@@ -633,9 +556,9 @@ function ContentCard({
           <h3 className={cn(
             "font-medium",
             isCompleted ? "text-muted-foreground" : "text-foreground"
-          )}>{card.title}</h3>
+          )}>{displayCardTitle(card.title)}</h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {isCompleted ? "Concluído" : isIntro ? "Comece por aqui" : "~5 min de leitura"}
+            {isCompleted ? "Concluído" : isIntro ? "Comece por aqui" : isCurrent ? "Você está aqui" : "~5 min de leitura"}
           </p>
         </div>
         <button
@@ -645,73 +568,13 @@ function ContentCard({
             "member-read-cta px-3 py-1.5 text-xs font-medium rounded-lg",
             isCompleted
               ? "bg-muted text-muted-foreground hover:bg-muted/80"
-              : isIntro
+              : isIntro || isCurrent
                 ? "bg-primary text-primary-foreground hover:bg-primary/90"
                 : "bg-primary/10 text-primary hover:bg-primary/20"
           )}
         >
           {isCompleted ? "Reler" : "Ler"}
         </button>
-      </div>
-    </div>
-  );
-}
-
-// Selah Card Component  
-function SelahCard({
-  card,
-  moduleSlug,
-  isCompleted,
-  onRead,
-  onComplete
-}: {
-  card: ModuleCard;
-  moduleSlug: string;
-  isCompleted?: boolean;
-  onRead: () => void;
-  onComplete?: () => void;
-}) {
-  return (
-    <div className={cn(
-      "p-4 rounded-xl border space-y-3",
-      isCompleted 
-        ? "bg-accent/10 border-accent/35" 
-        : "bg-white border-primary/20"
-    )}>
-      {card.video_url && (
-        <VideoPlayer videoUrl={card.video_url} title={card.title} />
-      )}
-      <div className="flex items-start gap-2">
-        {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-        ) : (
-          <Heart className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-        )}
-        <h3 className={cn(
-          "font-serif font-medium",
-          isCompleted ? "text-muted-foreground" : "text-foreground"
-        )}>{card.title}</h3>
-      </div>
-      {card.content_md && (
-        <MarkdownPreview content={card.content_md} lineClamp={3} />
-      )}
-      <div className="flex gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="member-read-cta flex-1 border-primary/20 hover:bg-primary/5"
-          onClick={onRead}
-        >
-          <BookOpen className="w-4 h-4 mr-2" />
-          Ver reflexão
-        </Button>
-        {!isCompleted && (
-          <Button size="sm" variant="ghost" onClick={onComplete} className="text-primary hover:bg-primary/10">
-            <Circle className="w-4 h-4 mr-1" />
-            Concluir
-          </Button>
-        )}
       </div>
     </div>
   );
@@ -732,7 +595,7 @@ function ClosureCard({
       "p-5 rounded-xl border space-y-4",
       isCompleted 
         ? "bg-accent/10 border-accent/35" 
-        : "bg-white border-[hsl(var(--al-rust)/0.3)]"
+        : "bg-card border-[hsl(var(--al-rust)/0.3)]"
     )}>
       <div className="flex items-start gap-2">
         {isCompleted ? (
@@ -755,7 +618,7 @@ function ClosureCard({
           type="button"
           variant={isCompleted ? "outline" : "default"}
           size="sm"
-          className={cn("member-read-cta w-full", !isCompleted && "bg-amber-600 hover:bg-amber-700")}
+          className={cn("member-read-cta w-full", !isCompleted && "bg-[hsl(var(--al-rust))] text-white hover:bg-[hsl(var(--al-rust-2))]")}
           onClick={onRead}
         >
           <BookOpen className="w-4 h-4 mr-2" />
@@ -825,5 +688,71 @@ function ActivityCard({
         </p>
       )}
     </div>
+  );
+}
+
+// Linha de capítulo (Confissões de Fé)
+function ChapterRow({
+  number,
+  title,
+  subtitle,
+  done,
+  current,
+  locked,
+  onOpen,
+}: {
+  number: number;
+  title: string;
+  subtitle: string;
+  done: boolean;
+  current: boolean;
+  locked: boolean;
+  onOpen: () => void;
+}) {
+  if (locked) {
+    return (
+      <div className="flex items-center gap-3 p-4 rounded-xl border bg-muted/30 border-border/30 opacity-60">
+        <div className="w-10 h-10 rounded-lg bg-muted text-muted-foreground flex items-center justify-center text-sm font-semibold">
+          {number}
+        </div>
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <h3 className="font-medium text-muted-foreground">Capítulo {number} · {title}</h3>
+            <Lock className="w-3.5 h-3.5 text-muted-foreground" />
+          </div>
+          <p className="text-xs text-muted-foreground mt-0.5">Conclua o capítulo anterior para abrir</p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={cn(
+        "w-full flex items-center gap-3 p-4 rounded-xl border text-left transition-colors",
+        done
+          ? "bg-accent/10 border-accent/35"
+          : current
+            ? "bg-gradient-to-br from-primary/5 to-accent/5 border-primary/30"
+            : "bg-card border-border/50 hover:border-primary/30"
+      )}
+    >
+      <div className={cn(
+        "w-10 h-10 rounded-lg flex items-center justify-center text-sm font-semibold",
+        done ? "bg-accent/15 text-accent" : "bg-primary/10 text-primary"
+      )}>
+        {done ? <CheckCircle2 className="w-5 h-5" /> : number}
+      </div>
+      <div className="flex-1">
+        <h3 className={cn("font-medium", done ? "text-muted-foreground" : "text-foreground")}>
+          Capítulo {number} · {title}
+        </h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          {done ? "Concluído" : current ? `Você está aqui · ${subtitle}` : subtitle}
+        </p>
+      </div>
+      <ChevronRight className="w-5 h-5 text-muted-foreground" />
+    </button>
   );
 }

@@ -4,6 +4,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { useAuth } from "./useAuth";
 import { useDayCompletions } from "./useModuleDays";
 import { countModuleSteps } from "@/lib/moduleProgress";
+import { isRetiredModule, isVisibleCard } from "@/lib/novaEstrutura";
 
 export type CatalogModule = Tables<"modules">;
 export type ModuleStatus = "not_started" | "in_progress" | "completed";
@@ -75,7 +76,8 @@ export function useEntitledCatalog() {
         .in("product_id", productIds)
         .order("order_index");
       if (error) throw error;
-      return data ?? [];
+      // O Caminhar com Consciência saiu da plataforma; o progresso dele segue guardado no banco.
+      return (data ?? []).filter((module) => !isRetiredModule(module.slug));
     },
   });
 
@@ -102,11 +104,11 @@ export function useEntitledCatalog() {
       if (moduleIds.length === 0) return [];
       const { data, error } = await supabase
         .from("module_cards")
-        .select("id, module_id, title, order_index")
+        .select("id, module_id, title, section, order_index")
         .in("module_id", moduleIds)
         .order("order_index");
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []).filter(isVisibleCard);
     },
   });
 

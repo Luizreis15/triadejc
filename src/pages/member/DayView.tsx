@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, Navigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, Sparkles, PenLine, Save, CheckCircle2, ChevronRight, FileDown, Heart, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,6 +14,7 @@ import { SignedFileLink } from "@/components/member/SignedFileLink";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { useState, useEffect } from "react";
 import { CONFISSOES_SLUG } from "@/lib/confissoesCurriculum";
+import { cleanContent, isRetiredModule, isSelahCard } from "@/lib/novaEstrutura";
 import { findTrackLesson, nextTrackLesson, trackFor, trackLessonUnits, isLessonUnlocked } from "@/lib/trackCurriculum";
 
 export default function DayView() {
@@ -50,7 +51,8 @@ export default function DayView() {
   const [q3, setQ3] = useState("");
   const [saving, setSaving] = useState(false);
   const track = trackFor(slug);
-  const isSelah = slug === CONFISSOES_SLUG && day?.day_number === 16;
+  // O Momento Selá saiu da jornada; quem chega pelo link antigo volta ao módulo.
+  const isSelah = (slug === CONFISSOES_SLUG && day?.day_number === 16) || (!!day && isSelahCard({ title: day.title }));
   const queryClient = useQueryClient();
 
   // Favorite confession
@@ -249,7 +251,8 @@ export default function DayView() {
   const pdfDay = placement?.lesson.pdf ? lessonDays[0] : placement ? null : day;
   const pdfHref = pdfDay?.pdf_url ?? null;
   const hasNextLesson = track && placement ? Boolean(nextTrackLesson(track.curriculum, day.day_number)) : Boolean(nextDay);
-  const hasQuestions = Boolean(day.exercise_q1 || day.exercise_q2 || day.exercise_q3);
+  // As perguntas por dia saíram: cada módulo tem uma reflexão final só, no fim.
+  const hasQuestions = false;
 
   // A trava vale também para quem chega pelo link direto, não só na lista.
   const units = track ? trackLessonUnits(track.curriculum, days) : [];
@@ -257,6 +260,13 @@ export default function DayView() {
   const unlocked = track && unitIndex >= 0
     ? isLessonUnlocked(units, unitIndex, isDayCompleted)
     : isDayUnlocked(dayIndex);
+
+  if (isRetiredModule(slug)) {
+    return <Navigate to="/membros/app" replace />;
+  }
+  if (isSelah) {
+    return <Navigate to={`/membros/app/modulos/${slug}`} replace />;
+  }
 
   if (!unlocked) {
     return (
@@ -289,18 +299,6 @@ export default function DayView() {
         <ArrowLeft className="w-4 h-4" />
         <span className="text-sm">Voltar ao módulo</span>
       </Link>
-
-      {/* Selá Checkpoint Banner */}
-      {isSelah && (
-        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 text-center space-y-1">
-          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
-            ✦ Checkpoint
-          </span>
-          <p className="text-sm text-foreground font-medium">
-            Pausa do meio da jornada — revise e consolide antes de avançar.
-          </p>
-        </div>
-      )}
 
       {/* Video */}
       {day.top_video_url && (
@@ -340,7 +338,7 @@ export default function DayView() {
             </div>
           )}
           <div className="bg-card rounded-2xl border border-border/50 p-5 space-y-0">
-            {part.message_text.split("\n").map((line, i) => (
+            {cleanContent(part.message_text).split("\n").map((line, i) => (
               <p key={i} className={cn(
                 "text-foreground leading-relaxed",
                 line.trim() === "" ? "h-4" : ""
@@ -374,52 +372,6 @@ export default function DayView() {
           <p className="text-foreground italic leading-relaxed font-serif">
             "{day.confession_text}"
           </p>
-        </section>
-      )}
-
-      {/* Exercises */}
-      {(day.exercise_q1 || day.exercise_q2 || day.exercise_q3) && (
-        <section className="bg-card rounded-2xl border border-border/50 p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <PenLine className="w-5 h-5 text-primary" />
-            <h2 className="font-serif font-semibold text-foreground">Escreva:</h2>
-          </div>
-
-          {day.exercise_q1 && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">{day.exercise_q1}</p>
-              <Textarea
-                value={q1}
-                onChange={(e) => setQ1(e.target.value)}
-                placeholder="Escreva sua resposta aqui..."
-                className="min-h-[100px] bg-background border-border/50 focus:border-primary/30 resize-none"
-              />
-            </div>
-          )}
-
-          {day.exercise_q2 && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">{day.exercise_q2}</p>
-              <Textarea
-                value={q2}
-                onChange={(e) => setQ2(e.target.value)}
-                placeholder="Escreva sua resposta aqui..."
-                className="min-h-[100px] bg-background border-border/50 focus:border-primary/30 resize-none"
-              />
-            </div>
-          )}
-
-          {day.exercise_q3 && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">{day.exercise_q3}</p>
-              <Textarea
-                value={q3}
-                onChange={(e) => setQ3(e.target.value)}
-                placeholder="Escreva sua resposta aqui..."
-                className="min-h-[100px] bg-background border-border/50 focus:border-primary/30 resize-none"
-              />
-            </div>
-          )}
         </section>
       )}
 
@@ -459,7 +411,7 @@ export default function DayView() {
             className="w-full bg-primary hover:bg-primary/90"
           >
             <CheckCircle2 className="w-4 h-4 mr-2" />
-            {completing ? "Concluindo..." : isSelah ? "Concluir Selá e avançar" : placement ? "Concluir aula" : "Concluir dia"}
+            {completing ? "Concluindo..." : isSelah ? "Concluir aula" : placement ? "Concluir aula" : "Concluir dia"}
           </Button>
         )}
 
@@ -476,7 +428,7 @@ export default function DayView() {
 
         {!hasNextLesson && isCompleted && (
           <div className="text-center py-4 bg-accent/15 rounded-xl border border-accent/35">
-            <p className="font-serif font-semibold text-green-800">🎉 Módulo concluído!</p>
+            <p className="font-serif font-semibold text-foreground">🎉 Módulo concluído!</p>
             <p className="text-sm text-accent mt-1">{placement ? "Parabéns por completar todas as aulas." : "Parabéns por completar todos os dias."}</p>
           </div>
         )}
