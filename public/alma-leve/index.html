@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Alma Leve · página de vendas</title>
+<meta name="claude:search" content="Prévia de uma página de vendas para um programa digital cristão de três módulos com um planner de presente. Tem topo com foto grande, perguntas de dor, cards dos módulos, passo a passo, quadro de oferta com garantia e perguntas frequentes. Visual em azul profundo, marfim e ouro, botões em pílula com brilho, cards arredondados e transições ao rolar. Também chamada de landing page ou página de captura de vendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e firme, uma mentora cristã falando com uma mulher cansada, sem açúcar.
+   IDEA: um caderno de capa azul com fios de ouro que vai se abrindo, módulo por módulo.
+   PICTURE: a Jordana grande no canto superior direito do topo, fotos sempre limpas, sem texto sobre o rosto.
+   COLOUR and TYPE: azul profundo, marfim, ouro em detalhe, ferrugem só na ação. Fraunces só em títulos curtos; todo o resto em Manrope.
+   LAYOUT: faixas que alternam azul e marfim, painéis arredondados, cards com profundidade e movimento ao rolar. */
+:root{color-scheme:light;
+ --mar:#1b2a47;--mar7:#2b3b5a;--mar5:#3e5070;--mar9:#142038;--tin:#1a2747;
+ --mfm:#f4efe6;--mfm2:#ebe3d5;--lin:#ddd3c2;
+ --our:#b8893a;--ourt:#7a561a;--ourc:#e2bd6e;
+ --fer:#b44e22;--fer2:#c65f2c;--ferh:#9c4019;
+ --ink:#232a3a;--mut:#4f4a43;--ond:#efe9de;--ondm:#cdd3df;
+ --disp:"Fraunces",Georgia,serif;--sans:Manrope,system-ui,sans-serif;
+ --r:24px;--rs:16px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--mfm);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-x:none}
+.pg{position:relative;width:100%;overflow:hidden}
+@supports (overflow:clip){.pg{overflow-x:clip;overflow-y:visible}}
+img{display:block;max-width:100%}
+h1,h2{font-family:var(--disp);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance;font-optical-sizing:auto}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--ourc)}
+h2{font-size:clamp(31px,4.2vw,50px);color:var(--mar)}
+h3{font-family:var(--sans);font-weight:800;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,9vw,124px) 0;position:relative}
+.dark{background:var(--mar);color:var(--ond)}
+.dark h2,.dark h3{color:#fff}
+.dark p,.dark li{color:var(--ond)}
+.sand{background:var(--mfm2)}
+.lead{font-size:clamp(17.5px,1.5vw,19.5px);line-height:1.6;color:var(--mut)}
+.dark .lead{color:var(--ondm)}
+.note{font-size:14px;color:var(--mut)}.dark .note{color:var(--ondm)}
+
+/* rótulo */
+.kick{display:inline-flex;align-items:center;gap:9px;font:800 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ourt);background:rgba(184,137,58,.14);border:1px solid rgba(184,137,58,.28);padding:9px 15px;border-radius:999px;margin-bottom:20px}
+.kick:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--our);box-shadow:0 0 0 0 rgba(184,137,58,.6);animation:ping 2.6s infinite}
+.dark .kick{color:var(--ourc);background:rgba(226,189,110,.1);border-color:rgba(226,189,110,.32)}
+.dark .kick:before{background:var(--ourc)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(226,189,110,.55)}70%{box-shadow:0 0 0 9px rgba(226,189,110,0)}100%{box-shadow:0 0 0 0 rgba(226,189,110,0)}}
+
+/* botões */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:8px 10px 8px 28px;border:0;border-radius:999px;cursor:pointer;
+ background:linear-gradient(135deg,var(--fer2) 0%,var(--fer) 48%,var(--ferh) 100%);color:#fff;font:800 16.5px/1 var(--sans);letter-spacing:.01em;text-decoration:none;
+ box-shadow:0 18px 34px -16px rgba(180,78,34,.9),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.12);
+ transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .3s}
+.btn:after{content:"";position:absolute;inset:-40% auto -40% -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);z-index:-1;animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.btn .ar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);transition:transform .35s var(--ease),background .3s}
+.btn .ar svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 26px 44px -18px rgba(180,78,34,.95),inset 0 1px 0 rgba(255,255,255,.3);filter:saturate(1.08)}
+.btn:hover .ar{transform:translateX(4px) rotate(-8deg);background:rgba(255,255,255,.28)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.1s}
+.btn.plain{padding:8px 26px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ourc);outline-offset:4px}
+.under{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--mut)}
+.under:before{content:"";width:16px;height:16px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8893a' stroke-width='2'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+.dark .under{color:var(--ondm)}
+.under b{color:var(--tin)}.dark .under b{color:#fff}
+
+/* barra de progresso e nav */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--our),var(--ourc));z-index:60}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,backdrop-filter .35s;background:linear-gradient(180deg,rgba(20,32,56,.7),rgba(20,32,56,0))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav.on{background:rgba(27,42,71,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px rgba(0,0,0,.7)}
+.wm{font:800 13px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff;text-decoration:none}
+.wm:after{content:"";display:block;width:28px;height:2px;border-radius:2px;background:var(--ourc);margin-top:7px}
+.nav .btn{min-height:44px;padding:6px 6px 6px 18px;font-size:14px;gap:10px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
+.nav .btn .ar{width:32px;height:32px}
+.nav.on .btn{opacity:1;transform:none;pointer-events:auto}
+
+/* topo */
+.hero{background:radial-gradient(120% 90% at 0% 100%,#22355a 0%,var(--mar) 45%,var(--mar9) 100%);color:#fff;position:relative;overflow:hidden;min-height:min(100svh,900px);display:flex;align-items:center;padding:110px 0 120px}
+.hero .glow{position:absolute;width:46vw;height:46vw;right:22vw;top:6vw;border-radius:50%;background:radial-gradient(closest-side,rgba(226,189,110,.2),rgba(226,189,110,0));animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
+.hero .jd{position:absolute;top:0;right:0;width:min(47vw,740px);height:min(92%,820px);margin:0;border-bottom-left-radius:min(22vw,300px);overflow:hidden;box-shadow:-30px 40px 80px -40px rgba(0,0,0,.75)}
+.hero .jd img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:zoom 10s var(--ease) both}
+.hero .jd:after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(20,32,56,0) 55%,rgba(20,32,56,.35) 100%);pointer-events:none}
+.hero .arc{position:absolute;top:0;right:0;width:min(47vw,740px);height:min(92%,820px);border-bottom-left-radius:min(22vw,300px);border:1.5px solid rgba(226,189,110,.55);border-top:0;border-right:0;transform:translate(-22px,22px);pointer-events:none}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .copy{max-width:min(560px,48%)}
+.hero h1{font-size:clamp(42px,5.2vw,70px);line-height:1.04;color:#fff;margin:0 0 22px}
+.hero .sub{font-size:clamp(18px,1.55vw,21px);line-height:1.55;color:var(--ond);max-width:470px;margin:0 0 36px}
+
+/* faixa que corre */
+.marq{position:relative;z-index:3;margin-top:-34px;background:linear-gradient(90deg,#c99a48,var(--ourc),#c99a48);color:var(--mar9);overflow:hidden;white-space:nowrap;padding:15px 0;transform:rotate(-1.6deg) scale(1.02);box-shadow:0 18px 30px -18px rgba(20,32,56,.6)}
+.marq div{display:inline-flex;animation:run 34s linear infinite}
+.marq span{font:800 clamp(14px,1.4vw,17px)/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.marq span:after{content:"✦";font-size:13px;opacity:.65}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* cards base */
+.lift{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s}
+.lift:hover{transform:translateY(-8px);box-shadow:0 34px 50px -30px rgba(27,42,71,.45)}
+
+/* dores */
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.pain{background:#fff;border:1px solid var(--lin);border-radius:var(--r);padding:28px 24px;box-shadow:0 14px 30px -26px rgba(27,42,71,.4)}
+.pain:hover{border-color:var(--our)}
+.pain .q{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--mar),var(--mar7));color:var(--ourc);font:600 30px/1 var(--disp);padding-top:12px;margin-bottom:18px}
+.pain p{font-size:18px;font-weight:700;line-height:1.45;margin:0;color:var(--mar)}
+.turn{margin-top:22px;border-radius:calc(var(--r) + 6px);background:linear-gradient(120deg,var(--mar) 0%,var(--mar7) 100%);color:var(--ond);padding:clamp(30px,4.4vw,54px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.turn:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(226,189,110,.3)}
+.turn h2{font-size:clamp(28px,3.2vw,40px);color:#fff}
+.turn p{margin:0;font-size:18px;color:var(--ond);position:relative;z-index:1}
+
+/* o que é */
+.panel{background:linear-gradient(140deg,var(--mar) 0%,#24365a 100%);color:var(--ond);border-radius:36px;padding:clamp(34px,5.5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,70px);align-items:center;position:relative;overflow:hidden;box-shadow:0 50px 80px -60px rgba(27,42,71,.9)}
+.panel:before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,189,110,.16),transparent)}
+.panel h2{color:#fff;position:relative}
+.panel .txt{font-size:clamp(17.5px,1.5vw,19.5px);line-height:1.7;color:var(--ond);margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.facts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--rs);padding:18px 16px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ond);transition:background .3s,transform .4s var(--ease)}
+.facts div:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.facts b{display:block;font:800 34px/1 var(--sans);color:var(--ourc);margin-bottom:8px}
+
+/* módulos */
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;perspective:1200px}
+.mod{position:relative;border-radius:var(--r);padding:34px 28px 30px;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d}
+.mod .n{position:absolute;right:20px;top:14px;font:600 96px/1 var(--disp);opacity:.13}
+.mod .tg{align-self:flex-start;font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;margin-bottom:18px}
+.mod h3{font-size:24px;margin-bottom:6px}
+.mod .sub{font-weight:700;font-size:16.5px;margin-bottom:14px}
+.mod p{font-size:16.5px;line-height:1.6}
+.mod ul{list-style:none;padding:18px 0 0;margin:auto 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.mod li{font-size:15.5px;font-weight:600;padding:6px 0 6px 30px;position:relative}
+.mod li:before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:rgba(226,189,110,.18) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2bd6e' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.m1{background:linear-gradient(160deg,var(--mar) 0%,#22355a 100%);color:var(--ond)}
+.m2{background:linear-gradient(160deg,var(--mar7) 0%,#35486b 100%);color:var(--ond)}
+.m1 h3,.m2 h3{color:#fff}.m1 p,.m1 li,.m2 p,.m2 li{color:var(--ond)}
+.m1 .sub,.m2 .sub{color:var(--ourc)}
+.m1 .tg,.m2 .tg{color:var(--ourc);background:rgba(226,189,110,.12);border:1px solid rgba(226,189,110,.3)}
+.m3{background:#fff;color:var(--ink);border:1px solid var(--lin)}
+.m3 h3{color:var(--mar)}.m3 .sub{color:var(--ourt)}.m3 .tg{color:var(--ourt);background:rgba(184,137,58,.12);border:1px solid rgba(184,137,58,.3)}
+.m3 ul{border-color:var(--lin)}
+.m3 li:before{background-color:rgba(184,137,58,.15);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a561a' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.gift{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;border-radius:var(--r);background:linear-gradient(#fffaf0,#f6ead2) padding-box,linear-gradient(120deg,var(--ourc),var(--our),#f1d9a3) border-box;border:1.5px solid transparent;padding:26px 30px}
+.gift .ic{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--mar),var(--mar7));display:grid;place-items:center;color:var(--ourc);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.gift .ic svg{width:30px;height:30px}
+.gift h3{color:var(--mar);margin-bottom:4px}
+.gift p{margin:0;font-size:16.5px;color:var(--mut)}
+.gift .tag{font:800 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--fer2),var(--ferh));padding:10px 16px;border-radius:999px;white-space:nowrap}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.extra div{background:#fff;border:1px solid var(--lin);border-radius:var(--r);padding:24px 28px}
+.extra h3{color:var(--mar);margin-bottom:6px}
+.extra p{margin:0;font-size:16.5px;color:var(--mut)}
+
+/* o caminho */
+.road .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,6vw,84px);align-items:center}
+.pic{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 70px -40px rgba(0,0,0,.8)}
+.pic img{width:100%;height:115%;object-fit:cover;object-position:50% 20%;will-change:transform}
+.pic-wrap{position:relative}
+.pic-wrap:before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:32px;border:1.5px solid rgba(226,189,110,.5)}
+.moves{display:grid;gap:14px;margin-top:34px;counter-reset:mv}
+.move{counter-increment:mv;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--rs);padding:20px 22px;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.move:hover{transform:translateX(8px);background:rgba(255,255,255,.09);border-color:rgba(226,189,110,.5)}
+.move:before{content:counter(mv);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ourc),var(--our));color:var(--mar9);font:800 19px/1 var(--sans)}
+.move h3{color:#fff;font-size:20px;margin-bottom:2px}
+.move p{margin:0;font-size:16px;color:var(--ond)}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;counter-reset:s;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:51px;border-top:2px dashed rgba(184,137,58,.45)}
+.step{counter-increment:s;position:relative;padding:28px 24px;background:#fff;border:1px solid var(--lin);border-radius:var(--r)}
+.step:before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--mar),var(--mar7));color:var(--ourc);font:800 19px/1 var(--sans);margin-bottom:18px;box-shadow:0 0 0 6px #fff,0 10px 20px -8px rgba(27,42,71,.6)}
+.step h3{color:var(--mar);margin-bottom:6px}
+.step p{margin:0;font-size:16px;color:var(--mut)}
+
+/* por dentro */
+.inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.phone{width:min(100%,330px);margin:0 auto;border:10px solid #33456a;border-radius:42px;background:var(--mfm);overflow:hidden;box-shadow:0 50px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.ph-top{background:var(--mar);color:var(--ond);padding:22px 20px 18px}
+.ph-top .wm{font-size:10px}
+.ph-top h4{font:800 18px/1.3 var(--sans);margin:14px 0 4px;color:#fff}
+.ph-top small{color:var(--ondm);font-size:12.5px}
+.ph-cont{margin-top:14px;background:linear-gradient(135deg,var(--fer2),var(--ferh));color:#fff;font-size:13px;font-weight:800;padding:12px 14px;border-radius:999px;text-align:center}
+.ph-list{padding:12px 14px 18px}
+.ph-item{background:#fff;border:1px solid var(--lin);border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.ph-item b{font-weight:800;font-size:14.5px;color:var(--mar);display:block}
+.ph-item span{font-size:12px;color:var(--mut)}
+.bar{height:6px;background:var(--mfm2);margin-top:8px;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--our),var(--ourc));width:0;transition:width 1.6s var(--ease);border-radius:6px}
+.inside.seen .bar i{width:var(--w)}
+.ph-item.g{border-color:var(--our);background:#fbf3e2}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.ticks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:var(--rs);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:16.5px;line-height:1.5}
+.ticks li:before{content:"";width:26px;height:26px;border-radius:50%;background:rgba(226,189,110,.16) no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2bd6e' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.ticks b{color:#fff}
+
+/* vídeo */
+.video{margin-top:44px;aspect-ratio:16/9;max-width:920px;border-radius:30px;overflow:hidden;background:radial-gradient(80% 90% at 30% 20%,#2f4268,var(--mar) 70%);display:grid;place-items:center;text-align:center;color:var(--ond);position:relative;box-shadow:0 50px 70px -50px rgba(27,42,71,.9)}
+.video .pl{position:relative;width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--fer2),var(--ferh));display:grid;place-items:center;margin:0 auto 18px;transition:transform .35s var(--ease);box-shadow:0 18px 30px -12px rgba(180,78,34,.9)}
+.video .pl:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(226,189,110,.55);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.video:hover .pl{transform:scale(1.08)}
+.video .pl svg{width:30px;height:30px;margin-left:5px;color:#fff}
+.video p{margin:0;color:var(--ondm);font-size:15.5px;padding:0 20px}
+
+/* para quem */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:46px}
+.who>div{padding:34px 32px;border-radius:var(--r)}
+.who .yes{background:linear-gradient(150deg,var(--mar),#24365a);color:var(--ond)}
+.who .no{background:#fff;border:1px solid var(--lin)}
+.who h3{margin-bottom:16px;font-size:22px}
+.who .yes h3{color:#fff}.who .no h3{color:var(--mar)}
+.who ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.who li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 0;font-size:16.5px;line-height:1.5}
+.who .no li{color:var(--ink)}
+.who li:before{content:"";width:24px;height:24px;border-radius:50%;margin-top:1px;background:rgba(226,189,110,.16) no-repeat center/13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2bd6e' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.who .no li:before{background-color:rgba(180,78,34,.1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b44e22' stroke-width='3'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+
+/* sobre */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.frame{position:relative;width:min(100%,460px)}
+.frame:before{content:"";position:absolute;inset:-20px 20px 20px -20px;border-radius:32px;border:1.5px solid var(--our)}
+.frame .ph{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;box-shadow:0 40px 60px -40px rgba(27,42,71,.7)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s var(--ease)}
+.frame:hover img{transform:scale(1.04)}
+.role{display:inline-block;font-size:15px;font-weight:700;color:var(--ourt);background:rgba(184,137,58,.12);padding:8px 14px;border-radius:12px;margin:10px 0 22px}
+.about p{color:var(--ink)}
+
+/* depoimentos */
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.tests div{border:1.5px dashed rgba(226,189,110,.45);border-radius:var(--r);padding:30px 26px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.03)}
+.tests .qq{font:600 60px/.5 var(--disp);color:var(--ourc)}
+.tests p{margin:0;font-size:15.5px;color:var(--ondm)}
+
+/* oferta */
+.offer{background:radial-gradient(70% 60% at 25% 40%,#fff6e6,var(--mfm) 70%)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.card{background:linear-gradient(160deg,var(--mar) 0%,#22355a 100%);color:var(--ond);border-radius:34px;padding:clamp(30px,4vw,48px);box-shadow:0 60px 90px -50px rgba(27,42,71,.95),0 0 0 1px rgba(226,189,110,.25);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,189,110,.22),transparent)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card .wm{font-size:11px}
+.card .best{font:800 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mar9);background:var(--ourc);padding:8px 12px;border-radius:999px}
+.card h2{font-size:clamp(34px,3.8vw,46px);margin:22px 0 18px;color:#fff}
+.card ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:2px}
+.card li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:9px 0;font-size:16px;line-height:1.45;color:var(--ond)}
+.card li:before{content:"";width:22px;height:22px;border-radius:50%;margin-top:1px;background:rgba(226,189,110,.16) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e2bd6e' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+.card li b{color:#fff}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px;position:relative}
+.price s{color:var(--ondm);font-size:18px;font-weight:600}
+.price strong{font:800 clamp(56px,6vw,74px)/1 var(--sans);letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.pay{font-size:15px;color:var(--ondm);margin-bottom:24px}
+.pend{display:inline-block;border:1px dashed var(--ourc);color:var(--ourc);padding:3px 9px;font-size:13px;font-weight:700;border-radius:8px;margin-left:4px}
+.card .btn{width:100%}
+.card .under{justify-content:center}
+.seal{display:flex;gap:24px;align-items:center;background:#fff;border:1px solid var(--lin);border-radius:var(--r);padding:24px 26px;margin-top:28px}
+.seal .s{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;background:conic-gradient(from 200deg,var(--our),var(--ourc),var(--our));position:relative;animation:spin 18s linear infinite}
+.seal .s>div{animation:spin 18s linear infinite reverse;display:grid;place-items:center;width:94px;height:94px;border-radius:50%;background:var(--mar)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal .s b{display:block;font:800 40px/.9 var(--sans)}
+.seal .s span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ourc)}
+.seal p{margin:0;font-size:16.5px;color:var(--ink)}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.faq-list{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--lin);border-radius:18px;transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:var(--our);box-shadow:0 20px 34px -28px rgba(27,42,71,.5)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 20px;font-weight:700;font-size:17px;line-height:1.35;color:var(--mar);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mfm2);position:relative;transition:transform .35s var(--ease),background .3s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--mar);transform:translate(-50%,-50%)}
+.faq summary i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--ease)}
+.faq details[open] summary i{background:var(--mar);transform:rotate(180deg)}
+.faq details[open] summary i:before{background:var(--ourc)}
+.faq details[open] summary i:after{transform:translate(-50%,-50%) rotate(0);background:var(--ourc)}
+.faq .a{padding:0 20px 20px;font-size:16.5px;color:var(--mut)}
+.care{margin-top:26px;border-radius:var(--rs);background:#fff;border:1px solid var(--lin);border-left:4px solid var(--our);padding:18px 22px;font-size:16px;color:var(--ink)}
+.care b{color:var(--mar)}
+
+/* final */
+.final{overflow:hidden;background:radial-gradient(90% 80% at 100% 0%,#2a3d62,var(--mar) 55%,var(--mar9))}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,72px);align-items:center}
+.final h2{font-size:clamp(36px,5vw,58px);margin-bottom:20px}
+.final .ph{aspect-ratio:4/5;overflow:hidden;max-width:420px;justify-self:end;width:100%;border-radius:32px 32px 32px 140px;box-shadow:0 50px 70px -40px rgba(0,0,0,.8)}
+.final .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+
+footer{background:var(--mar9);color:var(--ondm);padding:46px 0 120px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+footer button{background:none;border:0;color:var(--ond);font:700 14.5px var(--sans);cursor:pointer;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+
+/* barra fixa no celular */
+.sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;background:rgba(20,32,56,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:10px 10px 10px 18px;display:none;align-items:center;gap:14px;transform:translateY(140%);transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.sticky.on{transform:none}
+.sticky div{color:var(--ondm);font-size:12.5px;line-height:1.3;font-weight:600}
+.sticky b{font:800 21px/1.1 var(--sans);color:#fff;display:block}
+.sticky .btn{flex:1;min-height:50px;padding:6px 6px 6px 18px;font-size:15px;gap:8px}
+.sticky .btn .ar{width:36px;height:36px}
+
+/* aviso da prévia */
+dialog{border:0;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--mfm);color:var(--ink);border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(20,32,56,.65);backdrop-filter:blur(4px)}
+dialog div{padding:32px 28px 26px}
+dialog h3{color:var(--mar);margin-bottom:10px;font-size:22px}
+dialog .btn{margin-top:10px;min-height:48px}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform 1s var(--ease)}
+.rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.s{transform:scale(.94)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.rv.in.lift,.rv.in.move{transition:opacity .9s ease,transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s,background .3s;transition-delay:0s}
+.rv.in.lift:hover{transform:translateY(-8px)}
+.rv.in.move:hover{transform:translateX(8px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.pic img{transform:none!important}}
+
+@media(max-width:980px){
+ .pains,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps:before{display:none}
+ .mods{grid-template-columns:minmax(0,1fr)}
+ .tests{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+ .hero{display:block;min-height:100svh;padding:0 0 70px}
+ .hero .glow{width:90vw;height:90vw;right:-10vw;top:10vw}
+ .hero .jd,.hero .arc{position:relative;width:88%;height:47svh;min-height:300px;margin-left:auto;border-bottom-left-radius:150px}
+ .hero .arc{position:absolute;top:0;right:0;transform:translate(-14px,14px)}
+ .hero .jd img{object-position:50% 20%}
+ .hero .jd:after{background:linear-gradient(180deg,rgba(20,32,56,.45) 0,rgba(20,32,56,0) 22%,rgba(20,32,56,0) 70%,rgba(20,32,56,.55) 100%)}
+ .hero .wrap{margin-top:26px}
+ .hero .copy{max-width:none}
+ .hero h1{font-size:clamp(31px,8.4vw,42px);margin-bottom:14px}
+ .hero .sub{font-size:17px;margin-bottom:24px}
+ .hero .btn{width:100%}
+ .panel,.inside .wrap,.about .wrap,.offer .wrap,.faq .wrap,.final .wrap,.turn,.road .wrap{grid-template-columns:minmax(0,1fr)}
+ .panel{border-radius:28px}
+ .pic-wrap{margin-right:22px}
+ .frame{justify-self:center;margin:0 0 0 20px}
+ .final .ph{justify-self:center}
+ .who,.extra{grid-template-columns:minmax(0,1fr)}
+ .gift{grid-template-columns:auto minmax(0,1fr)}.gift .tag{grid-column:1/-1;justify-self:start}
+ .sticky{display:flex}
+ .marq{margin-top:-24px;transform:rotate(-1.6deg)}
+ .rv.l,.rv.r{transform:translateY(30px)}
+ .rv.l.in,.rv.r.in{transform:none}
+ .pic-wrap:before,.frame:before{display:none}
+ .hero .arc{display:none}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .pains,.steps,.facts{grid-template-columns:minmax(0,1fr)}
+ .facts div{display:flex;align-items:center;gap:14px}.facts b{margin:0;font-size:30px;min-width:28px}
+ .seal{flex-direction:column;align-items:flex-start}
+ .mod .n{font-size:76px}
+ .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="wm" href="#topo">Jordana Cantarelli</a>
+  <a class="btn" href="#oferta">Quero o Alma Leve <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></header>
+
+<div class="pg">
+<section class="hero" id="topo">
+  <div class="glow"></div>
+  <figure class="jd"><img src="img/colete-oliva-mao.jpg" alt="Jordana Cantarelli sorrindo, com a mão no queixo"></figure>
+  <div class="arc" aria-hidden="true"></div>
+  <div class="wrap"><div class="copy">
+    <h1 class="rv">Solte o que pesa por dentro e viva a sua fé com <em>leveza</em>.</h1>
+    <p class="sub rv d1">Um caminho guiado com Jordana Cantarelli para você reconhecer o que te prende e voltar a respirar.</p>
+    <div class="rv d2">
+      <a class="btn" href="#oferta">Quero o Alma Leve <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <span class="under" style="color:var(--ondm)"><b style="color:#fff">R$ 97</b> · garantia de 7 dias</span>
+    </div>
+  </div></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Reconhecer</span><span>Declarar</span><span>Respirar</span><span>Fé com leveza</span><span>Reconhecer</span><span>Declarar</span><span>Respirar</span><span>Fé com leveza</span>
+  <span>Reconhecer</span><span>Declarar</span><span>Respirar</span><span>Fé com leveza</span><span>Reconhecer</span><span>Declarar</span><span>Respirar</span><span>Fé com leveza</span>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="kick rv">Talvez seja com você</div>
+  <h2 class="rv d1">Você se reconhece em alguma destas frases?</h2>
+  <div class="pains" id="pains"></div>
+  <div class="turn rv s">
+    <h2>Não é falta de fé. <em>É falta de clareza por dentro.</em></h2>
+    <p>Muitas mulheres amam a Deus com sinceridade e, ainda assim, não sabem o que fazer com o que sentem. Clareza se aprende, um passo de cada vez. É esse o caminho que o Alma Leve faz com você.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="panel rv s">
+    <div>
+      <div class="kick" style="color:var(--ourc);background:rgba(226,189,110,.1);border-color:rgba(226,189,110,.32)">O que é</div>
+      <h2>Um caminho curto, guiado e que cabe na sua rotina.</h2>
+    </div>
+    <div style="position:relative">
+      <p class="txt">O Alma Leve é um programa digital em três módulos. Cada módulo tem capítulos curtos, um exercício prático e uma reflexão final. Você recebe o acesso assim que a compra é aprovada e avança no seu tempo.</p>
+      <div class="facts">
+        <div><b>3</b>módulos em capítulos curtos</div>
+        <div><b>3</b>exercícios práticos</div>
+        <div><b>1</b>planner de presente</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sand" id="conteudo"><div class="wrap">
+  <div class="kick rv">O que você recebe</div>
+  <h2 class="rv d1">Três módulos, uma mesma direção.</h2>
+  <p class="lead rv d2" style="max-width:700px;margin-top:18px">Todos seguem a mesma ordem: abertura, capítulos, exercício, reflexão final e encerramento. Assim você sempre sabe onde está e o que vem depois.</p>
+  <div class="mods" id="mods"></div>
+  <div class="gift rv">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg></div>
+    <div><h3>Planner Presença</h3><p>Trinta páginas em PDF para você levar a prática para o seu dia a dia depois dos módulos.</p></div>
+    <span class="tag">De presente</span>
+  </div>
+  <div class="extra">
+    <div class="rv lift"><h3>Seu Caderno</h3><p>Tudo o que você escreve nos exercícios e nas reflexões fica guardado por módulo, para reler e editar quando quiser.</p></div>
+    <div class="rv d1 lift"><h3>Devocional de 7 dias</h3><p>Uma semana de leituras curtas para começar o dia com a Palavra, dentro do próprio Caderno.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark road" id="foto"><div class="wrap">
+  <div class="pic-wrap rv l"><div class="pic"><img id="pimg" src="img/blazer-marinho-sorriso.jpg" alt="Jordana Cantarelli sorrindo, de blazer azul" loading="lazy"></div></div>
+  <div>
+    <div class="kick rv">O caminho</div>
+    <h2 class="rv d1">Três passos para você ficar leve por dentro.</h2>
+    <div class="moves">
+      <div class="move rv d1"><div><h3>Reconhecer</h3><p>Enxergar o que te prende. Módulo Cadeias Invisíveis.</p></div></div>
+      <div class="move rv d2"><div><h3>Declarar</h3><p>Trocar a mentira pela verdade. Módulo Confissões de Fé.</p></div></div>
+      <div class="move rv d3"><div><h3>Respirar</h3><p>Soltar o peso e descansar. Módulo Respira, Alma.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="kick rv">Como funciona</div>
+  <h2 class="rv d1">Do pagamento ao primeiro capítulo em poucos minutos.</h2>
+  <div class="steps">
+    <div class="step lift rv"><h3>Você garante o seu acesso</h3><p>Pagamento seguro pela Kiwify.</p></div>
+    <div class="step lift rv d1"><h3>Recebe o acesso no e-mail</h3><p>Assim que a compra é aprovada.</p></div>
+    <div class="step lift rv d2"><h3>Lê um capítulo por vez</h3><p>Cada capítulo tem a sua tela e um botão para marcar como concluído.</p></div>
+    <div class="step lift rv d3"><h3>Escreve e guarda</h3><p>Exercícios e reflexões ficam no seu Caderno para você voltar quando quiser.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark inside" id="dentro"><div class="wrap">
+  <div class="rv s">
+    <div class="phone" aria-label="Ilustração da tela inicial da área de membros">
+      <div class="ph-top"><div class="wm">Jordana Cantarelli</div><h4>Olá, que bom ter você aqui</h4><small>Você concluiu 4 capítulos</small><div class="ph-cont">Continuar de onde parei</div></div>
+      <div class="ph-list">
+        <div class="ph-item"><b>Cadeias Invisíveis</b><span>6 capítulos · exercício · reflexão</span><div class="bar"><i style="--w:66%"></i></div></div>
+        <div class="ph-item"><b>Confissões de Fé</b><span>8 capítulos · exercício · reflexão</span><div class="bar"><i style="--w:0%"></i></div></div>
+        <div class="ph-item"><b>Respira, Alma</b><span>capítulos · exercício · reflexão</span><div class="bar"><i style="--w:0%"></i></div></div>
+        <div class="ph-item g"><b>Planner Presença</b><span>Presente · PDF para baixar</span></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="kick rv">Por dentro</div>
+    <h2 class="rv d1">Feito para você não se perder no caminho.</h2>
+    <ul class="ticks">
+      <li class="rv d1"><span><b>Um botão Continuar</b> que te leva direto ao capítulo onde você parou.</span></li>
+      <li class="rv d2"><span><b>Capítulos curtos</b>, cada um com o seu versículo escrito por extenso.</span></li>
+      <li class="rv d2"><span><b>Funciona no celular</b> e no computador, com o mesmo acesso.</span></li>
+      <li class="rv d3"><span><b>Seu progresso fica salvo</b>, sem pressa e sem prazo para terminar.</span></li>
+    </ul>
+    <p class="note rv" style="margin-top:18px">Ilustração da área de membros. As telas reais entram quando a nova área estiver pronta.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="kick rv">Uma palavra da Jordana</div>
+  <h2 class="rv d1">Antes de começar, um recado para você.</h2>
+  <div class="video rv s"><div><div class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></div><p>Espaço para o vídeo curto de boas-vindas da Jordana.</p></div></div>
+</div></section>
+
+<section class="band sand"><div class="wrap">
+  <div class="kick rv">Para quem é</div>
+  <h2 class="rv d1">Para mulheres que querem cuidar da fé e do que sentem.</h2>
+  <div class="who">
+    <div class="yes rv l lift"><h3>É para você se</h3><ul>
+      <li>Você ama a Deus, mas sente a mente cansada e cheia.</li>
+      <li>Quer entender o que sente, sem culpa e sem julgamento.</li>
+      <li>Precisa de algo prático, em pequenos passos, que caiba no seu dia.</li>
+      <li>Deseja viver a fé com mais presença e menos tensão.</li>
+    </ul></div>
+    <div class="no rv r lift"><h3>Não é para você se</h3><ul>
+      <li>Procura algo que substitua terapia ou tratamento médico.</li>
+      <li>Espera uma mudança instantânea, sem reservar tempo para você.</li>
+      <li>Não se sente à vontade com um caminho que une fé e emoções.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band about" id="jordana"><div class="wrap">
+  <div class="frame rv l">
+    <div class="ph"><img src="img/blazer-marinho-serio.jpg" alt="Jordana Cantarelli de blazer azul, sentada, com a mão no queixo" loading="lazy"></div>
+  </div>
+  <div>
+    <div class="kick rv">Quem caminha com você</div>
+    <h2 class="rv d1">Jordana Cantarelli</h2>
+    <div class="role rv d1">Pastora e Psicanalista Clínica, mentora de mulheres há mais de 10 anos</div>
+    <p class="lead rv d2" style="color:var(--ink)">Jordana une fé, escuta e cuidado com as emoções para ajudar mulheres que amam a Deus a organizar o que sentem por dentro.</p>
+    <p class="rv d2">O Alma Leve nasceu do que ela ouve todos os dias: mulheres sinceras na fé, cansadas por dentro, que não precisam de mais cobrança, e sim de direção. Aqui ela conduz você com firmeza e carinho, um capítulo de cada vez.</p>
+    <p class="note rv d3">Apresentação provisória: a versão final é a que a Jordana escolher, igual na página e dentro do programa.</p>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="kick rv">Quem já passou por aqui</div>
+  <h2 class="rv d1">Depoimentos de alunas</h2>
+  <div class="tests">
+    <div class="rv"><span class="qq">“</span><p>Espaço para um depoimento real de aluna, com autorização dela.</p></div>
+    <div class="rv d1"><span class="qq">“</span><p>Espaço para um depoimento real de aluna, com autorização dela.</p></div>
+    <div class="rv d2"><span class="qq">“</span><p>Espaço para um depoimento real de aluna, com autorização dela.</p></div>
+  </div>
+</div></section>
+
+<section class="band offer" id="oferta"><div class="wrap">
+  <div class="card rv s">
+    <div class="top"><div class="wm">Jordana Cantarelli</div><span class="best">Acesso completo</span></div>
+    <h2>Alma Leve</h2>
+    <ul>
+      <li><span><b>Cadeias Invisíveis</b>, com o exercício Carta às Mentiras</span></li>
+      <li><span><b>Confissões de Fé</b>, oito capítulos com versículos por extenso</span></li>
+      <li><span><b>Respira, Alma</b>, com o Ritual de Soltura</span></li>
+      <li><span><b>Caderno</b> com as suas reflexões e o devocional de 7 dias</span></li>
+      <li><span><b>Planner Presença</b> de presente, em PDF</span></li>
+      <li><span><b>Acesso imediato e vitalício</b>, no celular e no computador</span></li>
+    </ul>
+    <div class="price"><s>de R$ 197</s><strong>R$ 97</strong></div>
+    <div class="pay">Pagamento único pela Kiwify. Parcelamento <span class="pend">a confirmar</span></div>
+    <button class="btn js-buy" type="button">Quero o Alma Leve <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <span class="under"><b>R$ 97</b> · garantia de 7 dias</span>
+  </div>
+  <div>
+    <div class="kick rv">Garantia</div>
+    <h2 class="rv d1">Você tem 7 dias para conhecer sem risco.</h2>
+    <div class="seal rv d2">
+      <div class="s"><div><div><b>7</b><span>dias</span></div></div></div>
+      <p>Se em até 7 dias o Alma Leve não for o que você esperava, você pede o reembolso e recebe 100% do valor de volta.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sand faq" id="duvidas"><div class="wrap">
+  <div>
+    <div class="kick rv">Dúvidas frequentes</div>
+    <h2 class="rv d1">Tudo o que você precisa saber antes de começar.</h2>
+    <div class="care rv d2"><b>Um cuidado importante:</b> o Alma Leve não substitui acompanhamento psicológico ou médico. Se você estiver passando por um momento difícil, procure também um profissional de saúde.</div>
+  </div>
+  <div class="faq-list" id="faq"></div>
+</div></section>
+
+<section class="band dark final"><div class="wrap">
+  <div>
+    <div class="kick rv">Comece hoje</div>
+    <h2 class="rv d1">Você não precisa carregar tudo <em>sozinha</em>.</h2>
+    <p class="lead rv d2" style="color:var(--ond);max-width:520px;margin-bottom:30px">Três módulos, um planner de presente e a Jordana caminhando com você, no seu ritmo.</p>
+    <div class="rv d3"><a class="btn" href="#oferta">Quero o Alma Leve <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><span class="under"><b>R$ 97</b> · garantia de 7 dias</span></div>
+  </div>
+  <div class="ph rv r"><img src="img/colete-oliva.jpg" alt="Jordana Cantarelli sorrindo, de colete verde e camisa branca" loading="lazy"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="wm" href="#topo">Jordana Cantarelli</a>
+  <nav><button type="button" data-doc="priv">Política de Privacidade</button><button type="button" data-doc="term">Termos de Uso</button><span>info@jordanacantarelli.com.br</span></nav>
+  <span>© 2026 Jordana Cantarelli</span>
+</div></footer>
+</div>
+
+<div class="sticky" id="sticky"><div><b>R$ 97</b>garantia de 7 dias</div><a class="btn" href="#oferta">Quero o Alma Leve <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+
+<dialog id="dlg"><div><h3 id="dlgT"></h3><p id="dlgP"></p><button class="btn plain" type="button" id="dlgX">Entendi</button></div></dialog>
+
+<script>
+{
+const pains=["Minha mente não para, nem quando eu oro.","Penso demais e, quando vejo, perdi a paz.","Me sinto culpada por não conseguir ficar tranquila.","Quero viver a fé com mais presença e menos tensão."];
+document.getElementById('pains').innerHTML=pains.map((t,i)=>`<div class="pain lift rv d${i%4}"><span class="q">“</span><p>${t}</p></div>`).join('');
+
+const mods=[
+ {c:'m1',n:'1',t:'Cadeias Invisíveis',s:'Para enxergar o que te prende.',p:'Você identifica as mentiras e os padrões que pesam por dentro, entende de onde vieram e decide o que fazer com eles. O módulo termina com o capítulo Liberdade com Propósito.',l:['Capítulos curtos e numerados','Exercício: Carta às Mentiras','Reflexão final com três perguntas']},
+ {c:'m2',n:'2',t:'Confissões de Fé',s:'Para trocar a mentira pela verdade.',p:'Oito capítulos, cada um aberto por um versículo escrito por extenso, para você declarar em voz alta o que Deus diz sobre você.',l:['8 capítulos com versículo','Exercício: Declarações de Verdade','Reflexão final com três perguntas']},
+ {c:'m3',n:'3',t:'Respira, Alma',s:'Para soltar o peso e descansar.',p:'Começa com uma carta para você, mulher amada, e te conduz a respirar com calma e soltar, passo a passo, o que ficou pesado.',l:['Boas-vindas: Mulher amada','Exercício: Ritual de Soltura','Reflexão final com três perguntas']}
+];
+document.getElementById('mods').innerHTML=mods.map((m,i)=>`<article class="mod tilt ${m.c} rv d${i}"><span class="n">${m.n}</span><div class="tg">Módulo ${m.n}</div><h3>${m.t}</h3><div class="sub">${m.s}</div><p>${m.p}</p><ul>${m.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const faq=[
+ ['Para quem é o Alma Leve?','Para mulheres que amam a Deus e querem viver a fé com mais clareza emocional, menos sobrecarga e mais presença no dia a dia.'],
+ ['Preciso ter algum conhecimento antes?','Não. O programa foi pensado para qualquer mulher, em linguagem simples e com um passo de cada vez.'],
+ ['É um conteúdo religioso ou psicológico?','Os dois caminham juntos. O Alma Leve une a fé cristã ao cuidado com as emoções, de forma prática e acolhedora, sem extremos.'],
+ ['O que exatamente eu recebo?','Três módulos em capítulos (Cadeias Invisíveis, Confissões de Fé e Respira, Alma), um exercício e uma reflexão em cada módulo, o Caderno com o devocional de 7 dias e o Planner Presença de presente, em PDF.'],
+ ['Como recebo o acesso?','Assim que o pagamento é aprovado, você recebe no e-mail o acesso à área de membros.'],
+ ['Por quanto tempo tenho acesso?','O acesso é vitalício. Você avança no seu tempo e pode voltar aos capítulos sempre que quiser.'],
+ ['Consigo fazer pelo celular?','Sim. A área de membros funciona no celular e no computador, com o mesmo acesso, e o seu progresso fica salvo.'],
+ ['Quais são as formas de pagamento?','O pagamento é feito com segurança pela Kiwify. As formas de pagamento e o número de parcelas aparecem na tela de compra.'],
+ ['Como funciona a garantia e o reembolso?','Você tem 7 dias a partir da compra. Se não for o que esperava, peça o reembolso pela Kiwify ou pelo e-mail info@jordanacantarelli.com.br e receba 100% do valor de volta.'],
+ ['Como falo com o suporte?','Pelo e-mail info@jordanacantarelli.com.br. A equipe responde dúvidas de acesso, pagamento e conteúdo.'],
+ ['O Alma Leve substitui terapia?','Não. O programa não substitui acompanhamento psicológico ou médico. Ele pode caminhar junto com o cuidado de um profissional.']
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details class="rv${i%2?' d1':''}"${i===0?' open':''}><summary>${q}<i aria-hidden="true"></i></summary><div class="a">${a}</div></details>`).join('');
+
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('seen');io2.unobserve(e.target)}}},{threshold:.3});
+io2.observe(document.getElementById('dentro'));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('nav'),sticky=document.getElementById('sticky'),prog=document.getElementById('prog'),pimg=document.getElementById('pimg'),foto=document.getElementById('foto'),oferta=document.getElementById('oferta');
+const onScroll=()=>{
+ const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ nav.classList.toggle('on',y>60);
+ prog.style.transform=`scaleX(${h>0?y/h:0})`;
+ const r=oferta.getBoundingClientRect();
+ sticky.classList.toggle('on',y>innerHeight*.7&&!(r.top<innerHeight&&r.bottom>0));
+ if(!reduce){const f=foto.getBoundingClientRect();if(f.bottom>0&&f.top<innerHeight){pimg.style.transform=`translateY(${(f.top/innerHeight)*-50}px)`}}
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+ document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transition='transform .15s';c.style.transform=`translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`;c.style.boxShadow='0 40px 60px -36px rgba(27,42,71,.65)'});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s';c.style.transform='';c.style.boxShadow=''});
+ });
+}
+
+const dlg=document.getElementById('dlg'),T=document.getElementById('dlgT'),P=document.getElementById('dlgP');
+const show=(t,p)=>{T.textContent=t;P.textContent=p;if(dlg.showModal)dlg.showModal()};
+document.querySelectorAll('.js-buy').forEach(b=>b.addEventListener('click',()=>show('Prévia da página','Na versão publicada, este botão abre a compra do Alma Leve na Kiwify.')));
+const docs={priv:['Política de Privacidade','O texto entra aqui assim que tivermos os dados do responsável pela venda. O link também vai na tela de compra.'],term:['Termos de Uso','O texto entra aqui com a regra da garantia de 7 dias e o caminho do reembolso.']};
+document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>show(...docs[b.dataset.doc])));
+document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
+}
+</script>
+</body>
+</html>
