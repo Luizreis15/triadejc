@@ -1,13 +1,16 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
 import { useReadingResume } from "@/hooks/useReadingResume";
 import { Button } from "@/components/ui/button";
-import { VideoPlayer, ProgressBar, ModuleCard } from "@/components/member";
+import { ProgressBar, ModuleCard } from "@/components/member";
+import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
+import { displayProductName } from "@/lib/brand";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -24,8 +27,27 @@ const itemVariants = {
   },
 };
 
+const WELCOME_HIDDEN_KEY = "alma-leve:boas-vindas-escondida";
+
+function readWelcomeHidden() {
+  try {
+    return window.localStorage.getItem(WELCOME_HIDDEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function Home() {
   const { user } = useAuth();
+  const [welcomeHidden, setWelcomeHidden] = useState(readWelcomeHidden);
+  const hideWelcome = () => {
+    setWelcomeHidden(true);
+    try {
+      window.localStorage.setItem(WELCOME_HIDDEN_KEY, "1");
+    } catch {
+      // Sem localStorage o card só some nesta visita.
+    }
+  };
   const {
     catalogs,
     completedModules,
@@ -51,7 +73,9 @@ export default function Home() {
   });
 
   const welcomeTitle =
-    catalogs.length === 1 ? `Bem-vinda à ${catalogs[0].product.name}` : "Bem-vinda";
+    catalogs.length === 1 ? `Bem-vinda à ${displayProductName(catalogs[0].product.name)}` : "Bem-vinda";
+  // Com tudo concluído, o Início mostra o aviso de jornada concluída no lugar do "Continuar".
+  const journeyDone = totalModules > 0 && overallProgress >= 100;
   const currentModule = catalogs.length === 1 ? catalogs[0].current : undefined;
   const resume = useReadingResume();
   const resumeOwned = resume
@@ -95,10 +119,12 @@ export default function Home() {
       initial="hidden"
       animate="visible"
     >
-      {/* Welcome Video */}
-      <motion.section className="space-y-4" variants={itemVariants}>
-        <VideoPlayer title="Boas-vindas" className="shadow-lg" />
-      </motion.section>
+      {/* Aula de boas-vindas da Jordana: a aluna pode esconder */}
+      {!welcomeHidden && (
+        <motion.div variants={itemVariants}>
+          <WelcomeLessonCard onDismiss={hideWelcome} />
+        </motion.div>
+      )}
 
       {/* Welcome Text */}
       <motion.section className="text-center space-y-3" variants={itemVariants}>
@@ -112,7 +138,29 @@ export default function Home() {
         </p>
       </motion.section>
 
-      {(resumeOwned && resume) || currentModule ? (
+      {journeyDone ? (
+        <motion.section variants={itemVariants}>
+          <Link
+            to="/membros/app/conclusao"
+            className="al-welcome block p-5"
+          >
+            <span className="al-welcome-badge">
+              <Sparkles className="h-3 w-3" />
+              Jornada concluída
+            </span>
+            <h2 className="mt-3 font-serif text-xl font-semibold text-[hsl(39_35%_95%)]">
+              Você chegou ao fim desta jornada
+            </h2>
+            <p className="mt-1 text-sm text-[hsl(220_22%_82%)]">
+              Todos os módulos estão concluídos. Veja o seu fechamento e volte a qualquer capítulo quando quiser.
+            </p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[hsl(41_67%_72%)]">
+              Ver meu fechamento
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </motion.section>
+      ) : (resumeOwned && resume) || currentModule ? (
         <motion.section variants={itemVariants}>
           <Link
             to={
@@ -153,7 +201,7 @@ export default function Home() {
           <motion.section key={catalog.product.id} className="space-y-4" variants={itemVariants}>
             <div className="flex items-end justify-between gap-3">
               <h2 className="font-serif text-lg font-semibold text-foreground">
-                {catalogs.length === 1 ? "Jornada Diária" : catalog.product.name}
+                {catalogs.length === 1 ? "Seus módulos" : displayProductName(catalog.product.name)}
               </h2>
               {catalogs.length > 1 && (
                 <span className="text-sm font-serif text-primary">{catalog.percent}%</span>
@@ -163,10 +211,10 @@ export default function Home() {
               {catalog.modules.length === 0 ? (
                 <MemberEmptyState
                   title="Produto ainda sem módulos"
-                  body={`${catalog.product.name} já está na sua conta. O conteúdo aparece aqui quando for publicado.`}
+                  body={`${displayProductName(catalog.product.name)} já está na sua conta. O conteúdo aparece aqui quando for publicado.`}
                 />
               ) : (
-                catalog.modules.slice(0, 3).map((module, i) => {
+                catalog.modules.map((module, i) => {
                   const { progress: moduleProgress, status } = getModuleProgress(module.id);
                   return (
                     <motion.div
@@ -189,15 +237,10 @@ export default function Home() {
                 })
               )}
             </div>
-            {catalog.modules.length > 3 && (
-              <Link to="/membros/app/modulos">
-                <Button variant="ghost" className="w-full text-muted-foreground">Ver todos os módulos</Button>
-              </Link>
-            )}
-            {catalogs.length > 1 && catalog.current && (
+            {catalogs.length > 1 && catalog.current && catalog.percent < 100 && (
               <Link to={`/membros/app/modulos/${catalog.current.slug}`}>
                 <Button className="w-full h-12 rounded-xl text-base font-medium gap-2">
-                  Continuar {catalog.product.name}
+                  Continuar {displayProductName(catalog.product.name)}
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
@@ -229,16 +272,6 @@ export default function Home() {
         </motion.section>
       )}
 
-      {catalogs.length === 1 && currentModule && (
-        <motion.div variants={itemVariants}>
-          <Link to={`/membros/app/modulos/${currentModule.slug}`}>
-            <Button className="w-full h-14 rounded-xl text-base font-medium gap-2">
-              Continuar de onde parei
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-          </Link>
-        </motion.div>
-      )}
     </motion.div>
   );
 }

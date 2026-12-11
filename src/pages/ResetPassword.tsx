@@ -6,7 +6,8 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { z } from "zod";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import jordanaLogin from "@/assets/alma-leve/jordana-login.jpg";
+import { BRAND_NAME } from "@/lib/brand";
 import { ArrowLeft } from "lucide-react";
 
 const emailSchema = z.string().email("Digite um e-mail válido");
@@ -153,30 +154,23 @@ export default function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0E2D2] flex flex-col">
-      
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <img 
-            src={logoJornadaUnica} 
-            alt="Jornada Única" 
-            className="h-24 md:h-32 mx-auto mb-4"
-          />
-        </motion.div>
+    <div className="member-shell al-auth">
+      <aside className="al-auth-photo">
+        <img src={jordanaLogin} alt="Jordana Cantarelli sorrindo" />
+      </aside>
 
+      <div className="al-auth-panel">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-sm"
         >
-          <div className="bg-card/80 backdrop-blur-sm rounded-2xl p-6 shadow-card border border-border">
-            <h2 className="text-xl font-serif font-semibold text-center mb-2 text-[#253244]">
+          <div className="al-auth-card">
+            <p className="al-wordmark mb-3 text-center text-2xl text-foreground">
+              Alma <em>Leve</em>
+            </p>
+            <h2 className="text-xl font-serif font-semibold text-center mb-2 text-foreground">
               {isUpdateMode ? "Defina sua nova senha" : "Redefinir senha"}
             </h2>
             <p className="text-sm text-muted-foreground text-center mb-6">
@@ -212,7 +206,7 @@ export default function ResetPassword() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-[#253244] mb-2"
+                      className="block text-sm font-medium text-foreground mb-2"
                     >
                       E-mail
                     </label>
@@ -250,7 +244,7 @@ export default function ResetPassword() {
                 <div>
                   <label
                     htmlFor="newPassword"
-                    className="block text-sm font-medium text-[#253244] mb-2"
+                    className="block text-sm font-medium text-foreground mb-2"
                   >
                     Nova senha
                   </label>
@@ -269,7 +263,7 @@ export default function ResetPassword() {
                 <div>
                   <label
                     htmlFor="confirmPassword"
-                    className="block text-sm font-medium text-[#253244] mb-2"
+                    className="block text-sm font-medium text-foreground mb-2"
                   >
                     Confirmar nova senha
                   </label>
@@ -315,18 +309,11 @@ export default function ResetPassword() {
             </div>
           </div>
         </motion.div>
-      </div>
 
-      <motion.footer
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="py-6 text-center"
-      >
-        <p className="text-xs text-[#682A0C]">
-          © 2026 Jordana Cantarelli · Jornada Única
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          © 2026 Jordana Cantarelli · {BRAND_NAME}
         </p>
-      </motion.footer>
+      </div>
     </div>
   );
 }

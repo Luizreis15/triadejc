@@ -1,12 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, BookOpen, PenLine, Library, User } from "lucide-react";
+import { Home, PenLine, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { icon: Home, label: "Início", path: "/membros/app" },
-  { icon: BookOpen, label: "Módulos", path: "/membros/app/modulos" },
   { icon: PenLine, label: "Caderno", path: "/membros/app/caderno" },
-  { icon: Library, label: "Biblioteca", path: "/membros/app/biblioteca" },
   { icon: User, label: "Perfil", path: "/membros/app/perfil" },
 ];
 
@@ -15,7 +13,12 @@ export function BottomNav() {
 
   const isActive = (path: string) => {
     if (path === "/membros/app") {
-      return location.pathname === path;
+      // Os módulos abrem a partir do Início, então o Início fica marcado dentro deles.
+      return (
+        location.pathname === path ||
+        location.pathname.startsWith("/membros/app/modulos") ||
+        location.pathname.startsWith("/membros/app/conclusao")
+      );
     }
     return location.pathname.startsWith(path);
   };
@@ -32,7 +35,7 @@ export function BottomNav() {
               key={item.path}
               to={item.path}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-xl transition-all duration-300 min-w-[60px]",
+                "flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-xl transition-all duration-300 min-w-[84px]",
                 active 
                   ? "text-primary" 
                   : "text-muted-foreground hover:text-foreground"
@@ -48,7 +51,7 @@ export function BottomNav() {
                 )}
               </div>
               <span className={cn(
-                "text-[10px] font-medium transition-all duration-300",
+                "text-[11px] font-semibold transition-all duration-300",
                 active ? "opacity-100" : "opacity-70"
               )}>
                 {item.label}

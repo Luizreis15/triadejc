@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { User, LogOut, Mail, Calendar, BookOpen, PenLine, ExternalLink, Heart } from "lucide-react";
+import { User, LogOut, Mail, Calendar, BookOpen, PenLine, ExternalLink, Heart, FileText, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { BRAND_NAME, displayProductName } from "@/lib/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
@@ -124,7 +126,7 @@ export default function Profile() {
         ) : catalogs.length === 1 ? (
           <div className="bg-card rounded-2xl p-5 shadow-sm border border-border/50">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-muted-foreground">{catalogs[0].product.name}</span>
+              <span className="text-sm text-muted-foreground">{displayProductName(catalogs[0].product.name)}</span>
               <span className="text-xl font-serif font-semibold text-primary">{overallProgress}%</span>
             </div>
             <ProgressBar value={overallProgress} size="lg" />
@@ -136,7 +138,7 @@ export default function Profile() {
           catalogs.map((catalog) => (
             <div key={catalog.product.id} className="bg-card rounded-2xl p-5 shadow-sm border border-border/50">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-muted-foreground">{catalog.product.name}</span>
+                <span className="text-sm text-muted-foreground">{displayProductName(catalog.product.name)}</span>
                 <span className="text-xl font-serif font-semibold text-primary">{catalog.percent}%</span>
               </div>
               <ProgressBar value={catalog.percent} size="lg" />
@@ -167,6 +169,21 @@ export default function Profile() {
       {/* Quick Actions */}
       <section className="space-y-3">
         <h2 className="font-serif font-semibold text-foreground">Atalhos</h2>
+
+        {/* A aba Biblioteca saiu do menu; os PDFs seguem aqui até cada módulo ter o seu. */}
+        <Link
+          to="/membros/app/biblioteca"
+          className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/30 transition-colors"
+        >
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+            <FileText className="w-5 h-5 text-primary" />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-medium text-foreground">Materiais em PDF</h3>
+            <p className="text-xs text-muted-foreground">Os arquivos para baixar e imprimir</p>
+          </div>
+          <ChevronRight className="w-4 h-4 text-muted-foreground" />
+        </Link>
         
         <a
           href={supportWhatsAppUrl ?? "/contato"}
@@ -174,8 +191,8 @@ export default function Profile() {
           rel="noopener noreferrer"
           className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/30 transition-colors"
         >
-          <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-            <Heart className="w-5 h-5 text-green-600" />
+          <div className="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center">
+            <Heart className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
             <h3 className="font-medium text-foreground">Suporte</h3>
@@ -191,7 +208,7 @@ export default function Profile() {
       <section className="pt-4">
         <Button 
           variant="outline" 
-          className="w-full h-12 text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
+          className="w-full h-12 text-destructive hover:text-destructive hover:bg-destructive/5 border-destructive/30"
           onClick={handleLogout}
         >
           <LogOut className="w-4 h-4 mr-2" />
@@ -201,8 +218,8 @@ export default function Profile() {
 
       {/* Footer */}
       <footer className="text-center text-xs text-muted-foreground pt-4 pb-8">
-        <p>Jornada Única • Jordana Cantarelli</p>
-        <p className="mt-1">Feito com ❤️ para você</p>
+        <p>{BRAND_NAME} • Jordana Cantarelli</p>
+        <p className="mt-1">Feito com carinho para você</p>
       </footer>
     </div>
   );

@@ -314,7 +314,7 @@ export default function DayView() {
         </p>
         <h1 className="font-serif text-2xl font-semibold text-foreground">{placement ? placement.lesson.title : day.title}</h1>
         {isCompleted && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 bg-green-100 px-2.5 py-1 rounded-full">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent bg-accent/15 px-2.5 py-1 rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Concluído
           </div>
@@ -475,9 +475,9 @@ export default function DayView() {
         )}
 
         {!hasNextLesson && isCompleted && (
-          <div className="text-center py-4 bg-green-50 rounded-xl border border-green-200">
+          <div className="text-center py-4 bg-accent/15 rounded-xl border border-accent/35">
             <p className="font-serif font-semibold text-green-800">🎉 Módulo concluído!</p>
-            <p className="text-sm text-green-700 mt-1">{placement ? "Parabéns por completar todas as aulas." : "Parabéns por completar todos os dias."}</p>
+            <p className="text-sm text-accent mt-1">{placement ? "Parabéns por completar todas as aulas." : "Parabéns por completar todos os dias."}</p>
           </div>
         )}
       </div>

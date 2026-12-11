@@ -1,9 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import { BottomNav } from "./BottomNav";
 import { MemberThemeProvider, useMemberTheme } from "./MemberTheme";
 import { ReadingReminder } from "./ReadingReminder";
 import { cn } from "@/lib/utils";
+import { BRAND_NAME } from "@/lib/brand";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -12,9 +14,20 @@ interface AppLayoutProps {
 function MemberShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useMemberTheme();
 
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${BRAND_NAME} | Jordana Cantarelli`;
+    return () => {
+      document.title = previous;
+    };
+  }, []);
+
   return (
     <div className={cn("member-shell min-h-screen", theme === "dark" && "member-dark")}>
-      <div className="mx-auto flex max-w-lg justify-end px-4 pt-3">
+      <div className="mx-auto flex max-w-lg items-center justify-between px-4 pt-4">
+        <Link to="/membros/app" className="al-wordmark text-xl text-foreground" aria-label={`${BRAND_NAME}, início`}>
+          Alma <em>Leve</em>
+        </Link>
         <button
           type="button"
           onClick={toggleTheme}

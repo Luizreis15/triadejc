@@ -22,9 +22,9 @@ import { useProgress } from "@/hooks/useProgress";
 
 const moodOptions = [
   { value: 1, icon: Frown, label: "Difícil", color: "text-red-500" },
-  { value: 2, icon: Meh, label: "Cansada", color: "text-orange-500" },
+  { value: 2, icon: Meh, label: "Cansada", color: "text-[hsl(var(--al-rust))]" },
   { value: 3, icon: Meh, label: "Normal", color: "text-yellow-500" },
-  { value: 4, icon: Smile, label: "Bem", color: "text-green-500" },
+  { value: 4, icon: Smile, label: "Bem", color: "text-accent" },
   { value: 5, icon: Sparkles, label: "Ótima", color: "text-primary" },
 ];
 
@@ -326,8 +326,8 @@ export default function Notebook() {
             Um registro rápido de como você chega hoje. Faça uma vez por dia, antes ou depois da leitura.
           </TabHint>
           {todayCheckin ? (
-            <div className="bg-green-50 dark:bg-green-950/30 rounded-2xl p-6 text-center">
-              <Heart className="w-12 h-12 mx-auto text-green-600 mb-3" />
+            <div className="bg-accent/15 dark:bg-accent/10 rounded-2xl p-6 text-center">
+              <Heart className="w-12 h-12 mx-auto text-accent mb-3" />
               <h3 className="font-serif font-semibold text-foreground">Você já fez seu check-in hoje!</h3>
               <p className="text-sm text-muted-foreground mt-1">Volte amanhã para um novo momento de reflexão.</p>
             </div>

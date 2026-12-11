@@ -5,6 +5,7 @@ import { ArrowLeft, Play, BookOpen, PenLine, CheckCircle2, Circle, Heart, Sparkl
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { VideoPlayer, ProgressBar } from "@/components/member";
+import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
 import { MarkdownPreview } from "@/components/member/MarkdownPreview";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
@@ -215,17 +216,13 @@ export default function ModuleDetail() {
   return (
     <div className="space-y-8">
       {/* Back Button */}
-      <Link to="/membros/app/modulos" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+      <Link to="/membros/app" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft className="w-4 h-4" />
         <span className="text-sm">Voltar</span>
       </Link>
 
-      {/* Welcome Video */}
-      <VideoPlayer 
-        videoUrl={module.welcome_video_url || undefined}
-        title={`Boas-vindas: ${module.title}`}
-        className="shadow-lg"
-      />
+      {/* Aula de boas-vindas da Jordana no topo de todo módulo */}
+      <WelcomeLessonCard moduleName={module.title} videoUrl={module.welcome_video_url} />
 
       {/* Module Header */}
       <section className="space-y-3">
@@ -249,42 +246,6 @@ export default function ModuleDetail() {
             {completedCards} de {totalCards} etapas
           </p>
         </div>
-      </section>
-
-      {/* Quick Actions — adapt based on available content */}
-      <section className="grid grid-cols-2 gap-3">
-        {introCards.length > 0 && (
-          <QuickActionButton
-            icon={Play}
-            label="Começar"
-            color="bg-primary/10 text-primary"
-            onClick={() => scrollToSection(introRef)}
-          />
-        )}
-        {moduleDays.length > 0 && (
-          <QuickActionButton
-            icon={Calendar}
-            label={trackFor(slug) ? "Temas e aulas" : "Jornada Diária"}
-            color="bg-primary/10 text-primary"
-            onClick={() => scrollToSection(journeyRef)}
-          />
-        )}
-        {selahCards.length > 0 && (
-          <QuickActionButton
-            icon={Heart}
-            label="Momentos Selá"
-            color="bg-purple-100 text-purple-700"
-            onClick={() => scrollToSection(selahRef)}
-          />
-        )}
-        {activityCards.length > 0 && (
-          <QuickActionButton
-            icon={PenLine}
-            label="Atividade"
-            color="bg-green-100 text-green-700"
-            onClick={() => scrollToSection(activityRef)}
-          />
-        )}
       </section>
 
       {/* SEÇÃO 1 — Começar por aqui (intro) — logo após os botões */}
@@ -353,14 +314,14 @@ export default function ModuleDetail() {
                       className={cn(
                         "flex items-center justify-between p-4 rounded-2xl border transition-colors",
                         completed
-                          ? "bg-green-50/50 border-green-200 hover:border-green-300"
+                          ? "bg-accent/10 border-accent/35 hover:border-accent/35"
                           : "bg-primary/5 border-primary/20 hover:border-primary/40"
                       )}
                     >
                       <div className="flex items-center gap-3">
                         <div className={cn(
                           "w-12 h-12 rounded-xl flex items-center justify-center text-lg",
-                          completed ? "bg-green-100 text-green-700" : "bg-primary/10 text-primary"
+                          completed ? "bg-accent/15 text-accent" : "bg-primary/10 text-primary"
                         )}>
                           {completed ? <CheckCircle2 className="w-6 h-6" /> : "✦"}
                         </div>
@@ -440,7 +401,7 @@ export default function ModuleDetail() {
                               <div className={cn(
                                 "w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold",
                                 completed
-                                  ? "bg-green-100 text-green-700"
+                                  ? "bg-accent/15 text-accent"
                                   : unlocked
                                     ? "bg-primary/10 text-primary"
                                     : "bg-muted text-muted-foreground"
@@ -450,7 +411,7 @@ export default function ModuleDetail() {
                               {group.days.indexOf(day) < group.days.length - 1 && (
                                 <div className={cn(
                                   "w-0.5 h-4",
-                                  completed ? "bg-green-200" : "bg-border"
+                                  completed ? "bg-accent/25" : "bg-border"
                                 )} />
                               )}
                             </div>
@@ -460,7 +421,7 @@ export default function ModuleDetail() {
                                 className={cn(
                                   "flex-1 p-3 rounded-xl border transition-colors",
                                   completed
-                                    ? "bg-green-50/50 border-green-200 hover:border-green-300"
+                                    ? "bg-accent/10 border-accent/35 hover:border-accent/35"
                                     : "bg-card border-border/50 hover:border-primary/30"
                                 )}
                               >
@@ -518,8 +479,8 @@ export default function ModuleDetail() {
         <div ref={selahRef}>
           <ContentSection 
             title="Momentos Selá" 
-            icon={<Heart className="w-5 h-5 text-purple-600" />}
-            className="bg-purple-50/50 -mx-4 px-4 py-6 rounded-2xl"
+            icon={<Heart className="w-5 h-5 text-primary" />}
+            className="bg-primary/5 -mx-4 px-4 py-6 rounded-2xl"
           >
             <p className="text-sm text-muted-foreground mb-4">
               Selá é uma pausa para integrar. Não é leitura, é reflexão guiada.
@@ -543,8 +504,8 @@ export default function ModuleDetail() {
         <div ref={closureRef}>
           <ContentSection 
             title="Encerramento" 
-            icon={<Sparkles className="w-5 h-5 text-amber-600" />}
-            className="bg-gradient-to-br from-amber-50/50 to-orange-50/50 -mx-4 px-4 py-6 rounded-2xl"
+            icon={<Sparkles className="w-5 h-5 text-[hsl(var(--al-rust))]" />}
+            className="bg-gradient-to-br from-[hsl(var(--al-rust)/0.06)] to-[hsl(var(--al-gold)/0.06)] -mx-4 px-4 py-6 rounded-2xl"
           >
             {closureCards.map((card) => (
               <ClosureCard
@@ -561,7 +522,7 @@ export default function ModuleDetail() {
       {/* SEÇÃO 5 — Atividade do Módulo */}
       {activityCards.length > 0 && (
         <div ref={activityRef}>
-          <ContentSection title="Atividade do Módulo" icon={<PenLine className="w-5 h-5 text-green-600" />}>
+          <ContentSection title="Atividade do Módulo" icon={<PenLine className="w-5 h-5 text-accent" />}>
             {activityCards.map((card) => (
               <ActivityCard 
                 key={card.id} 
@@ -575,7 +536,7 @@ export default function ModuleDetail() {
       )}
 
       {moduleDone && (
-        <section className="rounded-2xl border border-green-200 bg-green-50/60 p-5 text-center space-y-3">
+        <section className="rounded-2xl border border-accent/35 bg-accent/10 p-5 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-foreground">Você concluiu {module.title} 🎉</p>
           {nextModule ? (
             <>
@@ -614,35 +575,6 @@ export default function ModuleDetail() {
 }
 
 // Quick Action Button Component
-function QuickActionButton({ 
-  icon: Icon, 
-  label, 
-  color, 
-  count,
-  onClick,
-}: { 
-  icon: React.ElementType;
-  label: string; 
-  color: string;
-  count?: number;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "flex flex-col items-center justify-center gap-2 p-4 rounded-xl transition-all hover:scale-[1.02] active:scale-[0.98]",
-        color
-      )}
-    >
-      <Icon className="w-5 h-5" />
-      <span className="text-xs font-medium">{label}</span>
-      {count !== undefined && count > 0 && (
-        <span className="text-[10px] opacity-70">{count} arquivos</span>
-      )}
-    </button>
-  );
-}
 
 // Content Section Component
 function ContentSection({ 
@@ -689,10 +621,10 @@ function ContentCard({
       <div className="flex items-center gap-3">
         <div className={cn(
           "w-10 h-10 rounded-lg flex items-center justify-center",
-          isCompleted ? "bg-green-100" : isIntro ? "bg-primary/20" : "bg-primary/10"
+          isCompleted ? "bg-accent/15" : isIntro ? "bg-primary/20" : "bg-primary/10"
         )}>
           {isCompleted ? (
-            <CheckCircle2 className="w-5 h-5 text-green-600" />
+            <CheckCircle2 className="w-5 h-5 text-accent" />
           ) : (
             <BookOpen className="w-5 h-5 text-primary" />
           )}
@@ -743,17 +675,17 @@ function SelahCard({
     <div className={cn(
       "p-4 rounded-xl border space-y-3",
       isCompleted 
-        ? "bg-green-50/50 border-green-200" 
-        : "bg-white border-purple-200"
+        ? "bg-accent/10 border-accent/35" 
+        : "bg-white border-primary/20"
     )}>
       {card.video_url && (
         <VideoPlayer videoUrl={card.video_url} title={card.title} />
       )}
       <div className="flex items-start gap-2">
         {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
         ) : (
-          <Heart className="w-5 h-5 text-purple-600 mt-0.5 shrink-0" />
+          <Heart className="w-5 h-5 text-primary mt-0.5 shrink-0" />
         )}
         <h3 className={cn(
           "font-serif font-medium",
@@ -768,14 +700,14 @@ function SelahCard({
           type="button"
           variant="outline"
           size="sm"
-          className="member-read-cta flex-1 border-purple-200 hover:bg-purple-50"
+          className="member-read-cta flex-1 border-primary/20 hover:bg-primary/5"
           onClick={onRead}
         >
           <BookOpen className="w-4 h-4 mr-2" />
           Ver reflexão
         </Button>
         {!isCompleted && (
-          <Button size="sm" variant="ghost" onClick={onComplete} className="text-purple-600 hover:bg-purple-100">
+          <Button size="sm" variant="ghost" onClick={onComplete} className="text-primary hover:bg-primary/10">
             <Circle className="w-4 h-4 mr-1" />
             Concluir
           </Button>
@@ -799,14 +731,14 @@ function ClosureCard({
     <div className={cn(
       "p-5 rounded-xl border space-y-4",
       isCompleted 
-        ? "bg-green-50/50 border-green-200" 
-        : "bg-white border-amber-200"
+        ? "bg-accent/10 border-accent/35" 
+        : "bg-white border-[hsl(var(--al-rust)/0.3)]"
     )}>
       <div className="flex items-start gap-2">
         {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
         ) : (
-          <Sparkles className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
+          <Sparkles className="w-5 h-5 text-[hsl(var(--al-rust))] mt-0.5 shrink-0" />
         )}
         <h3 className={cn(
           "font-serif text-lg font-medium",
@@ -832,7 +764,7 @@ function ClosureCard({
       </div>
 
       {!isCompleted && (
-        <p className="text-xs text-amber-700/70 text-center italic">
+        <p className="text-xs text-[hsl(var(--al-rust)/0.8)] text-center italic">
           "Continue quando sentir que é o momento."
         </p>
       )}
@@ -854,14 +786,14 @@ function ActivityCard({
     <div className={cn(
       "p-4 rounded-xl border space-y-3",
       isCompleted 
-        ? "bg-green-50/50 border-green-200" 
-        : "bg-gradient-to-br from-green-50 to-emerald-50 border-green-200"
+        ? "bg-accent/10 border-accent/35" 
+        : "bg-gradient-to-br from-accent/10 to-accent/5 border-accent/35"
     )}>
       <div className="flex items-start gap-2">
         {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
         ) : (
-          <PenLine className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+          <PenLine className="w-5 h-5 text-accent mt-0.5 shrink-0" />
         )}
         <h3 className={cn(
           "font-serif font-medium",
@@ -879,7 +811,7 @@ function ActivityCard({
             variant={isCompleted ? "outline" : "default"} 
             className={cn(
               "w-full",
-              !isCompleted && "bg-green-600 hover:bg-green-700"
+              !isCompleted && "bg-accent hover:bg-accent"
             )}
           >
             <PenLine className="w-4 h-4 mr-2" />

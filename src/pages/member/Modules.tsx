@@ -2,6 +2,7 @@ import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
 import { ModuleCard, ProgressBar } from "@/components/member";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
+import { displayProductName } from "@/lib/brand";
 
 export default function Modules() {
   const {
@@ -59,7 +60,7 @@ export default function Modules() {
             <div className="bg-card rounded-2xl p-5 shadow-sm border border-border/50">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-medium text-foreground">
-                  {catalogs.length === 1 ? "Progresso geral" : catalog.product.name}
+                  {catalogs.length === 1 ? "Progresso geral" : displayProductName(catalog.product.name)}
                 </span>
                 <span className="text-2xl font-serif font-semibold text-primary">{catalog.percent}%</span>
               </div>
@@ -72,7 +73,7 @@ export default function Modules() {
             {catalog.modules.length === 0 ? (
               <MemberEmptyState
                 title="Produto ainda sem módulos"
-                body={`${catalog.product.name} já está na sua conta. O conteúdo aparece aqui quando for publicado.`}
+                body={`${displayProductName(catalog.product.name)} já está na sua conta. O conteúdo aparece aqui quando for publicado.`}
               />
             ) : (
               catalog.modules.map((module, index) => {

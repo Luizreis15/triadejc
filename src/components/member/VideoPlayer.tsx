@@ -10,7 +10,7 @@ interface VideoPlayerProps {
 
 // Temporário: vídeos ocultos na área de membros enquanto a hospedagem é reconfigurada.
 // Basta voltar para `true` para reexibir todos os players (nada foi removido do banco).
-const VIDEOS_ENABLED = false;
+export const VIDEOS_ENABLED = false;
 
 export function VideoPlayer({ 
   videoUrl, 

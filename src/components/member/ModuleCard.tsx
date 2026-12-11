@@ -30,7 +30,7 @@ export function ModuleCard({
   const statusConfig = {
     not_started: { label: "Começar", color: "text-muted-foreground" },
     in_progress: { label: "Continuar", color: "text-primary" },
-    completed: { label: "Concluído", color: "text-green-600" },
+    completed: { label: "Concluído", color: "text-accent" },
     locked: { label: "Bloqueado", color: "text-muted-foreground" },
   };
 
@@ -51,7 +51,7 @@ export function ModuleCard({
         <div className={cn(
           "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-colors",
           status === "completed"
-            ? "bg-green-100 text-green-700"
+            ? "bg-accent/15 text-accent"
             : status === "in_progress"
               ? "bg-primary/15 text-primary"
               : "bg-muted text-muted-foreground",

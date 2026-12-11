@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MemberErrorState } from "@/components/member/MemberState";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { BRAND_NAME } from "@/lib/brand";
 import {
   Award, Download, Share2, Heart, Copy, Trash2,
   CheckCircle2, Circle, ArrowLeft, Sparkles, RotateCcw, Map
@@ -257,7 +258,7 @@ export default function JourneyCompletion() {
     // Footer
     doc.setFontSize(10);
     doc.setTextColor(160, 160, 160);
-    doc.text("Jornada Única — Jordana Cantarelli", w / 2, h - 28, { align: "center" });
+    doc.text(`${BRAND_NAME} — Jordana Cantarelli`, w / 2, h - 28, { align: "center" });
 
     doc.save("certificado-jornada-30-dias.pdf");
     toast({ title: "Certificado baixado! 🎓" });
@@ -323,8 +324,8 @@ export default function JourneyCompletion() {
 
       {/* SECTION A — Parabéns */}
       <section className="text-center space-y-4">
-        <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
-          <Sparkles className="w-10 h-10 text-amber-600" />
+        <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-accent/15 to-[hsl(var(--al-rust)/0.1)] flex items-center justify-center">
+          <Sparkles className="w-10 h-10 text-[hsl(var(--al-rust))]" />
         </div>
         <div className="space-y-2">
           <h1 className="font-serif text-2xl font-semibold text-foreground">Você concluiu a Jornada</h1>
@@ -334,7 +335,7 @@ export default function JourneyCompletion() {
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-green-100 text-green-800 px-3 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-accent/15 text-accent px-3 py-1.5 rounded-full">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {completedDaysCount}/30 dias
           </span>
@@ -459,13 +460,13 @@ export default function JourneyCompletion() {
                 className={cn(
                   "w-full flex items-center gap-3 p-3 rounded-xl border transition-colors text-left",
                   completed
-                    ? "bg-green-50/50 border-green-200"
+                    ? "bg-accent/10 border-accent/35"
                     : "bg-card border-border/50 hover:border-primary/30"
                 )}
               >
                 <div className={cn(
                   "w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0",
-                  completed ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground"
+                  completed ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"
                 )}>
                   {completed ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
                 </div>

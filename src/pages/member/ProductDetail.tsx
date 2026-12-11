@@ -4,6 +4,7 @@ import { ArrowLeft, FileDown, Save, CheckCircle2, Play, BookOpen, PenLine, Heart
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { VideoPlayer, ProgressBar } from "@/components/member";
+import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
 import { MarkdownPreview } from "@/components/member/MarkdownPreview";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/hooks/use-toast";
@@ -72,19 +73,15 @@ export default function ProductDetail({ module }: ProductDetailProps) {
     <div className="space-y-8">
       {/* Back */}
       <Link
-        to="/membros/app/modulos"
+        to="/membros/app"
         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span className="text-sm">Voltar</span>
       </Link>
 
-      {/* Welcome Video */}
-      <VideoPlayer
-        videoUrl={module.welcome_video_url || undefined}
-        title={`Boas-vindas: ${module.title}`}
-        className="shadow-lg"
-      />
+      {/* Aula de boas-vindas da Jordana no topo de todo módulo */}
+      <WelcomeLessonCard moduleName={module.title} videoUrl={module.welcome_video_url} />
 
       {/* Header */}
       <section className="space-y-3">
@@ -112,43 +109,6 @@ export default function ProductDetail({ module }: ProductDetailProps) {
         </div>
       </section>
 
-      {/* Quick Actions — same grid style as Cadeias/Confissões */}
-      <section className="grid grid-cols-2 gap-3">
-        {introChapter && (
-          <QuickActionButton
-            icon={Play}
-            label="Começar"
-            color="bg-primary/10 text-primary"
-            onClick={() => scrollToSection(introRef)}
-          />
-        )}
-        {mainChapters.length > 0 && (
-          <QuickActionButton
-            icon={BookOpen}
-            label="Capítulos"
-            color="bg-purple-100 text-purple-700"
-            onClick={() => scrollToSection(chaptersRef)}
-          />
-        )}
-        {chaptersWithExercises.length > 0 && (
-          <QuickActionButton
-            icon={PenLine}
-            label="Atividades"
-            color="bg-green-100 text-green-700"
-            count={chaptersWithExercises.length}
-            onClick={() => scrollToSection(chaptersRef)}
-          />
-        )}
-        {chaptersWithPdf.length > 0 && (
-          <QuickActionButton
-            icon={FileDown}
-            label="PDFs"
-            color="bg-orange-100 text-orange-700"
-            count={chaptersWithPdf.length}
-            onClick={() => scrollToSection(pdfsRef)}
-          />
-        )}
-      </section>
 
       {/* SEÇÃO 1 — Comece por aqui (intro chapter) */}
       {introChapter && (
@@ -198,7 +158,7 @@ export default function ProductDetail({ module }: ProductDetailProps) {
         <div ref={pdfsRef}>
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <FileDown className="w-5 h-5 text-orange-600" />
+              <FileDown className="w-5 h-5 text-[hsl(var(--al-rust))]" />
               <h2 className="font-serif text-lg font-semibold text-foreground">Materiais para Download</h2>
             </div>
             <p className="text-sm text-muted-foreground mb-3">
@@ -211,7 +171,7 @@ export default function ProductDetail({ module }: ProductDetailProps) {
                   href={chapter.pdf_url!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border/50 hover:border-orange-300 transition-colors"
+                  className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border/50 hover:border-[hsl(var(--al-rust)/0.3)] transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
                     <FileDown className="w-5 h-5 text-red-600" />
@@ -276,16 +236,16 @@ function IntroChapterCard({
     <div className={cn(
       "p-4 rounded-xl border transition-colors",
       isCompleted
-        ? "bg-green-50/50 border-green-200"
+        ? "bg-accent/10 border-accent/35"
         : "bg-gradient-to-br from-primary/5 to-accent/5 border-primary/30"
     )}>
       <div className="flex items-center gap-3">
         <div className={cn(
           "w-10 h-10 rounded-lg flex items-center justify-center",
-          isCompleted ? "bg-green-100" : "bg-primary/20"
+          isCompleted ? "bg-accent/15" : "bg-primary/20"
         )}>
           {isCompleted ? (
-            <CheckCircle2 className="w-5 h-5 text-green-600" />
+            <CheckCircle2 className="w-5 h-5 text-accent" />
           ) : (
             <BookOpen className="w-5 h-5 text-primary" />
           )}
@@ -403,14 +363,14 @@ function ChapterAccordionItem({
       className={cn(
         "rounded-2xl border overflow-hidden",
         isCompleted
-          ? "border-green-200 bg-green-50/30"
+          ? "border-accent/35 bg-accent/10"
           : "border-border/50 bg-card"
       )}
     >
       <AccordionTrigger className="px-4 py-4 hover:no-underline">
         <div className="flex items-center gap-3 text-left">
           {isCompleted ? (
-            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
           ) : (
             <div className="w-5 h-5 rounded-full border-2 border-muted-foreground/30 flex-shrink-0" />
           )}
