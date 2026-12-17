@@ -158,7 +158,7 @@ export default function ProductDetail({ module }: ProductDetailProps) {
         <div ref={pdfsRef}>
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <FileDown className="w-5 h-5 text-[hsl(var(--al-rust))]" />
+              <FileDown className="w-5 h-5 text-[hsl(var(--al-earth))]" />
               <h2 className="font-serif text-lg font-semibold text-foreground">Materiais para Download</h2>
             </div>
             <p className="text-sm text-muted-foreground mb-3">
@@ -171,10 +171,10 @@ export default function ProductDetail({ module }: ProductDetailProps) {
                   href={chapter.pdf_url!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border/50 hover:border-[hsl(var(--al-rust)/0.3)] transition-colors"
+                  className="flex items-center gap-3 p-3 bg-card rounded-xl border border-border/50 hover:border-[hsl(var(--al-earth)/0.3)] transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
-                    <FileDown className="w-5 h-5 text-red-600" />
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <FileDown className="w-5 h-5 text-primary" />
                   </div>
                   <span className="flex-1 text-sm font-medium">{chapter.title}</span>
                 </SignedFileLink>

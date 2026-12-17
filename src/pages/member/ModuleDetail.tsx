@@ -417,8 +417,8 @@ export default function ModuleDetail() {
         <div ref={closureRef}>
           <ContentSection
             title="Encerramento"
-            icon={<Sparkles className="w-5 h-5 text-[hsl(var(--al-rust))]" />}
-            className="bg-gradient-to-br from-[hsl(var(--al-rust)/0.06)] to-[hsl(var(--al-gold)/0.06)] -mx-4 px-4 py-6 rounded-2xl"
+            icon={<Sparkles className="w-5 h-5 text-[hsl(var(--al-earth))]" />}
+            className="bg-gradient-to-br from-[hsl(var(--al-earth)/0.06)] to-[hsl(var(--al-gold)/0.06)] -mx-4 px-4 py-6 rounded-2xl"
           >
             {closureCards.map((card) => (
               <ClosureCard
@@ -595,13 +595,13 @@ function ClosureCard({
       "p-5 rounded-xl border space-y-4",
       isCompleted 
         ? "bg-accent/10 border-accent/35" 
-        : "bg-card border-[hsl(var(--al-rust)/0.3)]"
+        : "bg-card border-[hsl(var(--al-earth)/0.3)]"
     )}>
       <div className="flex items-start gap-2">
         {isCompleted ? (
           <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
         ) : (
-          <Sparkles className="w-5 h-5 text-[hsl(var(--al-rust))] mt-0.5 shrink-0" />
+          <Sparkles className="w-5 h-5 text-[hsl(var(--al-earth))] mt-0.5 shrink-0" />
         )}
         <h3 className={cn(
           "font-serif text-lg font-medium",
@@ -618,7 +618,7 @@ function ClosureCard({
           type="button"
           variant={isCompleted ? "outline" : "default"}
           size="sm"
-          className={cn("member-read-cta w-full", !isCompleted && "bg-[hsl(var(--al-rust))] text-white hover:bg-[hsl(var(--al-rust-2))]")}
+          className={cn("member-read-cta w-full", !isCompleted && "bg-[hsl(var(--al-earth))] text-white hover:bg-[hsl(var(--al-earth-2))]")}
           onClick={onRead}
         >
           <BookOpen className="w-4 h-4 mr-2" />
@@ -627,7 +627,7 @@ function ClosureCard({
       </div>
 
       {!isCompleted && (
-        <p className="text-xs text-[hsl(var(--al-rust)/0.8)] text-center italic">
+        <p className="text-xs text-[hsl(var(--al-earth)/0.8)] text-center italic">
           "Continue quando sentir que é o momento."
         </p>
       )}

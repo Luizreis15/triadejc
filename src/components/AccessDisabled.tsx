@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { BRAND_NAME } from "@/lib/brand";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 
@@ -20,8 +21,8 @@ export function AccessDisabled({ variant = "inactive" }: AccessDisabledProps) {
   const title = variant === "no_entitlement" ? "Acesso indisponível" : "Acesso desativado";
   const body =
     variant === "no_entitlement"
-      ? "Não encontramos uma compra ativa da Jornada Única nesta conta. Se você já pagou, fale com o suporte para liberar o acesso."
-      : "Sua conta está temporariamente desativada. Se você já comprou a Jornada Única, fale com o suporte para reativar o acesso.";
+      ? `Não encontramos uma compra ativa da ${BRAND_NAME} nesta conta. Se você já pagou, fale com o suporte para liberar o acesso.`
+      : `Sua conta está temporariamente desativada. Se você já comprou a ${BRAND_NAME}, fale com o suporte para reativar o acesso.`;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-6">

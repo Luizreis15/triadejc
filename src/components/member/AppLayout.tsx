@@ -1,4 +1,5 @@
 import { ReactNode, useEffect } from "react";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import { BottomNav } from "./BottomNav";
@@ -25,8 +26,8 @@ function MemberShell({ children }: { children: ReactNode }) {
   return (
     <div className={cn("member-shell min-h-screen", theme === "dark" && "member-dark")}>
       <div className="mx-auto flex max-w-lg items-center justify-between px-4 pt-4">
-        <Link to="/membros/app" className="al-wordmark text-xl text-foreground" aria-label={`${BRAND_NAME}, início`}>
-          Alma <em>Leve</em>
+        <Link to="/membros/app" className="text-xl text-foreground" aria-label={`${BRAND_NAME}, início`}>
+          <BrandWordmark />
         </Link>
         <button
           type="button"

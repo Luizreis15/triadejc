@@ -1,4 +1,5 @@
 import jsPDF from "jspdf";
+import { BRAND_NAME } from "@/lib/brand";
 
 interface NotebookEntry {
   id: string;
@@ -99,7 +100,7 @@ export function exportNotebookToPdf(entries: NotebookEntry[], profile?: UserProf
 
   doc.setFontSize(14);
   doc.setFont("helvetica", "normal");
-  doc.text("Jornada Única", pageWidth / 2, 52, { align: "center" });
+  doc.text(BRAND_NAME, pageWidth / 2, 52, { align: "center" });
 
   yPos = 100;
 
@@ -324,7 +325,7 @@ export function exportNotebookToPdf(entries: NotebookEntry[], profile?: UserProf
     doc.setTextColor(...colors.muted);
     doc.setFontSize(8);
     doc.text(`Página ${i} de ${totalPages}`, pageWidth / 2, pageHeight - 10, { align: "center" });
-    doc.text("Jornada Única - Jordana Cantarelli", pageWidth / 2, pageHeight - 5, { align: "center" });
+    doc.text(`${BRAND_NAME} · Jordana Cantarelli`, pageWidth / 2, pageHeight - 5, { align: "center" });
   }
 
   // Save

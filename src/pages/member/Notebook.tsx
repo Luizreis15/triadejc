@@ -22,7 +22,7 @@ import { useProgress } from "@/hooks/useProgress";
 
 const moodOptions = [
   { value: 1, icon: Frown, label: "Difícil", color: "text-red-500" },
-  { value: 2, icon: Meh, label: "Cansada", color: "text-[hsl(var(--al-rust))]" },
+  { value: 2, icon: Meh, label: "Cansada", color: "text-[hsl(var(--al-earth))]" },
   { value: 3, icon: Meh, label: "Normal", color: "text-yellow-500" },
   { value: 4, icon: Smile, label: "Bem", color: "text-accent" },
   { value: 5, icon: Sparkles, label: "Ótima", color: "text-primary" },

@@ -258,7 +258,7 @@ export default function JourneyCompletion() {
     // Footer
     doc.setFontSize(10);
     doc.setTextColor(160, 160, 160);
-    doc.text(`${BRAND_NAME} — Jordana Cantarelli`, w / 2, h - 28, { align: "center" });
+    doc.text(`${BRAND_NAME} · Jordana Cantarelli`, w / 2, h - 28, { align: "center" });
 
     doc.save("certificado-jornada-30-dias.pdf");
     toast({ title: "Certificado baixado! 🎓" });
@@ -324,8 +324,8 @@ export default function JourneyCompletion() {
 
       {/* SECTION A — Parabéns */}
       <section className="text-center space-y-4">
-        <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-accent/15 to-[hsl(var(--al-rust)/0.1)] flex items-center justify-center">
-          <Sparkles className="w-10 h-10 text-[hsl(var(--al-rust))]" />
+        <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-accent/15 to-[hsl(var(--al-earth)/0.1)] flex items-center justify-center">
+          <Sparkles className="w-10 h-10 text-[hsl(var(--al-earth))]" />
         </div>
         <div className="space-y-2">
           <h1 className="font-serif text-2xl font-semibold text-foreground">Você concluiu a Jornada</h1>
@@ -381,7 +381,7 @@ export default function JourneyCompletion() {
       {/* SECTION C — Confissões Favoritas */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Heart className="w-5 h-5 text-red-500" />
+          <Heart className="w-5 h-5 text-[hsl(var(--al-earth))]" />
           <h2 className="font-serif text-lg font-semibold text-foreground">Minhas Confissões Favoritas</h2>
         </div>
 

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
@@ -167,9 +168,9 @@ export default function ResetPassword() {
           className="w-full max-w-sm"
         >
           <div className="al-auth-card">
-            <p className="al-wordmark mb-3 text-center text-2xl text-foreground">
-              Alma <em>Leve</em>
-            </p>
+            <div className="mb-3 text-center">
+              <BrandWordmark className="text-2xl text-foreground" />
+            </div>
             <h2 className="text-xl font-serif font-semibold text-center mb-2 text-foreground">
               {isUpdateMode ? "Defina sua nova senha" : "Redefinir senha"}
             </h2>

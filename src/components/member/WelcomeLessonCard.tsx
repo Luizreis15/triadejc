@@ -45,7 +45,7 @@ export function WelcomeLessonCard({ moduleName, videoUrl, onDismiss, className }
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="text-xs font-semibold text-[hsl(41_67%_72%)] underline-offset-4 hover:underline"
+            className="text-xs font-semibold text-[hsl(41_45%_74%)] underline-offset-4 hover:underline"
           >
             Fechar vídeo
           </button>
@@ -65,13 +65,13 @@ export function WelcomeLessonCard({ moduleName, videoUrl, onDismiss, className }
               <span className="al-welcome-dot" />
               {canPlay ? "Aula da Jordana" : "Aula da Jordana · em breve"}
             </span>
-            <h2 className="text-lg font-semibold leading-snug text-[hsl(39_35%_95%)]">{title}</h2>
-            <p className="text-sm leading-relaxed text-[hsl(220_22%_82%)]">{line}</p>
+            <h2 className="text-lg font-semibold leading-snug text-[hsl(42_36%_95%)]">{title}</h2>
+            <p className="text-sm leading-relaxed text-[hsl(216_18%_82%)]">{line}</p>
             {canPlay && (
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-[hsl(41_67%_66%)] px-4 py-2 text-sm font-bold text-[hsl(220_47%_13%)] transition hover:brightness-105"
+                className="inline-flex items-center gap-2 rounded-full bg-[hsl(41_42%_64%)] px-4 py-2 text-sm font-bold text-[hsl(216_45%_12%)] transition hover:brightness-105"
               >
                 <Play className="h-3.5 w-3.5" fill="currentColor" />
                 Assistir agora

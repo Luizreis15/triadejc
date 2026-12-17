@@ -308,48 +308,51 @@
   animation: pulse-soft 2s ease-in-out infinite;
 }
 
-/* Área de membros e telas de acesso: identidade Alma Leve (nome provisório).
-   Azul profundo, marfim, ouro em detalhe, ferrugem só na ação.
-   O site público continua na paleta :root. */
+/* Área de membros e telas de acesso: identidade da Jornada de Transformação Interior.
+   Proposta da Jordana (dez/2026): marfim 45%, oliva 30%, bege 15%, café 5%, azul 3%, dourado 2%.
+   Azul profundo e dourado ficam para a marca pessoal da Jordana (ex.: a aula de boas-vindas). */
 .member-shell {
-  --background: 39 40% 95%;
-  --foreground: 222 25% 18%;
-  --card: 40 55% 98%;
-  --card-foreground: 222 25% 18%;
-  --popover: 40 55% 98%;
-  --popover-foreground: 222 25% 18%;
-  --primary: 220 45% 21%;
-  --primary-foreground: 39 40% 96%;
-  --secondary: 38 35% 88%;
-  --secondary-foreground: 222 25% 18%;
-  --muted: 38 30% 90%;
-  --muted-foreground: 35 8% 32%;
-  --accent: 38 52% 47%;
-  --accent-foreground: 40 55% 98%;
-  --border: 38 28% 82%;
-  --input: 38 28% 80%;
-  --ring: 38 52% 47%;
-  --al-gold: 38 52% 47%;
-  --al-gold-soft: 41 67% 66%;
-  --al-gold-text: 38 65% 29%;
-  --al-rust: 18 68% 42%;
-  --al-rust-2: 20 64% 47%;
-  --al-navy: 220 45% 19%;
-  --al-navy-deep: 220 47% 15%;
-  --gradient-primary: linear-gradient(135deg, hsl(18 68% 42%), hsl(20 64% 50%));
-  --gradient-warm: linear-gradient(160deg, hsl(39 40% 96%), hsl(38 35% 88%));
-  --gradient-card: linear-gradient(180deg, hsl(40 55% 98%), hsl(38 35% 93%));
-  --shadow-soft: 0 2px 10px -4px hsl(220 45% 19% / 0.14);
-  --shadow-card: 0 10px 26px -16px hsl(220 45% 19% / 0.32);
-  --shadow-elevated: 0 22px 48px -24px hsl(220 45% 19% / 0.45);
+  --background: 42 36% 95%;
+  --foreground: 18 20% 19%;
+  --card: 42 45% 98%;
+  --card-foreground: 18 20% 19%;
+  --popover: 42 45% 98%;
+  --popover-foreground: 18 20% 19%;
+  --primary: 77 20% 30%;
+  --primary-foreground: 42 36% 96%;
+  --secondary: 36 26% 87%;
+  --secondary-foreground: 18 20% 19%;
+  --muted: 36 24% 89%;
+  --muted-foreground: 20 10% 34%;
+  --accent: 77 21% 39%;
+  --accent-foreground: 42 36% 97%;
+  --border: 36 22% 82%;
+  --input: 36 22% 80%;
+  --ring: 77 20% 34%;
+  --al-gold: 41 38% 54%;
+  --al-gold-soft: 41 45% 72%;
+  --al-gold-text: 40 40% 32%;
+  --al-olive: 77 20% 30%;
+  --al-olive-2: 77 19% 37%;
+  --al-earth: 18 21% 24%;
+  --al-earth-2: 18 20% 31%;
+  --al-beige: 36 26% 79%;
+  --al-navy: 216 43% 17%;
+  --al-navy-deep: 216 45% 13%;
+  --gradient-primary: linear-gradient(135deg, hsl(77 20% 30%), hsl(77 19% 38%));
+  --gradient-warm: linear-gradient(160deg, hsl(42 36% 96%), hsl(36 26% 88%));
+  --gradient-card: linear-gradient(180deg, hsl(42 45% 98%), hsl(36 26% 93%));
+  --shadow-soft: 0 2px 10px -4px hsl(18 21% 24% / 0.14);
+  --shadow-card: 0 10px 26px -16px hsl(18 21% 24% / 0.30);
+  --shadow-elevated: 0 22px 48px -24px hsl(18 21% 24% / 0.42);
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'Manrope', system-ui, sans-serif;
   font-family: var(--font-sans);
   color: hsl(var(--foreground));
   background-color: hsl(var(--background));
   background-image:
-    radial-gradient(ellipse 90% 45% at 0% -10%, hsl(220 45% 19% / 0.10), transparent 55%),
-    radial-gradient(ellipse 70% 40% at 100% 0%, hsl(41 67% 66% / 0.28), transparent 50%);
+    radial-gradient(ellipse 90% 45% at 0% -10%, hsl(77 20% 30% / 0.08), transparent 55%),
+    radial-gradient(ellipse 70% 40% at 100% 0%, hsl(36 26% 79% / 0.45), transparent 50%);
 }
 
 .member-shell h1,
@@ -360,42 +363,42 @@
 }
 
 .member-shell.member-dark {
-  --background: 220 47% 12%;
-  --foreground: 39 35% 92%;
-  --card: 220 40% 17%;
-  --card-foreground: 39 35% 92%;
-  --popover: 220 40% 17%;
-  --popover-foreground: 39 35% 92%;
-  --primary: 41 67% 66%;
-  --primary-foreground: 220 47% 13%;
-  --secondary: 220 30% 22%;
-  --secondary-foreground: 39 35% 92%;
-  --muted: 220 30% 20%;
-  --muted-foreground: 220 22% 78%;
-  --accent: 41 67% 66%;
-  --accent-foreground: 220 47% 13%;
-  --border: 220 25% 26%;
-  --input: 220 25% 26%;
-  --ring: 41 67% 66%;
-  --gradient-primary: linear-gradient(135deg, hsl(20 64% 50%), hsl(24 70% 56%));
-  --gradient-card: linear-gradient(180deg, hsl(220 40% 19%), hsl(220 45% 14%));
+  --background: 80 12% 10%;
+  --foreground: 42 30% 92%;
+  --card: 78 11% 14%;
+  --card-foreground: 42 30% 92%;
+  --popover: 78 11% 14%;
+  --popover-foreground: 42 30% 92%;
+  --primary: 72 26% 66%;
+  --primary-foreground: 80 15% 10%;
+  --secondary: 78 10% 20%;
+  --secondary-foreground: 42 30% 92%;
+  --muted: 78 10% 18%;
+  --muted-foreground: 40 12% 76%;
+  --accent: 72 26% 62%;
+  --accent-foreground: 80 15% 10%;
+  --border: 78 9% 24%;
+  --input: 78 9% 24%;
+  --ring: 72 26% 62%;
+  --gradient-primary: linear-gradient(135deg, hsl(72 26% 58%), hsl(72 26% 66%));
+  --gradient-card: linear-gradient(180deg, hsl(78 11% 16%), hsl(80 12% 12%));
   color-scheme: dark;
   background-image:
-    radial-gradient(ellipse 80% 40% at 0% 0%, hsl(41 67% 66% / 0.12), transparent 50%),
-    radial-gradient(ellipse 60% 30% at 100% 0%, hsl(220 45% 30% / 0.45), transparent 46%);
+    radial-gradient(ellipse 80% 40% at 0% 0%, hsl(72 26% 62% / 0.10), transparent 50%),
+    radial-gradient(ellipse 60% 30% at 100% 0%, hsl(41 38% 54% / 0.10), transparent 46%);
 }
 
 .member-module-card {
   background-image:
-    radial-gradient(120% 90% at 100% 0%, hsl(var(--al-gold) / 0.12), transparent 52%),
-    linear-gradient(180deg, hsl(var(--card)), hsl(38 35% 94%));
-  box-shadow: 0 12px 30px -20px hsl(220 45% 19% / 0.45);
+    radial-gradient(120% 90% at 100% 0%, hsl(var(--al-olive) / 0.08), transparent 52%),
+    linear-gradient(180deg, hsl(var(--card)), hsl(36 26% 93%));
+  box-shadow: 0 12px 30px -20px hsl(18 21% 24% / 0.40);
 }
 
 .member-shell.member-dark .member-module-card {
   background-image:
-    radial-gradient(120% 90% at 100% 0%, hsl(41 67% 66% / 0.14), transparent 55%),
-    linear-gradient(180deg, hsl(220 40% 19%), hsl(220 45% 14%));
+    radial-gradient(120% 90% at 100% 0%, hsl(72 26% 62% / 0.12), transparent 55%),
+    linear-gradient(180deg, hsl(78 11% 16%), hsl(80 12% 12%));
   box-shadow: 0 16px 32px -20px hsl(0 0% 0% / 0.7);
 }
 
@@ -409,10 +412,24 @@
 .al-wordmark em {
   font-style: italic;
   font-weight: 500;
-  color: hsl(var(--al-gold));
+  color: hsl(var(--al-olive));
+}
+
+.al-wordmark small {
+  display: block;
+  font-family: var(--font-sans, 'Manrope'), system-ui, sans-serif;
+  font-size: 0.58em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: hsl(var(--al-gold-text));
 }
 
 .member-shell.member-dark .al-wordmark em {
+  color: hsl(72 26% 66%);
+}
+
+.member-shell.member-dark .al-wordmark small {
   color: hsl(var(--al-gold-soft));
 }
 
@@ -421,18 +438,18 @@
   position: relative;
   overflow: hidden;
   border-radius: 1.5rem;
-  color: hsl(39 35% 94%);
+  color: hsl(42 36% 95%);
   background:
-    radial-gradient(120% 80% at 100% 0%, hsl(41 67% 66% / 0.22), transparent 55%),
-    linear-gradient(150deg, hsl(220 45% 21%), hsl(220 47% 13%));
-  box-shadow: 0 24px 48px -28px hsl(220 47% 10% / 0.8);
+    radial-gradient(120% 80% at 100% 0%, hsl(41 38% 54% / 0.20), transparent 55%),
+    linear-gradient(150deg, hsl(216 43% 19%), hsl(216 45% 12%));
+  box-shadow: 0 24px 48px -28px hsl(216 45% 10% / 0.75);
 }
 
 .al-welcome-photo {
   position: relative;
   overflow: hidden;
   border-radius: 1.1rem;
-  box-shadow: 0 0 0 2px hsl(41 67% 66% / 0.55);
+  box-shadow: 0 0 0 2px hsl(41 42% 64% / 0.55);
 }
 
 .al-welcome-photo img {
@@ -450,8 +467,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9999px;
-  color: hsl(220 47% 13%);
-  background: hsl(41 67% 66%);
+  color: hsl(216 45% 12%);
+  background: hsl(41 42% 64%);
   box-shadow: 0 6px 16px -6px hsl(0 0% 0% / 0.6);
 }
 
@@ -465,23 +482,23 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: hsl(41 67% 72%);
-  background: hsl(41 67% 66% / 0.14);
-  border: 1px solid hsl(41 67% 66% / 0.35);
+  color: hsl(41 45% 74%);
+  background: hsl(41 42% 64% / 0.14);
+  border: 1px solid hsl(41 42% 64% / 0.35);
 }
 
 .al-welcome-dot {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 9999px;
-  background: hsl(41 67% 66%);
-  box-shadow: 0 0 0 0 hsl(41 67% 66% / 0.6);
+  background: hsl(41 42% 64%);
+  box-shadow: 0 0 0 0 hsl(41 42% 64% / 0.6);
   animation: al-ping 2.2s ease-out infinite;
 }
 
 @keyframes al-ping {
-  0% { box-shadow: 0 0 0 0 hsl(41 67% 66% / 0.55); }
-  80%, 100% { box-shadow: 0 0 0 8px hsl(41 67% 66% / 0); }
+  0% { box-shadow: 0 0 0 0 hsl(41 42% 64% / 0.55); }
+  80%, 100% { box-shadow: 0 0 0 8px hsl(41 42% 64% / 0); }
 }
 
 /* Tela de acesso (login e nova senha) */
@@ -496,7 +513,7 @@
   height: 46svh;
   min-height: 300px;
   overflow: hidden;
-  background: hsl(220 47% 13%);
+  background: hsl(77 22% 16%);
 }
 
 .al-auth-photo img {
@@ -510,7 +527,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, hsl(220 47% 13% / 0) 45%, hsl(220 47% 13% / 0.55) 78%, hsl(39 40% 95%) 100%);
+  background: linear-gradient(180deg, hsl(77 22% 14% / 0) 45%, hsl(77 22% 14% / 0.5) 78%, hsl(42 36% 95%) 100%);
 }
 
 .al-auth-panel {
@@ -528,9 +545,9 @@
   max-width: 24rem;
   border-radius: 1.5rem;
   padding: 1.75rem 1.5rem;
-  background: hsl(40 55% 98% / 0.96);
-  border: 1px solid hsl(38 28% 84%);
-  box-shadow: 0 28px 60px -30px hsl(220 45% 19% / 0.55);
+  background: hsl(42 45% 98% / 0.96);
+  border: 1px solid hsl(36 22% 82%);
+  box-shadow: 0 28px 60px -30px hsl(18 21% 24% / 0.45);
   backdrop-filter: blur(6px);
 }
 
@@ -559,9 +576,9 @@
   height: 3.25rem;
   border-radius: 9999px;
   font-weight: 700;
-  color: hsl(39 40% 97%);
-  background: linear-gradient(135deg, hsl(18 68% 42%), hsl(20 64% 50%));
-  box-shadow: 0 14px 28px -14px hsl(18 68% 30% / 0.75);
+  color: hsl(42 36% 97%);
+  background: linear-gradient(135deg, hsl(77 20% 30%), hsl(77 19% 38%));
+  box-shadow: 0 14px 28px -14px hsl(77 22% 18% / 0.7);
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
@@ -604,7 +621,7 @@
   }
 
   .al-auth-photo::after {
-    background: linear-gradient(90deg, hsl(220 47% 13% / 0) 55%, hsl(220 47% 13% / 0.25) 85%, hsl(39 40% 95% / 0.9) 100%);
+    background: linear-gradient(90deg, hsl(77 22% 14% / 0) 55%, hsl(77 22% 14% / 0.2) 85%, hsl(42 36% 95% / 0.9) 100%);
   }
 
   .al-auth-panel {

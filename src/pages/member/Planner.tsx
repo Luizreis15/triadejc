@@ -37,7 +37,7 @@ export default function Planner() {
         <span className="text-sm">Voltar</span>
       </Link>
 
-      <section className="rounded-2xl border border-[hsl(var(--al-gold)/0.45)] bg-gradient-to-br from-[hsl(var(--al-gold)/0.12)] to-[hsl(var(--al-rust)/0.06)] p-6 space-y-3">
+      <section className="rounded-2xl border border-[hsl(var(--al-gold)/0.45)] bg-gradient-to-br from-[hsl(var(--al-gold)/0.12)] to-[hsl(var(--al-earth)/0.06)] p-6 space-y-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[hsl(var(--al-gold)/0.18)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--al-gold-text))]">
           <Gift className="w-3.5 h-3.5" />
           Presente para você

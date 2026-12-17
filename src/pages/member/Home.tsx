@@ -10,7 +10,7 @@ import { useReadingResume } from "@/hooks/useReadingResume";
 import { Button } from "@/components/ui/button";
 import { ProgressBar, ModuleCard } from "@/components/member";
 import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
-import { displayProductName } from "@/lib/brand";
+import { BRAND_NAME, BRAND_TAGLINE, displayProductName } from "@/lib/brand";
 import { displayModuleDescription } from "@/lib/novaEstrutura";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,7 +28,7 @@ const itemVariants = {
   },
 };
 
-const WELCOME_HIDDEN_KEY = "alma-leve:boas-vindas-escondida";
+const WELCOME_HIDDEN_KEY = "jornada-ti:boas-vindas-escondida";
 
 function readWelcomeHidden() {
   try {
@@ -133,10 +133,10 @@ export default function Home() {
           {welcomeTitle}
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          {profile?.name ? `${profile.name}, e` : "E"}ste é seu refúgio. 
-          Um espaço para ir com calma, no seu tempo. 
-          Aqui você pode respirar, refletir e caminhar ao seu ritmo.
+          {profile?.name ? `${profile.name}, b` : "B"}em-vinda à {BRAND_NAME}. Um caminho de autoconhecimento
+          cristão para amadurecer por dentro, no seu tempo, com Cristo como fundamento.
         </p>
+        <p className="font-serif italic text-primary">{BRAND_TAGLINE}</p>
       </motion.section>
 
       {journeyDone ? (
@@ -149,13 +149,13 @@ export default function Home() {
               <Sparkles className="h-3 w-3" />
               Jornada concluída
             </span>
-            <h2 className="mt-3 font-serif text-xl font-semibold text-[hsl(39_35%_95%)]">
+            <h2 className="mt-3 font-serif text-xl font-semibold text-[hsl(42_36%_95%)]">
               Você chegou ao fim desta jornada
             </h2>
-            <p className="mt-1 text-sm text-[hsl(220_22%_82%)]">
+            <p className="mt-1 text-sm text-[hsl(216_18%_82%)]">
               Todos os módulos estão concluídos. Veja o seu fechamento e volte a qualquer capítulo quando quiser.
             </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[hsl(41_67%_72%)]">
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[hsl(41_45%_74%)]">
               Ver meu fechamento
               <ArrowRight className="h-4 w-4" />
             </span>
@@ -254,7 +254,7 @@ export default function Home() {
       <motion.section variants={itemVariants}>
         <Link
           to="/membros/app/planner"
-          className="flex items-center gap-4 rounded-2xl border border-[hsl(var(--al-gold)/0.45)] bg-gradient-to-br from-[hsl(var(--al-gold)/0.12)] to-[hsl(var(--al-rust)/0.06)] p-5 transition-colors hover:border-[hsl(var(--al-gold))]"
+          className="flex items-center gap-4 rounded-2xl border border-[hsl(var(--al-gold)/0.45)] bg-gradient-to-br from-[hsl(var(--al-gold)/0.12)] to-[hsl(var(--al-earth)/0.06)] p-5 transition-colors hover:border-[hsl(var(--al-gold))]"
         >
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[hsl(var(--al-gold)/0.2)] text-[hsl(var(--al-gold-text))]">
             <Gift className="h-6 w-6" />

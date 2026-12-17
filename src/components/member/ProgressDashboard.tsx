@@ -86,9 +86,9 @@ export function ProgressDashboard({
       {/* Streak */}
       <div className={cn(
         "bg-card rounded-xl p-4 border border-border/50 space-y-2",
-        streak >= 3 && "bg-gradient-to-br from-accent/10 to-[hsl(var(--al-rust)/0.06)] dark:from-accent/10 dark:to-transparent border-accent/30 dark:border-accent/30"
+        streak >= 3 && "bg-gradient-to-br from-accent/10 to-[hsl(var(--al-earth)/0.06)] dark:from-accent/10 dark:to-transparent border-accent/30 dark:border-accent/30"
       )}>
-        <div className="flex items-center gap-2 text-[hsl(var(--al-rust))]">
+        <div className="flex items-center gap-2 text-[hsl(var(--al-earth))]">
           <Flame className={cn("w-4 h-4", streak >= 3 && "animate-pulse")} />
           <span className="text-xs font-medium">Sequência</span>
         </div>

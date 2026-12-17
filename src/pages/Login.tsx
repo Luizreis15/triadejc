@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 import { Input } from "@/components/ui/input";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -7,7 +8,7 @@ import { toast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import jordanaLogin from "@/assets/alma-leve/jordana-login.jpg";
-import { BRAND_NAME } from "@/lib/brand";
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
 
 const emailSchema = z.string().email("Digite um e-mail válido");
 const passwordSchema = z.string().min(6, "A senha deve ter pelo menos 6 caracteres");
@@ -103,11 +104,9 @@ export default function Login() {
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
         />
         <div className="absolute inset-x-0 bottom-0 z-10 hidden p-10 pb-12 min-[900px]:block">
-          <p className="al-wordmark text-5xl text-[hsl(39_35%_95%)]">
-            Alma <em className="text-[hsl(41_67%_66%)]">Leve</em>
-          </p>
-          <p className="mt-3 max-w-sm text-base leading-relaxed text-[hsl(220_22%_86%)]">
-            Um lugar para respirar, refletir e caminhar no seu tempo, com a Jordana ao seu lado.
+          <BrandWordmark className="text-5xl text-[hsl(42_36%_96%)]" emClassName="!text-[hsl(42_36%_96%)]" />
+          <p className="mt-4 max-w-sm font-serif text-lg italic leading-relaxed text-[hsl(42_30%_88%)]">
+            {BRAND_TAGLINE}
           </p>
         </div>
       </motion.aside>
@@ -121,9 +120,7 @@ export default function Login() {
           className="al-auth-card"
         >
           <div className="mb-6 text-center min-[900px]:text-left">
-            <p className="al-wordmark text-3xl text-foreground min-[900px]:hidden">
-              Alma <em>Leve</em>
-            </p>
+            <BrandWordmark className="text-3xl text-foreground min-[900px]:hidden" />
             <span className="al-auth-kicker mt-3 min-[900px]:mt-0">Área da aluna</span>
             <h1 className="mt-2 text-2xl font-semibold text-foreground">
               Que bom ter você aqui
