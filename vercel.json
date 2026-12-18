@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "almaleve.jordanacantarelli.com.br" }],
+      "has": [{ "type": "host", "value": "jornada.jordanacantarelli.com.br" }],
       "destination": "/alma-leve/index.html"
     },
     { "source": "/(.*)", "destination": "/index.html" }
