@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { User, LogOut, Mail, Calendar, BookOpen, PenLine, ExternalLink, Heart, FileText, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { User, LogOut, Mail, Calendar, BookOpen, PenLine, ExternalLink, Heart } from "lucide-react";
 import { BRAND_NAME, displayProductName } from "@/lib/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -170,20 +169,6 @@ export default function Profile() {
       <section className="space-y-3">
         <h2 className="font-serif font-semibold text-foreground">Atalhos</h2>
 
-        {/* A aba Biblioteca saiu do menu; os PDFs seguem aqui até cada módulo ter o seu. */}
-        <Link
-          to="/membros/app/biblioteca"
-          className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/30 transition-colors"
-        >
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-            <FileText className="w-5 h-5 text-primary" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-medium text-foreground">Materiais em PDF</h3>
-            <p className="text-xs text-muted-foreground">Os arquivos para baixar e imprimir</p>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground" />
-        </Link>
         
         <a
           href={supportWhatsAppUrl ?? "/contato"}
