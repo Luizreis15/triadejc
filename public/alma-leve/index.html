@@ -188,6 +188,11 @@ a{color:inherit}
 
 /* por dentro */
 .inside .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.phones{position:relative;width:min(100%,400px);margin:0 auto;padding:0 0 0 60px}
+.phones .phone{position:relative;z-index:2}
+.phones .phone.back{position:absolute;z-index:1;left:0;top:46px;width:min(78%,250px);transform:rotate(-6deg);opacity:.92;animation:none;border-width:8px;border-radius:34px}
+.phone img{display:block;width:100%;height:auto}
+@media(max-width:560px){.phones{padding-left:34px}.phones .phone.back{width:62%;top:30px}}
 .phone{width:min(100%,330px);margin:0 auto;border:10px solid #454c33;border-radius:42px;background:var(--mfm);overflow:hidden;box-shadow:0 50px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .ph-top{background:var(--mar);color:var(--ond);padding:22px 20px 18px}
@@ -474,14 +479,9 @@ dialog .btn{margin-top:10px;min-height:48px}
 
 <section class="band dark inside" id="dentro"><div class="wrap">
   <div class="rv s">
-    <div class="phone" aria-label="Ilustração da tela inicial da área de membros">
-      <div class="ph-top"><div class="wm">Jornada Interior</div><h4>Olá, que bom ter você aqui</h4><small>Você concluiu 4 capítulos</small><div class="ph-cont">Continuar de onde parei</div></div>
-      <div class="ph-list">
-        <div class="ph-item"><b>Cadeias Invisíveis</b><span>6 capítulos · exercício · reflexão</span><div class="bar"><i style="--w:66%"></i></div></div>
-        <div class="ph-item"><b>Confissões de Fé</b><span>8 capítulos · exercício · reflexão</span><div class="bar"><i style="--w:0%"></i></div></div>
-        <div class="ph-item"><b>Respira, Alma</b><span>capítulos · exercício · reflexão</span><div class="bar"><i style="--w:0%"></i></div></div>
-        <div class="ph-item g"><b>Planner Presença</b><span>Presente · PDF para baixar</span></div>
-      </div>
+    <div class="phones">
+      <div class="phone back"><img src="/alma-leve/img/app-capitulo.jpg" alt="Tela real de um capítulo aberto na área de membros, com o botão Concluir capítulo" width="500" height="900" loading="lazy" decoding="async"></div>
+      <div class="phone"><img src="/alma-leve/img/app-inicio.jpg" alt="Tela real de início da área de membros, com o botão Continue de onde parou e os módulos" width="500" height="814" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div>
@@ -493,7 +493,7 @@ dialog .btn{margin-top:10px;min-height:48px}
       <li class="rv d2"><span><b>Funciona no celular</b> e no computador, com o mesmo acesso.</span></li>
       <li class="rv d3"><span><b>Seu progresso fica salvo</b>, sem pressa e sem prazo para terminar.</span></li>
     </ul>
-    <p class="note rv" style="margin-top:18px">Ilustração da área de membros. As telas reais entram quando a nova área estiver pronta.</p>
+    <p class="note rv" style="margin-top:18px">Telas reais da área de membros, no celular.</p>
   </div>
 </div></section>
 

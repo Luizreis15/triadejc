@@ -1,7 +1,7 @@
 import { useParams, Link, useSearchParams, Navigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, BookOpen, PenLine, CheckCircle2, Sparkles, Lock, ChevronRight, Feather } from "lucide-react";
+import { ArrowLeft, BookOpen, PenLine, CheckCircle2, Sparkles, Lock, ChevronRight, Feather, FileDown, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { ProgressBar } from "@/components/member";
@@ -19,7 +19,8 @@ import ProductDetail from "./ProductDetail";
 import { trackFor, trackLessonUnits, isLessonDone } from "@/lib/trackCurriculum";
 import { ThemeChapterOverlay } from "@/components/member/ChapterOverlay";
 import { FinalReflectionOverlay, useFinalReflection } from "@/components/member/FinalReflection";
-import { isRetiredModule, isVisibleCard, isSelahCard, displayCardTitle, displayModuleDescription, finaleFor } from "@/lib/novaEstrutura";
+import { isRetiredModule, isVisibleCard, isSelahCard, displayCardTitle, displayModuleDescription, finaleFor, cleanContent } from "@/lib/novaEstrutura";
+import { buildJornadaPdf, pdfFileName, JORNADA_NAME, type PdfPart } from "@/lib/jornadaPdf";
 import { countModuleSteps } from "@/lib/moduleProgress";
 import { useEntitledCatalog } from "@/hooks/useEntitledCatalog";
 
@@ -51,6 +52,7 @@ export default function ModuleDetail() {
   const [openChapter, setOpenChapter] = useState<number | null>(null);
   const [completingChapter, setCompletingChapter] = useState(false);
   const [reflectionOpen, setReflectionOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     const cardId = searchParams.get("ler");
@@ -182,6 +184,74 @@ export default function ModuleDetail() {
       toast({ title: "Erro ao salvar", description: "Tente novamente.", variant: "destructive" });
     } finally {
       setCompletingChapter(false);
+    }
+  };
+
+  // O módulo inteiro em PDF, na ordem da tela: abertura, capítulos, exercício, reflexão e encerramento.
+  const downloadModulePdf = async () => {
+    if (!module) return;
+    setDownloading(true);
+    try {
+      const parts: PdfPart[] = [];
+      const cardPart = (label: string, card: ModuleCard) => {
+        parts.push({ kind: "section", label, title: displayCardTitle(card.title) });
+        if (card.content_md) parts.push({ kind: "markdown", text: cleanContent(card.content_md) });
+      };
+      introCards.forEach((card) => cardPart("Abertura", card));
+      readingCards.forEach((card) => cardPart("Capítulo", card));
+      const dayParts = (day: (typeof moduleDays)[number], withTitle: boolean) => {
+        if (withTitle) parts.push({ kind: "title", text: day.title });
+        if (day.verse_reference) {
+          parts.push({
+            kind: "verse",
+            text: day.verse_text ? `"${day.verse_text}"` : "",
+            reference: `${day.verse_reference}${day.verse_text ? " (NVI)" : ""}`,
+          });
+        }
+        // As mensagens usam uma quebra de linha por parágrafo.
+        const message = cleanContent(day.message_text).replace(/\n+/g, "\n\n");
+        if (message.trim()) parts.push({ kind: "markdown", text: message });
+        if (day.confession_text) {
+          parts.push({ kind: "callout", label: track?.declarationLabel ?? "Confissão de Fé", text: `"${day.confession_text}"` });
+        }
+      };
+      chapters.forEach((chapter, index) => {
+        parts.push({ kind: "section", label: `Capítulo ${index + 1}`, title: chapter.title });
+        chapter.lessons.forEach((lesson) => {
+          parts.push({ kind: "title", text: lesson.title });
+          lesson.days.forEach((day) => dayParts(day, lesson.days.length > 1));
+        });
+      });
+      looseDays.forEach((day) => {
+        parts.push({ kind: "section", label: `Dia ${day.day_number}`, title: day.title });
+        dayParts(day, false);
+      });
+      if (activityCards.length > 0) {
+        parts.push({ kind: "section", label: "Exercício", title: finale?.exercise ?? displayCardTitle(activityCards[0].title) });
+        activityCards.forEach((card, index) => {
+          if (index > 0 || !finale) parts.push({ kind: "title", text: displayCardTitle(card.title) });
+          if (card.content_md) parts.push({ kind: "markdown", text: cleanContent(card.content_md) });
+        });
+        parts.push({ kind: "note", text: "Escreva o exercício no seu Caderno, na área de membros, para ele ficar guardado." });
+      }
+      if (finale) {
+        parts.push({ kind: "section", label: "Reflexão final", title: "Antes de fechar o módulo" });
+        parts.push({ kind: "questions", items: [...finale.questions], lines: 6 });
+      }
+      closureCards.forEach((card) => cardPart("Encerramento", card));
+
+      await buildJornadaPdf({
+        kicker: JORNADA_NAME,
+        title: module.title,
+        subtitle: displayModuleDescription(module.slug, module.description) || undefined,
+        runningTitle: `${JORNADA_NAME} · ${module.title}`,
+        parts,
+        fileName: pdfFileName(module.title),
+      });
+    } catch {
+      toast({ title: "Não foi possível gerar o PDF", description: "Tente novamente.", variant: "destructive" });
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -452,6 +522,19 @@ export default function ModuleDetail() {
         </section>
       )}
 
+      {(cards.length > 0 || moduleDays.length > 0) && (
+        <section className="rounded-2xl border border-border/60 bg-card p-5 text-center space-y-3">
+          <p className="font-serif text-lg font-semibold text-foreground">Este módulo em PDF</p>
+          <p className="text-sm text-muted-foreground">
+            O conteúdo completo, com espaço para escrever a reflexão final à mão.
+          </p>
+          <Button variant="outline" className="h-12 w-full" onClick={() => void downloadModulePdf()} disabled={downloading}>
+            {downloading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="mr-2 h-4 w-4" />}
+            {downloading ? "Gerando o PDF..." : "Baixar este módulo em PDF"}
+          </Button>
+        </section>
+      )}
+
       {cards.length === 0 && moduleDays.length === 0 && (
         <MemberEmptyState
           title="Conteúdo em preparação"
@@ -669,7 +752,7 @@ function ActivityCard({
       )}
       
       <div className="flex gap-2">
-        <Link to={`/membros/app/caderno?tab=exercises&module=${moduleSlug}&exercicio=1`} className="flex-1">
+        <Link to={`/membros/app/caderno?exercicio=${moduleSlug}`} className="flex-1">
           <Button 
             variant={isCompleted ? "outline" : "default"} 
             className={cn(
