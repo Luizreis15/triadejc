@@ -83,37 +83,37 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
   
   const templates: Record<string, { subject: string; title: string; message: string; buttonText: string; warning: string }> = {
     recovery: {
-      subject: "🔐 Redefinição de Senha - Jornada Única",
+      subject: "🔐 Redefinição de Senha - Jornada de Transformação Interior",
       title: "Redefinição de Senha",
       message: `Olá, ${firstName}! Você solicitou a redefinição da sua senha. Clique no botão abaixo para criar uma nova senha segura.`,
       buttonText: "REDEFINIR MINHA SENHA",
       warning: "⚠️ Este link expira em 1 hora. Se você não solicitou esta alteração, ignore este email."
     },
     signup: {
-      subject: "✨ Confirme seu cadastro - Jornada Única",
+      subject: "✨ Confirme seu cadastro - Jornada de Transformação Interior",
       title: "Confirme seu E-mail",
-      message: `Olá, ${firstName}! Estamos quase lá! Clique no botão abaixo para confirmar seu cadastro e ter acesso à Jornada Única.`,
+      message: `Olá, ${firstName}! Estamos quase lá! Clique no botão abaixo para confirmar seu cadastro e ter acesso à Jornada de Transformação Interior.`,
       buttonText: "CONFIRMAR MEU CADASTRO",
       warning: "⚠️ Este link expira em 24 horas."
     },
     magiclink: {
-      subject: "🔑 Seu link de acesso - Jornada Única",
+      subject: "🔑 Seu link de acesso - Jornada de Transformação Interior",
       title: "Link de Acesso",
       message: `Olá, ${firstName}! Você solicitou um link mágico para acessar sua conta. Clique no botão abaixo para entrar.`,
       buttonText: "ACESSAR MINHA CONTA",
       warning: "⚠️ Este link expira em 1 hora e só pode ser usado uma vez."
     },
     email_change: {
-      subject: "📧 Confirme seu novo e-mail - Jornada Única",
+      subject: "📧 Confirme seu novo e-mail - Jornada de Transformação Interior",
       title: "Confirme a Alteração de E-mail",
       message: `Olá, ${firstName}! Você solicitou a alteração do seu e-mail. Clique no botão abaixo para confirmar o novo endereço.`,
       buttonText: "CONFIRMAR NOVO E-MAIL",
       warning: "⚠️ Este link expira em 24 horas. Se você não solicitou esta alteração, ignore este email."
     },
     invite: {
-      subject: "🌸 Você foi convidada! - Jornada Única",
-      title: "Convite para a Jornada Única",
-      message: `Olá! Você foi convidada para fazer parte da Jornada Única. Clique no botão abaixo para criar sua conta.`,
+      subject: "🌿 Você foi convidada! - Jornada de Transformação Interior",
+      title: "Convite para a Jornada de Transformação Interior",
+      message: `Olá! Você foi convidada para fazer parte da Jornada de Transformação Interior. Clique no botão abaixo para criar sua conta.`,
       buttonText: "ACEITAR CONVITE",
       warning: "⚠️ Este link expira em 7 dias."
     }
@@ -131,7 +131,7 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${template.title}</title>
 </head>
-<body style="margin: 0; padding: 0; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #F0E2D2;">
+<body style="margin: 0; padding: 0; font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #F6F3EC;">
   <table role="presentation" style="width: 100%; border-collapse: collapse;">
     <tr>
       <td align="center" style="padding: 40px 20px;">
@@ -139,9 +139,9 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
           
           <!-- Header -->
           <tr>
-            <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #253244 0%, #3a4a5c 100%); border-radius: 16px 16px 0 0;">
-              <h1 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; color: #FFFFFF;">
-                Jornada Única
+            <td style="padding: 40px 40px 20px; text-align: center; background: #535C3D; border-radius: 16px 16px 0 0;">
+              <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 700; color: #FFFFFF;">
+                Jornada de Transformação Interior
               </h1>
               <p style="margin: 8px 0 0; font-size: 14px; color: rgba(255,255,255,0.9);">
                 por Jordana Cantarelli
@@ -152,11 +152,11 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
           <!-- Content -->
           <tr>
             <td style="padding: 40px;">
-              <h2 style="margin: 0 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; color: #253244;">
+              <h2 style="margin: 0 0 16px; font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; color: #4A3830;">
                 ${template.title}
               </h2>
               
-              <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #253244;">
+              <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #4A3830;">
                 ${template.message}
               </p>
               
@@ -164,7 +164,7 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
               <table role="presentation" style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td align="center" style="padding: 8px 0 24px;">
-                    <a href="${actionUrl}" style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, #D49E9E 0%, #e8b8b8 50%, #D49E9E 100%); color: #253244; font-size: 16px; font-weight: 700; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                    <a href="${actionUrl}" style="display: inline-block; padding: 16px 40px; background: #535C3D; color: #F6F3EC; font-size: 16px; font-weight: 700; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
                       ${template.buttonText}
                     </a>
                   </td>
@@ -172,10 +172,10 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
               </table>
               
               <!-- Warning Box -->
-              <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #F0E2D2; border-radius: 12px; border: 2px solid #D49E9E;">
+              <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #F6F3EC; border-radius: 12px; border: 2px solid #D8CDBD;">
                 <tr>
                   <td style="padding: 16px 24px;">
-                    <p style="margin: 0; font-size: 14px; color: #253244; line-height: 1.5;">
+                    <p style="margin: 0; font-size: 14px; color: #4A3830; line-height: 1.5;">
                       ${template.warning}
                     </p>
                   </td>
@@ -185,19 +185,19 @@ const getEmailContent = (type: string, email: string, name: string, actionUrl: s
               <p style="margin: 24px 0 0; font-size: 13px; line-height: 1.6; color: #6B6561;">
                 Se o botão não funcionar, copie e cole este link no seu navegador:
               </p>
-              <p style="margin: 8px 0 0; font-size: 12px; color: #682A0C; word-break: break-all;">
+              <p style="margin: 8px 0 0; font-size: 12px; color: #535C3D; word-break: break-all;">
                 ${actionUrl}
               </p>
               
               <p style="margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: #6B6561;">
-                Qualquer dúvida, é só entrar em contato pelo <a href="mailto:info@jordanacantarelli.com.br" style="color: #682A0C;">info@jordanacantarelli.com.br</a>
+                Qualquer dúvida, é só entrar em contato pelo <a href="mailto:info@jordanacantarelli.com.br" style="color: #535C3D;">info@jordanacantarelli.com.br</a>
               </p>
             </td>
           </tr>
           
           <!-- Footer -->
           <tr>
-            <td style="padding: 24px 40px; text-align: center; background-color: #F0E2D2; border-radius: 0 0 16px 16px; border-top: 1px solid #D49E9E;">
+            <td style="padding: 24px 40px; text-align: center; background-color: #F6F3EC; border-radius: 0 0 16px 16px; border-top: 1px solid #D8CDBD;">
               <p style="margin: 0; font-size: 12px; color: #6B6561;">
                 © ${new Date().getFullYear()} Jordana Cantarelli. Todos os direitos reservados.
               </p>

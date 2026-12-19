@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 
 /** Link curto do WhatsApp (/a/<código>): troca o código pelo token e segue para criar a senha. */
 export default function AccessLink() {
@@ -29,11 +29,11 @@ export default function AccessLink() {
   }, [code, navigate]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F0E2D2] px-6 text-center">
-      <img src={logoJornadaUnica} alt="Jornada Única" className="mb-8 h-24" />
+    <div className="member-shell flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
+      <BrandWordmark className="mb-8 text-4xl text-foreground" />
       {failed ? (
         <div className="max-w-sm space-y-4">
-          <h1 className="font-serif text-xl font-semibold text-[#253244]">Este link não vale mais</h1>
+          <h1 className="font-serif text-xl font-semibold text-foreground">Este link não vale mais</h1>
           <p className="text-sm text-muted-foreground">
             Peça um novo link de acesso, ou crie sua senha pelo e-mail da compra.
           </p>

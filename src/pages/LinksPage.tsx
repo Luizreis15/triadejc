@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 
 import heroImg from "@/assets/jordana-hero.jpg";
 import aboutImg from "@/assets/jordana-about.jpg";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 
 const ease21st = [0.22, 1, 0.36, 1] as const;
 
@@ -56,7 +56,7 @@ const linkCards: LinkCard[] = [
 function JornadaUnicaFeatured() {
   return (
     <StaggerItem>
-      <Link to={JORNADA_UNICA_HREF} className="block" aria-label="Conhecer a Jornada Única">
+      <Link to={JORNADA_UNICA_HREF} className="block" aria-label="Conhecer a Jornada de Transformação Interior">
         <motion.div
           className="relative overflow-hidden rounded-2xl p-6 text-center"
           style={{
@@ -85,14 +85,10 @@ function JornadaUnicaFeatured() {
             Comece por aqui
           </span>
 
-          <img
-            src={logoJornadaUnica}
-            alt="Jornada Única"
-            className="relative mx-auto h-24 w-auto object-contain mb-4 mix-blend-multiply"
-          />
+          <BrandWordmark className="relative mx-auto mb-4 text-3xl text-[#4A3830]" />
 
           <h2 className="sr-only">
-            Jornada Única
+            Jornada de Transformação Interior
           </h2>
 
           <div className="relative flex flex-wrap justify-center gap-2 mb-5">
@@ -123,7 +119,7 @@ const stats = [
   { value: "+ 10 anos", label: "Experiência clínica" },
   { value: "Pastora", label: "Lagoinha Morumbi" },
   { value: "Psicanalista", label: "Terapeuta cristã" },
-  { value: "Jornada Única", label: "Experiência guiada" },
+  { value: "Jornada de Transformação Interior", label: "Experiência guiada" },
 ];
 
 function LinkCardItem({ card, index }: { card: LinkCard; index: number }) {

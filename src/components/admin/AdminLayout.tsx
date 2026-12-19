@@ -20,7 +20,7 @@ import {
   FileDown,
   ShoppingCart,
 } from "lucide-react";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -58,16 +58,12 @@ export function AdminLayout({ children, activeTab, onTabChange }: AdminLayoutPro
   };
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="member-shell min-h-screen bg-background flex">
       {/* Sidebar */}
       <aside className="hidden md:flex w-64 flex-col border-r border-border bg-card">
         {/* Logo */}
         <div className="p-4 border-b border-border">
-          <img 
-            src={logoJornadaUnica} 
-            alt="Jornada Única" 
-            className="h-10 mx-auto"
-          />
+          <div className="text-center"><BrandWordmark className="text-xl text-foreground" /></div>
           <p className="text-xs text-muted-foreground text-center mt-2">Painel Admin</p>
         </div>
 
@@ -116,7 +112,7 @@ export function AdminLayout({ children, activeTab, onTabChange }: AdminLayoutPro
         <header className="md:hidden sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="flex items-center justify-between px-4 h-14">
             <div className="flex items-center gap-2">
-              <img src={logoJornadaUnica} alt="Jornada Única" className="h-7" />
+              <BrandWordmark className="text-base text-foreground" />
               <span className="text-sm font-medium text-muted-foreground">Admin</span>
             </div>
             <div className="flex items-center gap-1">

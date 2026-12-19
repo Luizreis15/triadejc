@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 import { Lock, ArrowRight, Loader2 } from "lucide-react";
 
 const leadSchema = z.object({
@@ -130,16 +130,12 @@ export function LeadCaptureModal({ open, onOpenChange, checkoutUrl, price = 97 }
       <DialogContent className="sm:max-w-md p-0 gap-0 border-0 bg-[hsl(30_20%_97%)] overflow-hidden">
         {/* Header */}
         <div className="px-6 pt-8 pb-4 text-center">
-          <img
-            src={logoJornadaUnica}
-            alt="Jornada Única"
-            className="h-12 mx-auto mb-4"
-          />
+          <BrandWordmark className="mx-auto mb-4 text-2xl text-[#4A3830]" />
           <h2
             className="heading-playfair text-xl mb-2"
             style={{ color: "hsl(195 52% 23%)" }}
           >
-            Comece sua Jornada Única
+            Comece sua Jornada de Transformação Interior
           </h2>
           <p className="body-inter text-sm opacity-70">
             Preencha seus dados para continuar com a compra

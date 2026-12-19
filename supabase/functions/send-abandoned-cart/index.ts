@@ -54,31 +54,31 @@ const emailTemplates: Record<EmailType, EmailTemplate> = {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
       </head>
-      <body style="font-family: 'Georgia', serif; background-color: #FDF8F3; margin: 0; padding: 20px;">
+      <body style="font-family: 'Georgia', serif; background-color: #F6F3EC; margin: 0; padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-          <h1 style="color: #8B4513; font-size: 28px; margin-bottom: 20px;">Olá, ${name}!</h1>
+          <h1 style="color: #4A3830; font-size: 28px; margin-bottom: 20px;">Olá, ${name}!</h1>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
-            Notei que você começou a se inscrever na <strong>Jornada Única</strong>, mas não finalizou.
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
+            Notei que você começou a se inscrever na <strong>Jornada de Transformação Interior</strong>, mas não finalizou.
             Acontece com as melhores! 😊
           </p>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             Sua vaga ainda está reservada e seus dados já estão preenchidos.
             É só clicar no botão abaixo para continuar de onde parou:
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${checkoutUrl}" style="display: inline-block; background: linear-gradient(135deg, #D4A574, #C49A6C); color: white; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
+            <a href="${checkoutUrl}" style="display: inline-block; background: #535C3D; color: #F6F3EC; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
               Continuar minha inscrição →
             </a>
           </div>
 
-          <p style="color: #8D6E63; font-size: 14px; line-height: 1.6;">
+          <p style="color: #6B6561; font-size: 14px; line-height: 1.6;">
             Se tiver qualquer dúvida, é só responder este email que eu mesma respondo. ❤️
           </p>
 
-          <p style="color: #5D4037; font-size: 16px; margin-top: 30px;">
+          <p style="color: #4A3830; font-size: 16px; margin-top: 30px;">
             Com carinho,<br>
             <strong>Jordana Cantarelli</strong>
           </p>
@@ -96,37 +96,37 @@ const emailTemplates: Record<EmailType, EmailTemplate> = {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
       </head>
-      <body style="font-family: 'Georgia', serif; background-color: #FDF8F3; margin: 0; padding: 20px;">
+      <body style="font-family: 'Georgia', serif; background-color: #F6F3EC; margin: 0; padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-          <h1 style="color: #8B4513; font-size: 28px; margin-bottom: 20px;">${name}, você merece esse momento!</h1>
+          <h1 style="color: #4A3830; font-size: 28px; margin-bottom: 20px;">${name}, você merece esse momento!</h1>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             Sabe aquela sensação de que algo está faltando na sua vida? Aquele vazio que parece
             impossível de preencher?
           </p>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
-            A <strong>Jornada Única</strong> foi criada exatamente para isso: te ajudar a encontrar
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
+            A <strong>Jornada de Transformação Interior</strong> foi criada exatamente para isso: te ajudar a encontrar
             propósito, paz e direção através de um caminho de autoconhecimento guiado.
           </p>
 
-          <div style="background: #FDF8F3; border-left: 4px solid #D4A574; padding: 20px; margin: 25px 0; border-radius: 0 8px 8px 0;">
-            <p style="color: #5D4037; font-size: 16px; margin: 0; font-style: italic;">
+          <div style="background: #F6F3EC; border-left: 4px solid #B69A5C; padding: 20px; margin: 25px 0; border-radius: 0 8px 8px 0;">
+            <p style="color: #4A3830; font-size: 16px; margin: 0; font-style: italic;">
               "Não deixe para amanhã a transformação que você pode começar hoje."
             </p>
           </div>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             Imagine daqui a 30 dias olhar para trás e pensar: <em>"Ainda bem que comecei!"</em>
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${checkoutUrl}" style="display: inline-block; background: linear-gradient(135deg, #D4A574, #C49A6C); color: white; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
+            <a href="${checkoutUrl}" style="display: inline-block; background: #535C3D; color: #F6F3EC; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
               Quero começar minha transformação →
             </a>
           </div>
 
-          <p style="color: #5D4037; font-size: 16px; margin-top: 30px;">
+          <p style="color: #4A3830; font-size: 16px; margin-top: 30px;">
             Te espero lá dentro,<br>
             <strong>Jordana Cantarelli</strong>
           </p>
@@ -136,7 +136,7 @@ const emailTemplates: Record<EmailType, EmailTemplate> = {
     `,
   },
   reminder_72h: {
-    subject: "Última chance de começar sua Jornada Única 🔔",
+    subject: "Última chance de começar sua Jornada de Transformação Interior 🔔",
     html: (name: string, checkoutUrl: string) => `
       <!DOCTYPE html>
       <html>
@@ -144,45 +144,45 @@ const emailTemplates: Record<EmailType, EmailTemplate> = {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
       </head>
-      <body style="font-family: 'Georgia', serif; background-color: #FDF8F3; margin: 0; padding: 20px;">
+      <body style="font-family: 'Georgia', serif; background-color: #F6F3EC; margin: 0; padding: 20px;">
         <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; padding: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-          <h1 style="color: #8B4513; font-size: 28px; margin-bottom: 20px;">${name}, este é meu último convite</h1>
+          <h1 style="color: #4A3830; font-size: 28px; margin-bottom: 20px;">${name}, este é meu último convite</h1>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             Sei que a vida é corrida e às vezes deixamos passar oportunidades importantes.
-            Por isso, vim te lembrar uma última vez sobre a <strong>Jornada Única</strong>.
+            Por isso, vim te lembrar uma última vez sobre a <strong>Jornada de Transformação Interior</strong>.
           </p>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             Mais de 1.000 mulheres já transformaram suas vidas com este programa.
             Você poderia ser a próxima.
           </p>
 
-          <div style="background: #FFF5F5; border: 1px solid #E57373; padding: 20px; margin: 25px 0; border-radius: 8px;">
-            <p style="color: #C62828; font-size: 16px; margin: 0; font-weight: bold;">
+          <div style="background: #EDE7DA; border: 1px solid #B69A5C; padding: 20px; margin: 25px 0; border-radius: 8px;">
+            <p style="color: #4A3830; font-size: 16px; margin: 0; font-weight: bold;">
               ⚠️ Este é o último email que vou te enviar sobre isso.
             </p>
-            <p style="color: #5D4037; font-size: 14px; margin: 10px 0 0 0;">
+            <p style="color: #4A3830; font-size: 14px; margin: 10px 0 0 0;">
               Se não for para você, tudo bem. Mas se algo dentro de você diz que é... não ignore.
             </p>
           </div>
 
-          <p style="color: #5D4037; font-size: 16px; line-height: 1.8;">
+          <p style="color: #4A3830; font-size: 16px; line-height: 1.8;">
             <strong>O que você tem a perder?</strong> São apenas R$ 97 para começar uma nova fase
             da sua vida. E você tem 7 dias de garantia total.
           </p>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${checkoutUrl}" style="display: inline-block; background: linear-gradient(135deg, #C62828, #B71C1C); color: white; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
+            <a href="${checkoutUrl}" style="display: inline-block; background: #4A3830; color: #F6F3EC; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: bold;">
               Garantir minha vaga agora →
             </a>
           </div>
 
-          <p style="color: #8D6E63; font-size: 14px; line-height: 1.6;">
+          <p style="color: #6B6561; font-size: 14px; line-height: 1.6;">
             Se precisar de ajuda ou tiver dúvidas, responda este email. Estou aqui por você.
           </p>
 
-          <p style="color: #5D4037; font-size: 16px; margin-top: 30px;">
+          <p style="color: #4A3830; font-size: 16px; margin-top: 30px;">
             Com amor e esperança,<br>
             <strong>Jordana Cantarelli</strong>
           </p>

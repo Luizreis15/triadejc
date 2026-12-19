@@ -155,7 +155,7 @@ export function UsersAdmin() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
-      toast.success("Acesso à Jornada Única atualizado");
+      toast.success("Acesso à Jornada de Transformação Interior atualizado");
     },
     onError: () => {
       toast.error("Erro ao atualizar o acesso");

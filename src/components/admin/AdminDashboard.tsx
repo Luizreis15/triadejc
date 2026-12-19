@@ -119,7 +119,7 @@ export function AdminDashboard() {
           Dashboard
         </h2>
         <p className="text-muted-foreground">
-          Visão geral da Jornada Única
+          Visão geral da Jornada de Transformação Interior
         </p>
       </div>
 

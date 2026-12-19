@@ -127,7 +127,7 @@ const handler = async (req: Request): Promise<Response> => {
           from: "Jordana Cantarelli <noreply@jordanacantarelli.com.br>",
           to: [profile.email],
           subject: campaign.subject.replace(/{nome}/g, profile.name || "Querida"),
-          html: `<html><body style="font-family:Georgia,serif;color:#682A0C;max-width:600px;margin:0 auto;padding:20px;">${content}</body></html>`,
+          html: `<html><body style="font-family:Georgia,serif;color:#4A3830;max-width:600px;margin:0 auto;padding:20px;">${content}</body></html>`,
         });
 
         await supabaseAdmin.from("email_logs").insert({

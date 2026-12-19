@@ -75,9 +75,9 @@ const emailTemplates = [
   {
     id: "welcome",
     name: "Boas-vindas",
-    subject: "Bem-vinda à Jornada Única! 🌟",
+    subject: "Bem-vinda à Jornada de Transformação Interior! 🌿",
     content: `<h1>Olá {nome}!</h1>
-<p>Seja muito bem-vinda à <strong>Jornada Única</strong>!</p>
+<p>Seja muito bem-vinda à <strong>Jornada de Transformação Interior</strong>!</p>
 <p>Estou muito feliz em ter você aqui comigo nessa jornada de transformação e autoconhecimento.</p>
 <p>Acesse sua área de membros e comece agora mesmo:</p>
 <p><a href="{link}">Acessar Área de Membros</a></p>

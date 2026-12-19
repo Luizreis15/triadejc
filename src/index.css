@@ -412,7 +412,7 @@
 .al-wordmark em {
   font-style: italic;
   font-weight: 500;
-  color: hsl(var(--al-olive));
+  color: hsl(var(--al-olive, 77 20% 30%));
 }
 
 .al-wordmark small {
@@ -422,7 +422,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: hsl(var(--al-gold-text));
+  color: hsl(var(--al-gold-text, 40 40% 32%));
 }
 
 .member-shell.member-dark .al-wordmark em {

@@ -2,7 +2,7 @@ import "@/styles/sales-page.css";
 import { useState } from "react";
 import jordanaHero from "@/assets/jordana-hero.jpg";
 import jordanaAbout from "@/assets/jordana-about.jpg";
-import logoJornadaUnica from "@/assets/logo-jornada-unica.png";
+import { BrandWordmark } from "@/components/member/BrandWordmark";
 import { ButtonGold, ButtonOrange, IconSquare, CardCream, SectionRed, FAQAccordion, ScrollReveal, LeadCaptureModal } from "@/components/sales";
 import { Shield, Heart, Brain, Sun, HelpCircle } from "lucide-react";
 
@@ -28,7 +28,7 @@ function HeroSection() {
   return <section className="px-6 py-8 text-center">
       {/* Logo/Título */}
       <div className="mb-4">
-        <img src={logoJornadaUnica} alt="Jornada Única" className="h-16 md:h-20 mx-auto mb-2" />
+        <BrandWordmark className="mx-auto mb-2 text-3xl md:text-4xl" />
         <p className="text-xs mt-1 opacity-70 body-inter">Experiência Guiada • Digital</p>
       </div>
 
@@ -260,7 +260,7 @@ function OfferSection({ onOpenLeadModal, price, originalPrice }: { onOpenLeadMod
   return <SectionRed id="oferta" className="py-12">
       <div className="card-wine p-6 text-center">
         <h2 className="heading-playfair text-2xl mb-6">
-          Jornada Única
+          Jornada de Transformação Interior
         </h2>
         
         <div className="space-y-3 mb-6 text-left">

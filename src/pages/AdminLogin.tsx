@@ -82,14 +82,14 @@ export default function AdminLogin() {
 
   if (authLoading || (user && roleLoading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#3A4129]">
+        <div className="w-8 h-8 border-2 border-[#F6F3EC] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#3A4129] flex flex-col">
       
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
         <motion.div
@@ -98,11 +98,11 @@ export default function AdminLogin() {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-10 h-10 text-primary" />
+          <div className="w-20 h-20 bg-[#F6F3EC]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-10 h-10 text-[#B69A5C]" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Painel Administrativo</h1>
-          <p className="text-slate-400 mt-2">Acesso restrito</p>
+          <h1 className="font-serif text-2xl font-semibold text-[#F6F3EC]">Painel Administrativo</h1>
+          <p className="text-[#D8CDBD] mt-2">Acesso restrito</p>
         </motion.div>
 
         <motion.div
@@ -111,8 +111,8 @@ export default function AdminLogin() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="w-full max-w-sm"
         >
-          <div className="bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-slate-700">
-            <h2 className="text-xl font-semibold text-center mb-6 text-white">
+          <div className="bg-[#535C3D]/70 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-[#6B7350]">
+            <h2 className="text-xl font-semibold text-center mb-6 text-[#F6F3EC]">
               Login de Administrador
             </h2>
             
@@ -120,7 +120,7 @@ export default function AdminLogin() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-slate-300 mb-2"
+                  className="block text-sm font-medium text-[#E5DCCB] mb-2"
                 >
                   E-mail
                 </label>
@@ -130,7 +130,7 @@ export default function AdminLogin() {
                   placeholder="admin@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-12 bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
+                  className="h-12 bg-[#F6F3EC]/10 border-[#8A8F78] text-[#F6F3EC] placeholder:text-[#B5AE99]"
                   required
                 />
               </div>
@@ -138,7 +138,7 @@ export default function AdminLogin() {
               <div>
                 <label
                   htmlFor="password"
-                  className="block text-sm font-medium text-slate-300 mb-2"
+                  className="block text-sm font-medium text-[#E5DCCB] mb-2"
                 >
                   Senha
                 </label>
@@ -148,7 +148,7 @@ export default function AdminLogin() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
+                  className="h-12 bg-[#F6F3EC]/10 border-[#8A8F78] text-[#F6F3EC] placeholder:text-[#B5AE99]"
                   required
                   minLength={6}
                 />
@@ -157,7 +157,7 @@ export default function AdminLogin() {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-primary hover:bg-primary/90"
+                className="w-full bg-[#F6F3EC] text-[#535C3D] hover:bg-[#F6F3EC]/90"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -180,8 +180,8 @@ export default function AdminLogin() {
         transition={{ duration: 0.6, delay: 0.4 }}
         className="py-6 text-center"
       >
-        <p className="text-xs text-slate-500">
-          © 2026 Jornada Única · Área Administrativa
+        <p className="text-xs text-[#B5AE99]">
+          © 2026 Jornada de Transformação Interior · Área Administrativa
         </p>
       </motion.footer>
     </div>

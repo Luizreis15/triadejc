@@ -8,7 +8,7 @@ const RAW = (import.meta.env.VITE_SUPPORT_WHATSAPP as string | undefined) || DEF
 const DIGITS = RAW.replace(/\D/g, "");
 const VALID = DIGITS.length >= 12 && !/^55?0+$/.test(DIGITS);
 
-export const SUPPORT_MESSAGE = "Olá! Sou aluna da Jornada Única e preciso de ajuda com a área de membros.";
+export const SUPPORT_MESSAGE = "Olá! Sou aluna da Jornada de Transformação Interior e preciso de ajuda com a área de membros.";
 
 export const supportWhatsAppUrl: string | null = VALID
   ? `https://wa.me/${DIGITS}?text=${encodeURIComponent(SUPPORT_MESSAGE)}`

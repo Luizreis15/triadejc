@@ -59,7 +59,7 @@ export function ProductsAdmin() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Produto — Jornada Única</CardTitle>
+        <CardTitle>Produto — Jornada de Transformação Interior</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">
