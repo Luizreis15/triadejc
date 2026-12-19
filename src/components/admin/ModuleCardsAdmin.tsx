@@ -71,7 +71,6 @@ const cardTypes = [
   { value: "model", label: "Modelo" },
   { value: "exercise", label: "Exercício" },
   { value: "download", label: "Download" },
-  { value: "selah", label: "Selá (Pausa)" },
   { value: "closure", label: "Fechamento" },
   { value: "activity", label: "Atividade" },
 ];
@@ -347,7 +346,7 @@ export function ModuleCardsAdmin() {
                 <div className="flex items-center gap-2 text-primary">
                   <Video className="h-5 w-5" />
                   <Label className="text-base font-semibold">
-                    {formData.type === "selah" ? "Vídeo do Momento Selá (Opcional)" : "Configuração do Vídeo"}
+                    Configuração do Vídeo
                   </Label>
                 </div>
                 <div className="space-y-2">

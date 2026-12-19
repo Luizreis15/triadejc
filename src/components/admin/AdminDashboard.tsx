@@ -84,7 +84,7 @@ export function AdminDashboard() {
       title: "Cards de Conteúdo",
       value: stats?.totalCards,
       icon: FileText,
-      description: "Leituras, Selahs e Downloads",
+      description: "Leituras, exercícios e downloads",
       color: "text-green-500",
     },
     {
