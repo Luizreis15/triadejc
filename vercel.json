@@ -1,10 +1,17 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/alma-leve/?(index\\.html)?$",
       "has": [{ "type": "host", "value": "jornada.jordanacantarelli.com.br" }],
-      "destination": "/alma-leve/index.html"
+      "status": 308,
+      "headers": { "Location": "/" }
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "src": "^/$",
+      "has": [{ "type": "host", "value": "jornada.jordanacantarelli.com.br" }],
+      "dest": "/alma-leve/index.html"
+    },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
