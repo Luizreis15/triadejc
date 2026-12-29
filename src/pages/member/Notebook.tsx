@@ -59,12 +59,14 @@ type ModuleExercise = {
   questions: string[];
   entry: Entry | null;
   answers: string[];
+  /** Respostas do exercício antigo do módulo (perguntas que saíram), mostradas só para leitura. */
+  previousAnswers: string[];
   activity: ActivityCard | null;
   reflectionQuestions: readonly string[];
   reflection: { question: string; answer: string }[];
 };
 
-/** Módulo sem linha na tabela exercises: o exercício fica guardado com esta chave. */
+/** Chave do exercício de cada módulo no Caderno (as perguntas novas da Jordana, dez/2026). */
 const fallbackKey = (slug: string) => `exercicio:${slug}`;
 
 function parseAnswers(content?: string | null): string[] {
@@ -196,9 +198,13 @@ export default function Notebook() {
     // Um exercício por módulo: o primeiro da tabela, quando existe.
     const exercise = exerciseRows.find((row) => row.module_slug === module.slug) ?? null;
     const activity = activityCards.find((card) => card.module_id === module.id) ?? null;
-    const entry = exercise
+    // O exercício novo fica sempre na chave própria do módulo. O que a aluna escreveu no exercício antigo
+    // (linha da tabela exercises, perguntas antigas) não se mistura com as perguntas novas: aparece à parte, só para ler.
+    const entry =
+      entries.find((item) => item.section === "exercise" && item.exercise_type === fallbackKey(module.slug)) ?? null;
+    const previousEntry = exercise
       ? entries.find((item) => item.section === "exercise" && item.exercise_id === exercise.id) ?? null
-      : entries.find((item) => item.section === "exercise" && item.exercise_type === fallbackKey(module.slug)) ?? null;
+      : null;
     const reflectionEntry = entries.find(
       (item) => item.section === "reading_reflection" && item.exercise_type === finalReflectionKey(module.slug),
     );
@@ -213,6 +219,7 @@ export default function Notebook() {
       questions: [...finale.exerciseQuestions],
       entry,
       answers: parseAnswers(entry?.content_md),
+      previousAnswers: parseAnswers(previousEntry?.content_md).filter((answer) => answer.trim()),
       activity,
       reflectionQuestions: finale.questions,
       reflection: parseReflection(reflectionEntry?.content_md, finale.questions),
@@ -424,6 +431,16 @@ function ModuleNotebookCard({
         ) : (
           <p className="text-sm text-muted-foreground">Você ainda não escreveu este exercício.</p>
         )}
+        {item.previousAnswers.length > 0 && (
+          <details className="rounded-xl border border-border/60 bg-muted/30 p-3 text-sm">
+            <summary className="cursor-pointer text-muted-foreground">O que você escreveu no exercício anterior</summary>
+            <div className="mt-3 space-y-3">
+              {item.previousAnswers.map((answer, i) => (
+                <Answer key={i} answer={answer} />
+              ))}
+            </div>
+          </details>
+        )}
         <Button variant={exerciseDone ? "outline" : "default"} className="member-read-cta w-full" onClick={onEditExercise}>
           <PenLine className="mr-2 h-4 w-4" />
           {exerciseDone ? "Editar exercício" : "Escrever exercício"}
@@ -506,10 +523,10 @@ function ModuleExerciseOverlay({
         : await supabase.from("notebook_entries").insert({
             user_id: user.id,
             section: "exercise",
-            title: item.exercise?.title ?? `Exercício · ${item.name}`,
+            title: `Exercício · ${item.name}`,
             content_md: content,
             module_slug: item.module.slug,
-            ...(item.exercise ? { exercise_id: item.exercise.id } : { exercise_type: fallbackKey(item.module.slug) }),
+            exercise_type: fallbackKey(item.module.slug),
           });
       if (error) throw error;
       // A atividade do módulo conta como feita quando o exercício é salvo. Uma falha aqui não desfaz o que foi escrito.

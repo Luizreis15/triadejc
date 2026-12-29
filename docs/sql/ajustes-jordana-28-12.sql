@@ -10,6 +10,10 @@
 --    as cópias ficam guardadas e eu ajusto à mão.
 -- Se der erro no meio, nada é gravado (BEGIN/COMMIT).
 -- Os cards do Momento Selá (section = 'selah') NÃO são apagados: continuam guardados e escondidos na tela.
+--
+-- ATENÇÃO: este banco é o mesmo do site que está no ar hoje. Os textos trocados aqui aparecem lá também
+-- na hora (nome do produto, Selá, "Capítulo Extra" etc.). A prévia não depende deste script para mostrar
+-- tudo certo, então o melhor momento para rodar é o mesmo em que a prévia passar a ser o site oficial.
 
 BEGIN;
 
@@ -20,8 +24,6 @@ CREATE TABLE IF NOT EXISTS public._backup_module_days_20261229 AS SELECT * FROM 
 ALTER TABLE public._backup_module_days_20261229 ENABLE ROW LEVEL SECURITY;
 CREATE TABLE IF NOT EXISTS public._backup_modules_20261229 AS SELECT * FROM public.modules;
 ALTER TABLE public._backup_modules_20261229 ENABLE ROW LEVEL SECURITY;
-CREATE TABLE IF NOT EXISTS public._backup_exercises_20261229 AS SELECT * FROM public.exercises;
-ALTER TABLE public._backup_exercises_20261229 ENABLE ROW LEVEL SECURITY;
 CREATE TABLE IF NOT EXISTS public._backup_module_pdfs_20261229 AS SELECT * FROM public.module_pdfs;
 ALTER TABLE public._backup_module_pdfs_20261229 ENABLE ROW LEVEL SECURITY;
 CREATE TABLE IF NOT EXISTS public._backup_products_20261229 AS SELECT * FROM public.products;
@@ -43,31 +45,10 @@ UPDATE public.module_cards
 SET content_md = replace(content_md, 'Jornada Única', 'Jornada de Transformação Interior')
 WHERE content_md LIKE '%Jornada Única%';
 
--- 2. Exercícios dos três módulos (itens 3, 4 e 5 da lista): nome e perguntas novas.
---    Mexe só no primeiro exercício de cada módulo, que é o que a área de membros usa.
---    O que as alunas já escreveram fica onde está (notebook_entries guarda pelo id do exercício).
-WITH novo(slug, titulo, descricao, perguntas) AS (
-  VALUES
-  ('cadeias-invisiveis', 'Carta às Mentiras',
-   'Escreva uma carta às mentiras que você tem acreditado.',
-   '["Escreva uma carta às mentiras que você tem acreditado. Comece com: “Queridas mentiras, por muito tempo eu acreditei em vocês...”"]'::jsonb),
-  ('confissoes-de-fe', 'Declarações de Verdade',
-   'Troque as mentiras que você tem acreditado pelas verdades da Palavra.',
-   '["Liste 5 mentiras que você tem acreditado sobre si mesma.", "Para cada mentira, escreva a verdade bíblica correspondente.", "Escreva uma declaração de fé combinando essas verdades: “Eu sou...”"]'::jsonb),
-  ('respira-alma', 'Ritual de Soltura',
-   'Entregue ao Senhor o que você não precisa mais carregar.',
-   '["Liste tudo que você quer soltar: medos, mágoas, crenças, relacionamentos...", "Escreva uma oração de rendição, entregando essas coisas ao Senhor.", "Como você se sente depois de soltar?"]'::jsonb)
-), alvo AS (
-  SELECT DISTINCT ON (e.module_slug) e.id, n.*
-  FROM public.exercises e JOIN novo n ON n.slug = e.module_slug
-  ORDER BY e.module_slug, e.order_index, e.created_at
-)
-UPDATE public.exercises e
-SET title = a.titulo, description = a.descricao, prompt_questions = a.perguntas,
-    scripture_reference = NULL, scripture_text = NULL
-FROM alvo a
-WHERE e.id = a.id
-  AND (e.title, e.prompt_questions) IS DISTINCT FROM (a.titulo, a.perguntas);
+-- 2. Exercícios (itens 3, 4 e 5): NÃO mexe na tabela exercises de propósito.
+--    As perguntas novas ficam no código e as respostas novas numa chave própria de cada módulo,
+--    então o que alguém já escreveu no exercício antigo (como o "Mapeando Minhas Cadeias") não se mistura
+--    com as perguntas novas e o site no ar continua igual.
 
 -- 3. Momento Selá (item 11): sai de todos os textos fora dos cards do próprio Selá.
 -- 3a. Introdução do Cadeias: sai o item "Momento Selá" e a frase logo abaixo dele.
@@ -90,7 +71,9 @@ SET content_md = (
   FROM unnest(regexp_split_to_array(c.content_md, '\n{2,}')) WITH ORDINALITY AS t(p, i)
   WHERE t.p !~* '\msel[áa]\M'
 )
-WHERE c.section <> 'selah' AND c.title !~* '\msel[áa]\M' AND c.content_md ~* '\msel[áa]\M';
+WHERE c.section <> 'selah' AND c.title !~* '\msel[áa]\M' AND c.content_md ~* '\msel[áa]\M'
+  -- só quando sobra algum parágrafo: um card em que todos citam o Selá fica como está e aparece na conferência
+  AND EXISTS (SELECT 1 FROM unnest(regexp_split_to_array(c.content_md, '\n{2,}')) AS t(p) WHERE t.p !~* '\msel[áa]\M');
 
 -- 4. "Capítulo Extra" passa a ser o Capítulo 6, no título e nos textos.
 UPDATE public.module_cards SET title = regexp_replace(title, '^Capítulo Extra\M', 'Capítulo 6')
@@ -137,15 +120,12 @@ WHERE title LIKE '%Planner da Presença%';
 UPDATE public.module_cards SET content_md = replace(content_md, 'Planner da Presença', 'Planner Presença')
 WHERE content_md LIKE '%Planner da Presença%';
 
--- Conferência: todas as linhas devem dar 0.
+COMMIT;
+
+-- Conferência (fica depois do COMMIT para o SQL Editor mostrar esta tabela): todas as linhas devem dar 0.
 SELECT 'Nome antigo do produto' AS item, count(*) AS total FROM public.products WHERE name = 'Jornada Única'
 UNION ALL SELECT 'Nome antigo nos textos', (SELECT count(*) FROM public.module_cards WHERE content_md LIKE '%Jornada Única%')
                                          + (SELECT count(*) FROM public.whatsapp_templates WHERE body LIKE '%Jornada Única%')
-UNION ALL SELECT 'Exercícios com perguntas antigas', count(*) FROM (
-  SELECT DISTINCT ON (module_slug) module_slug, title FROM public.exercises
-  WHERE module_slug IN ('cadeias-invisiveis', 'confissoes-de-fe', 'respira-alma')
-  ORDER BY module_slug, order_index, created_at) x
-  WHERE x.title NOT IN ('Carta às Mentiras', 'Declarações de Verdade', 'Ritual de Soltura')
 UNION ALL SELECT 'Selá fora dos cards do Selá', count(*) FROM public.module_cards
   WHERE section <> 'selah' AND title !~* '\msel[áa]\M' AND content_md ~* '\msel[áa]\M'
 UNION ALL SELECT 'Linha "pausa para integrar"', count(*) FROM public.module_cards
@@ -162,5 +142,3 @@ UNION ALL SELECT 'Segundos textos de Confissões sem confissão', count(*)
   FROM public.module_days d JOIN public.modules m ON m.id = d.module_id
   WHERE m.slug = 'confissoes-de-fe' AND d.day_number IN (9, 14, 23, 25, 28, 30)
     AND coalesce(btrim(d.confession_text), '') = '';
-
-COMMIT;

@@ -181,7 +181,8 @@ export default function ModuleDetail() {
         .select("content_md")
         .eq("user_id", user!.id)
         .eq("section", "exercise")
-        .eq("module_slug", slug!);
+        .eq("module_slug", slug!)
+        .eq("exercise_type", `exercicio:${slug}`);
       if (error) throw error;
       return (data ?? []).some((row) => {
         try {
