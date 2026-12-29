@@ -656,7 +656,7 @@ function ContentCard({
             isCompleted ? "text-muted-foreground" : "text-foreground"
           )}>{displayCardTitle(card.title)}</h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {isCompleted ? "Concluído" : isIntro ? "Comece por aqui" : isCurrent ? "Você está aqui" : "~5 min de leitura"}
+            {isCompleted ? "Concluído" : isIntro ? (/comece por aqui/i.test(card.title ?? "") ? "Leitura de abertura" : "Comece por aqui") : isCurrent ? "Você está aqui" : "~5 min de leitura"}
           </p>
         </div>
         <button
