@@ -412,9 +412,7 @@ export default function JourneyCompletion() {
         {favorites.length === 0 ? (
           <div className="bg-card rounded-2xl border border-border/50 p-6 text-center">
             <p className="text-muted-foreground text-sm">
-              Você ainda não favoritou nenhuma confissão.
-              <br />
-              Volte aos dias e toque no ❤️ nas confissões que mais marcaram você.
+              Você ainda não tem confissões favoritas guardadas.
             </p>
           </div>
         ) : (
