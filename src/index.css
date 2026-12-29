@@ -628,7 +628,10 @@
   }
 
   .al-auth-photo::after {
-    background: linear-gradient(90deg, hsl(77 22% 14% / 0) 55%, hsl(77 22% 14% / 0.2) 85%, hsl(42 36% 95% / 0.9) 100%);
+    /* sombra suave embaixo para o nome e a frase ficarem legíveis sobre a foto */
+    background:
+      linear-gradient(0deg, hsl(77 22% 12% / 0.72) 0%, hsl(77 22% 12% / 0.4) 20%, hsl(77 22% 12% / 0) 42%),
+      linear-gradient(90deg, hsl(77 22% 14% / 0) 55%, hsl(77 22% 14% / 0.2) 85%, hsl(42 36% 95% / 0.9) 100%);
   }
 
   .al-auth-panel {
