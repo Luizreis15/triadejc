@@ -422,11 +422,27 @@ class Writer {
     this.gap(2.5);
   }
 
-  markdown(md: string) {
+  /** keepWith: altura do que vem logo depois (a caixa da confissão), que leva junto as últimas linhas do texto. */
+  markdown(md: string, keepWith = 0) {
     const blocks = markdownBlocks(md, (s) => this.clean(s));
     // O título da seção já está no alto da página: o mesmo título logo em seguida sai.
     if (blocks[0]?.kind === "h" && sameTitle(blocks[0].text, this.lastSectionTitle)) blocks.shift();
-    for (const block of blocks) {
+    // As três últimas linhas de texto antes da caixa (mesmo divididas em dois parágrafos) descem junto com ela.
+    const keepTail = new Map<number, { lines: number; after: number }>();
+    if (keepWith > 0) {
+      let left = 3;
+      let after = keepWith;
+      for (let i = blocks.length - 1; i >= 0 && left > 0; i--) {
+        const block = blocks[i];
+        if (block.kind !== "p") break;
+        const count = this.lines(block.text, "sans", "normal", 10).length;
+        const take = Math.min(left, count);
+        keepTail.set(i, { lines: take, after });
+        after += count * 5.6 * this.k + 3;
+        left -= take;
+      }
+    }
+    blocks.forEach((block, index) => {
       if (block.kind === "h") {
         const lines = this.lines(block.text, "serif", "bold", 13.5);
         this.ensure(lines.length * 6.5 + 22);
@@ -453,10 +469,20 @@ class Writer {
         this.verse(block.text);
       } else {
         const lines = this.lines(block.text, "sans", "normal", 10);
-        this.write(lines, MARGIN, 5.6, TEXTO);
+        const keep = keepTail.get(index);
+        if (keep) {
+          // Estas linhas descem junto com a caixa, para ela não abrir a página sozinha.
+          const tail = keep.lines;
+          this.write(lines.slice(0, lines.length - tail), MARGIN, 5.6, TEXTO);
+          const need = tail * 5.6 * this.k + 3 + keep.after;
+          if (need < BOTTOM - TOP) this.ensure(need);
+          this.write(lines.slice(lines.length - tail), MARGIN, 5.6, TEXTO);
+        } else {
+          this.write(lines, MARGIN, 5.6, TEXTO);
+        }
         this.gap(3);
       }
-    }
+    });
   }
 
   verse(text: string, reference?: string | null) {
@@ -482,11 +508,17 @@ class Writer {
     this.gap(5);
   }
 
+  /** Altura da caixa da confissão, com o respiro de antes. */
+  calloutHeight(text: string) {
+    return this.lines(text, "serif", "italic", 12, CONTENT_W - 16).length * 6.2 + 20 + CALLOUT_GAP;
+  }
+
   callout(label: string, text: string) {
     const body = this.lines(text, "serif", "italic", 12, CONTENT_W - 16);
     const height = body.length * 6.2 + 20;
-    if (height < BOTTOM - TOP) this.ensure(height);
-    this.gap(1);
+    if (height + CALLOUT_GAP < BOTTOM - TOP) this.ensure(height + CALLOUT_GAP);
+    this.gap(CALLOUT_GAP);
+    const page = this.doc.getNumberOfPages();
     const start = this.y;
     this.color(BEGE, "fill");
     this.setOpacity(0.45);
@@ -497,8 +529,9 @@ class Writer {
     this.write([this.clean(label).toUpperCase()], MARGIN + 8, 6.5, OLIVA);
     this.font("serif", "italic", 12);
     this.write(body, MARGIN + 8, 6.2, CAFE);
-    this.y += 6;
-    this.gap(3);
+    // Depois da caixa, o mesmo respiro que há antes dela (o título seguinte já soma o dele).
+    if (this.doc.getNumberOfPages() === page) this.y = Math.max(this.y, start + height);
+    this.gap(CALLOUT_GAP + 3);
   }
 
   questions(items: string[], wanted = 5, fill = false, reserve = 0) {
@@ -570,6 +603,9 @@ class Writer {
   }
 }
 
+/** Respiro antes e depois da caixa da confissão. */
+const CALLOUT_GAP = 4;
+
 /** Menos que isto de texto na última página de uma seção conta como página quase vazia. */
 const SHORT_TAIL = 95;
 
@@ -583,7 +619,7 @@ function renderPart(writer: Writer, part: PdfPart, next?: PdfPart) {
       writer.title(part.text, next?.kind === "title" ? 62 : next?.kind === "verse" ? 44 : 30);
       break;
     case "markdown":
-      writer.markdown(part.text);
+      writer.markdown(part.text, next?.kind === "callout" ? writer.calloutHeight(next.text) : 0);
       break;
     case "verse":
       writer.verse(part.text, part.reference);
