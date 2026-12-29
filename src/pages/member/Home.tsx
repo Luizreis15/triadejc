@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ProgressBar, ModuleCard } from "@/components/member";
 import { WelcomeLessonCard } from "@/components/member/WelcomeLessonCard";
 import { BRAND_NAME, BRAND_TAGLINE, displayProductName } from "@/lib/brand";
-import { displayModuleDescription } from "@/lib/novaEstrutura";
+import { displayCardTitle, displayModuleDescription } from "@/lib/novaEstrutura";
 import { MemberEmptyState, MemberErrorState } from "@/components/member/MemberState";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -90,7 +90,11 @@ export default function Home() {
   const resumeDone = Boolean(resume && resumeOwned && isCardDone(resume.cardId));
   const nextCard = resumeDone && resumeModule ? nextUnreadCard(resumeModule.id, resume?.cardId) : null;
   const resumeCardId = nextCard?.id ?? (resumeDone ? null : resume?.cardId ?? null);
-  const resumeCardTitle = nextCard?.title ?? (resumeDone ? resumeModule?.title : resume?.cardTitle);
+  const resumeCardTitle = nextCard?.title
+    ? displayCardTitle(nextCard.title)
+    : resumeDone
+      ? resumeModule?.title
+      : displayCardTitle(resume?.cardTitle);
 
   if (modulesLoading) {
     return (
