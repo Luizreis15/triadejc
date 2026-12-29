@@ -1,3 +1,4 @@
+-- SUBSTITUÍDO por ajustes-jordana-28-12.sql (29/12): rode aquele, não este.
 -- Renomeia o produto para "Jornada de Transformação Interior" (nome final da Jordana, dez/2026).
 -- NÃO é migration: fica em docs/ para o Edu revisar e rodar à mão no SQL Editor do Supabase da Jordana.
 -- O slug 'jornada_unica' continua igual de propósito: webhook da Kiwify, entitlements e links dependem dele.

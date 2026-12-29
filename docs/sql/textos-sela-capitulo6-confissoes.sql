@@ -1,3 +1,4 @@
+-- SUBSTITUÍDO por ajustes-jordana-28-12.sql (29/12): rode aquele, não este.
 -- Textos da Jornada no banco: restos do Momento Selá, "Capítulo Extra" vira Capítulo 6, Confissões de Fé.
 -- NÃO é migration: fica em docs/ para o Edu revisar e rodar à mão no SQL Editor do Supabase da Jordana.
 -- Repete no banco o que a área de membros já esconde na tela (src/lib/novaEstrutura.ts).

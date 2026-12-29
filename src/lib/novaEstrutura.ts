@@ -80,28 +80,17 @@ function stripQuestionBlocks(md: string) {
   return out.join("\n");
 }
 
-/** Trechos inteiros que saem, do parágrafo que começa com `from` até o que termina com `to`. */
-const CUT_RANGES: { from: RegExp; to: RegExp }[] = [
+/**
+ * Trechos inteiros que saem, da linha que começa com `from` até a que termina com `to`,
+ * estejam no mesmo parágrafo ou em vários.
+ */
+const CUT_RANGES: RegExp[] = [
   // Carta da Autora do Respira, Alma: o "novo conteúdo" era o Caminhar com Consciência, que saiu.
-  { from: /^\s*Existe um novo conte[úu]do/i, to: /na identidade e no prop[óo]sito\.?\s*$/i },
+  /(^|\n)[ \t]*Existe um novo conte[úu]do[\s\S]*?na identidade e no prop[óo]sito\.?[ \t]*(?=\n|$)/gi,
 ];
 
-function cutRanges(blocks: string[]) {
-  const out: string[] = [];
-  let cutting: RegExp | null = null;
-  for (const block of blocks) {
-    if (cutting) {
-      if (cutting.test(block)) cutting = null;
-      continue;
-    }
-    const range = CUT_RANGES.find((r) => r.from.test(block));
-    if (range) {
-      if (!range.to.test(block)) cutting = range.to;
-      continue;
-    }
-    out.push(block);
-  }
-  return out;
+function cutRanges(text: string) {
+  return CUT_RANGES.reduce((acc, range) => acc.replace(range, "$1"), text);
 }
 
 const isHeadingBlock = (block: string) => {
@@ -120,7 +109,7 @@ const isHeadingBlock = (block: string) => {
  */
 export function cleanContent(md?: string | null) {
   if (!md) return md ?? "";
-  const text = stripQuestionBlocks(md.replace(/\r\n/g, "\n"))
+  const text = stripQuestionBlocks(cutRanges(md.replace(/\r\n/g, "\n")))
     .split("\n")
     .filter((line) => !/pausa para integrar/i.test(line))
     .join("\n")
@@ -137,7 +126,7 @@ export function cleanContent(md?: string | null) {
     if (!block.trim()) continue;
     kept.push(block.replace(/Capítulo Extra\b/g, "Capítulo 6"));
   }
-  return cutRanges(kept).join("\n\n");
+  return kept.join("\n\n");
 }
 
 /** Descrição nova dos módulos, enquanto o banco guarda a antiga. */
