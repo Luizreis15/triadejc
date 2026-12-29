@@ -364,7 +364,15 @@ class Writer {
     this.y += 6;
   }
 
-  questions(items: string[], linesPerQuestion = 5) {
+  questions(items: string[], wanted = 5) {
+    // Se todas as perguntas cabem nesta página com algumas linhas a menos, elas ficam juntas
+    // (sem uma pergunta sozinha na página seguinte). Sobra espaço para a nota que vem depois.
+    const texts = items.map((question, i) => this.lines(`${i + 1}. ${question}`, "times", "bold", 12.5));
+    const need = (n: number) => texts.reduce((sum, l) => sum + l.length * 6.2 * this.k + 2 + n * 8 + 9, 0);
+    const room = BOTTOM - this.y - 12;
+    let linesPerQuestion = wanted;
+    while (linesPerQuestion > 4 && need(linesPerQuestion) > room) linesPerQuestion--;
+    if (need(linesPerQuestion) > room) linesPerQuestion = wanted;
     items.forEach((question, i) => {
       const lines = this.lines(`${i + 1}. ${question}`, "times", "bold", 12.5);
       this.ensure(lines.length * 6.2 + linesPerQuestion * 8 + 6);

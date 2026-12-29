@@ -19,7 +19,9 @@ import { findConfissaoLesson } from "@/lib/confissoesCurriculum";
 /** "Capítulo 1 · Chegar": de onde vem a confissão favorita, como o curso está dividido hoje. */
 function favoriteOrigin(dayNumber: number, title?: string | null) {
   const place = findConfissaoLesson(dayNumber);
-  return place ? `Capítulo ${place.module.index} · ${place.module.title}` : title ?? "";
+  // Dia fora dos capítulos (o antigo dia de pausa) não mostra o título velho.
+  if (!place) return title && !/sel[áa]/i.test(title) ? title : "Confissões de Fé";
+  return `Capítulo ${place.module.index} · ${place.module.title}`;
 }
 
 // Maintenance plan (static)
@@ -248,9 +250,16 @@ export default function JourneyCompletion() {
     doc.text("Certificamos que", cx, 88, { align: "center" });
 
     doc.setFont("times", "bolditalic");
-    doc.setFontSize(28);
+    const studentName = profile?.name || "Aluna";
+    let nameSize = 28;
+    doc.setFontSize(nameSize);
+    // Nome muito longo diminui até caber dentro da moldura.
+    while (doc.getTextWidth(studentName) > w - 60 && nameSize > 16) {
+      nameSize -= 1;
+      doc.setFontSize(nameSize);
+    }
     doc.setTextColor(...AZUL);
-    doc.text(profile?.name || "Aluna", cx, 103, { align: "center" });
+    doc.text(studentName, cx, 103, { align: "center" });
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12.5);
