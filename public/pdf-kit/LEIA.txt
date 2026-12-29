@@ -1,0 +1,3 @@
+Arquivos usados pelos PDFs gerados na área da aluna (src/lib/jornadaPdf.ts).
+capa.jpg: fundo da capa, oliva com a foto da Jordana fundida.
+fonts/: Fraunces e Manrope (SIL Open Font License, Google Fonts).

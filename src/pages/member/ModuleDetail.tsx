@@ -284,12 +284,12 @@ export default function ModuleDetail() {
       });
       if (finale) {
         parts.push({ kind: "section", label: "Exercício", title: finale.exercise });
-        parts.push({ kind: "questions", items: [...finale.exerciseQuestions], lines: 7 });
+        parts.push({ kind: "questions", items: [...finale.exerciseQuestions], lines: 7, fill: true });
         parts.push({ kind: "note", text: "Você também pode escrever o exercício no seu Caderno, na área de membros, para ele ficar guardado." });
       }
       if (finale) {
         parts.push({ kind: "section", label: "Reflexão final", title: "Antes de fechar o módulo" });
-        parts.push({ kind: "questions", items: [...finale.questions], lines: 6 });
+        parts.push({ kind: "questions", items: [...finale.questions], lines: 6, fill: true });
       }
       closingDays.forEach((day) => {
         parts.push({ kind: "section", label: "Encerramento", title: day.title });

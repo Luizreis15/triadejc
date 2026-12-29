@@ -13,7 +13,7 @@ import {
   CheckCircle2, Circle, ArrowLeft, Sparkles, RotateCcw, Map
 } from "lucide-react";
 import { useState } from "react";
-import jsPDF from "jspdf";
+import { buildCertificadoPdf } from "@/lib/jornadaPdf";
 import { findConfissaoLesson, CONFISSOES_CLOSING_DAY } from "@/lib/confissoesCurriculum";
 
 /** "Capítulo 1 · Chegar": de onde vem a confissão favorita, como o curso está dividido hoje. */
@@ -204,93 +204,19 @@ export default function JourneyCompletion() {
     }
   };
 
-  // Certificado em PDF, na identidade da Jornada: marfim, oliva e dourado.
-  const generateCertificate = () => {
-    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-    const w = doc.internal.pageSize.getWidth();
-    const h = doc.internal.pageSize.getHeight();
-    const OLIVA: [number, number, number] = [83, 92, 61];
-    const DOURADO: [number, number, number] = [182, 154, 92];
-    const CAFE: [number, number, number] = [74, 56, 48];
-    const AZUL: [number, number, number] = [25, 40, 63];
-
-    doc.setFillColor(246, 243, 236);
-    doc.rect(0, 0, w, h, "F");
-    doc.setFillColor(...OLIVA);
-    doc.rect(0, 0, w, 7, "F");
-    doc.rect(0, h - 7, w, 7, "F");
-
-    doc.setDrawColor(...DOURADO);
-    doc.setLineWidth(0.8);
-    doc.rect(14, 16, w - 28, h - 32);
-    doc.setLineWidth(0.25);
-    doc.rect(17.5, 19.5, w - 35, h - 39);
-
-    // Losango dourado no topo (as fontes padrão não têm o ✦).
-    const cx = w / 2;
-    doc.setFillColor(...DOURADO);
-    doc.lines([[3, 3], [-3, 3], [-3, -3], [3, -3]], cx, 33, [1, 1], "F", true);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(...DOURADO);
-    doc.text(BRAND_NAME.toUpperCase(), cx, 49, { align: "center", charSpace: 1.4 });
-
-    doc.setFont("times", "bold");
-    doc.setFontSize(34);
-    doc.setTextColor(...OLIVA);
-    doc.text("Certificado de Conclusão", cx, 66, { align: "center" });
-
-    doc.setDrawColor(...DOURADO);
-    doc.setLineWidth(0.5);
-    doc.line(cx - 32, 73, cx + 32, 73);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(12.5);
-    doc.setTextColor(...CAFE);
-    doc.text("Certificamos que", cx, 88, { align: "center" });
-
-    doc.setFont("times", "bolditalic");
-    const studentName = profile?.name || "Aluna";
-    let nameSize = 28;
-    doc.setFontSize(nameSize);
-    // Nome muito longo diminui até caber dentro da moldura.
-    while (doc.getTextWidth(studentName) > w - 60 && nameSize > 16) {
-      nameSize -= 1;
-      doc.setFontSize(nameSize);
+  // Certificado em PDF, na identidade da Jornada: marfim, oliva e dourado, com as fontes da marca.
+  const generateCertificate = async () => {
+    const date = (completionDate ? new Date(completionDate) : new Date()).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+    try {
+      await buildCertificadoPdf({ name: profile?.name || "Aluna", date });
+      toast({ title: "Certificado baixado! 🎓" });
+    } catch {
+      toast({ title: "Não foi possível gerar o certificado", description: "Tente novamente.", variant: "destructive" });
     }
-    doc.setTextColor(...AZUL);
-    doc.text(studentName, cx, 103, { align: "center" });
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(12.5);
-    doc.setTextColor(...CAFE);
-    doc.text("concluiu com dedicação a", cx, 117, { align: "center" });
-
-    doc.setFont("times", "bold");
-    doc.setFontSize(22);
-    doc.setTextColor(...OLIVA);
-    doc.text(BRAND_NAME, cx, 131, { align: "center" });
-
-    const dateStr = completionDate
-      ? new Date(completionDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })
-      : new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(11);
-    doc.setTextColor(...CAFE);
-    doc.text(`Concluído em ${dateStr}`, cx, 143, { align: "center" });
-
-    // Assinatura
-    doc.setDrawColor(...DOURADO);
-    doc.setLineWidth(0.4);
-    doc.line(cx - 38, h - 44, cx + 38, h - 44);
-    doc.setFont("times", "italic");
-    doc.setFontSize(15);
-    doc.setTextColor(...OLIVA);
-    doc.text("Jordana Cantarelli", cx, h - 37, { align: "center" });
-
-    doc.save("certificado-jornada-de-transformacao-interior.pdf");
-    toast({ title: "Certificado baixado! 🎓" });
   };
 
   if (completionError) {
@@ -384,16 +310,13 @@ export default function JourneyCompletion() {
           </p>
         </div>
         <div className="p-4 flex flex-col gap-3 sm:flex-row">
-          <Button onClick={generateCertificate} className="w-full sm:flex-1">
+          <Button onClick={() => void generateCertificate()} className="w-full sm:flex-1">
             <Download className="w-4 h-4 mr-2" />
             Baixar PDF
           </Button>
           <Button
             variant="outline"
-            onClick={() => {
-              generateCertificate();
-              toast({ title: "PDF gerado para compartilhar! 📤" });
-            }}
+            onClick={() => void generateCertificate()}
             className="w-full sm:flex-1"
           >
             <Share2 className="w-4 h-4 mr-2" />
