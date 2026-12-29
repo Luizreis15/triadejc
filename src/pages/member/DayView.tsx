@@ -8,6 +8,7 @@ import { VideoPlayer } from "@/components/member";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useModuleDays, type ModuleDay } from "@/hooks/useModuleDays";
+import { withNviVerse } from "@/lib/confissoesVersiculos";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { SignedFileLink } from "@/components/member/SignedFileLink";
@@ -37,7 +38,9 @@ export default function DayView() {
     enabled: !!slug,
   });
 
-  const { days, isLoading: daysLoading, isDayCompleted, isDayUnlocked, saveExercises, markDayComplete, useDayExercises } = useModuleDays(module?.id);
+  const { days: rawDays, isLoading: daysLoading, isDayCompleted, isDayUnlocked, saveExercises, markDayComplete, useDayExercises } = useModuleDays(module?.id);
+  // Versículos de Confissões de Fé por extenso (NVI) enquanto o banco não tiver o texto.
+  const days = rawDays.map((item) => withNviVerse(slug, item));
 
   // Current day
   const day = days.find(d => d.id === dayId);

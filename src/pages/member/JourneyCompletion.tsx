@@ -14,10 +14,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import jsPDF from "jspdf";
-import { findConfissaoLesson } from "@/lib/confissoesCurriculum";
+import { findConfissaoLesson, CONFISSOES_CLOSING_DAY } from "@/lib/confissoesCurriculum";
 
 /** "Capítulo 1 · Chegar": de onde vem a confissão favorita, como o curso está dividido hoje. */
 function favoriteOrigin(dayNumber: number, title?: string | null) {
+  if (dayNumber === CONFISSOES_CLOSING_DAY) return "Encerramento · Confissões de Fé";
   const place = findConfissaoLesson(dayNumber);
   // Dia fora dos capítulos (o antigo dia de pausa) não mostra o título velho.
   if (!place) return title && !/sel[áa]/i.test(title) ? title : "Confissões de Fé";

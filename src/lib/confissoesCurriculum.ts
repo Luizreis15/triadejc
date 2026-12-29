@@ -1,3 +1,9 @@
+/**
+ * Dia 30, "Você continua": fecha o módulo no Encerramento, depois da Reflexão final,
+ * e não dentro do Capítulo 8. Concluir este dia é o que libera a conclusão da Jornada.
+ */
+export const CONFISSOES_CLOSING_DAY = 30;
+
 export const CONFISSOES_SLUG = "confissoes-de-fe";
 
 export type ConfissaoLesson = {
@@ -82,7 +88,7 @@ export const CONFISSOES_CURRICULUM: ConfissaoModule[] = [
     lessons: [
       { title: "Propósito, sem atraso", dayNumbers: [26], pdf: false },
       { title: "Livre da culpa", dayNumbers: [27, 28], pdf: true },
-      { title: "Firmeza e seguir", dayNumbers: [29, 30], pdf: false },
+      { title: "Firmeza e limites", dayNumbers: [29], pdf: false },
     ],
   },
 ];

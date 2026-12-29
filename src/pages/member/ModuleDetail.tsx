@@ -1,4 +1,4 @@
-import { useParams, Link, useSearchParams, Navigate } from "react-router-dom";
+import { useParams, Link, useSearchParams, Navigate, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, BookOpen, PenLine, CheckCircle2, Sparkles, Lock, ChevronRight, Feather, FileDown, Loader2 } from "lucide-react";
@@ -16,7 +16,8 @@ import { ReadingOverlay } from "@/components/member/ReadingOverlay";
 import { toast } from "@/hooks/use-toast";
 import { useQuery as useRQQuery } from "@tanstack/react-query";
 import ProductDetail from "./ProductDetail";
-import { trackFor, trackLessonUnits, isLessonDone } from "@/lib/trackCurriculum";
+import { trackFor, trackLessonUnits, trackClosingDays, isLessonDone } from "@/lib/trackCurriculum";
+import { withNviVerse } from "@/lib/confissoesVersiculos";
 import { ThemeChapterOverlay } from "@/components/member/ChapterOverlay";
 import { FinalReflectionOverlay, useFinalReflection, reflectionHasText } from "@/components/member/FinalReflection";
 import { useAuth } from "@/hooks/useAuth";
@@ -51,6 +52,8 @@ export default function ModuleDetail() {
   const activityRef = useRef<HTMLDivElement>(null);
   const [readingCardId, setReadingCardId] = useState<string | null>(null);
   const [openChapter, setOpenChapter] = useState<number | null>(null);
+  const [closingOpen, setClosingOpen] = useState(false);
+  const navigate = useNavigate();
   const [completingChapter, setCompletingChapter] = useState(false);
   const [reflectionOpen, setReflectionOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -115,7 +118,10 @@ export default function ModuleDetail() {
   
   // Use module days hook
   const { days: allModuleDays, isDayCompleted, markDayComplete } = useModuleDays(module?.id);
-  const moduleDays = allModuleDays.filter((day) => !isSelahCard({ title: day.title }));
+  // Versículos de Confissões de Fé por extenso (NVI) enquanto o banco não tiver o texto.
+  const moduleDays = allModuleDays
+    .filter((day) => !isSelahCard({ title: day.title }))
+    .map((day) => withNviVerse(slug, day));
 
   // Calculate progress based on actual completions
   // Leituras e aulas contam juntas: um módulo de aulas não fecha só com a abertura lida.
@@ -163,6 +169,9 @@ export default function ModuleDetail() {
     : [];
   // Fora das trilhas, dias soltos ainda abrem pela página do dia.
   const looseDays = track ? [] : moduleDays;
+  // Confissões de Fé: o dia 30 ("Você continua") fecha o módulo no Encerramento, depois da Reflexão final.
+  const closingDays = trackClosingDays(track, moduleDays);
+  const closingUnlocked = chapters.length === 0 || chapters.every((chapter) => chapter.done);
   const currentChapterIndex = chapters.findIndex((chapter) => !chapter.done);
   const currentReadingId = readingCards.find((card) => !isCardCompleted(card.id))?.id;
 
@@ -208,6 +217,25 @@ export default function ModuleDetail() {
         }
       }
       toast({ title: "Capítulo concluído ✨", description: "Seu progresso foi salvo." });
+    } catch {
+      toast({ title: "Erro ao salvar", description: "Tente novamente.", variant: "destructive" });
+    } finally {
+      setCompletingChapter(false);
+    }
+  };
+
+  const completeClosingDays = async () => {
+    if (!slug || closingDays.length === 0) return;
+    setCompletingChapter(true);
+    try {
+      for (const day of closingDays) {
+        if (!isDayCompleted(day.id)) {
+          await markDayComplete.mutateAsync({ dayId: day.id, moduleSlug: slug });
+        }
+      }
+      toast({ title: "Jornada concluída ✨", description: "Seu certificado já está liberado." });
+      setClosingOpen(false);
+      setTimeout(() => navigate("/membros/app/conclusao"), 1200);
     } catch {
       toast({ title: "Erro ao salvar", description: "Tente novamente.", variant: "destructive" });
     } finally {
@@ -263,6 +291,10 @@ export default function ModuleDetail() {
         parts.push({ kind: "section", label: "Reflexão final", title: "Antes de fechar o módulo" });
         parts.push({ kind: "questions", items: [...finale.questions], lines: 6 });
       }
+      closingDays.forEach((day) => {
+        parts.push({ kind: "section", label: "Encerramento", title: day.title });
+        dayParts(day, false);
+      });
       closureCards.forEach((card) => cardPart("Encerramento", card));
 
       await buildJornadaPdf({
@@ -497,14 +529,24 @@ export default function ModuleDetail() {
         </ContentSection>
       )}
 
-      {/* ENCERRAMENTO */}
-      {closureCards.length > 0 && (
+      {/* ENCERRAMENTO: em Confissões de Fé, o dia 30 vem primeiro, depois da Reflexão final */}
+      {(closureCards.length > 0 || closingDays.length > 0) && (
         <div ref={closureRef}>
           <ContentSection
             title="Encerramento"
             icon={<Sparkles className="w-5 h-5 text-[hsl(var(--al-earth))]" />}
             className="bg-gradient-to-br from-[hsl(var(--al-earth)/0.06)] to-[hsl(var(--al-gold)/0.06)] -mx-4 px-4 py-6 rounded-2xl"
           >
+            {closingDays.map((day) => (
+              <ClosingDayCard
+                key={day.id}
+                title={day.title}
+                verseReference={day.verse_reference}
+                isCompleted={isDayCompleted(day.id)}
+                locked={!closingUnlocked && !isDayCompleted(day.id)}
+                onRead={() => setClosingOpen(true)}
+              />
+            ))}
             {closureCards.map((card) => (
               <ClosureCard
                 key={card.id}
@@ -579,6 +621,25 @@ export default function ModuleDetail() {
           done={chapters[openChapter].done}
           completing={completingChapter}
           onComplete={() => void completeChapter(openChapter)}
+        />
+      )}
+
+      {closingOpen && closingDays.length > 0 && (
+        <ThemeChapterOverlay
+          open
+          onOpenChange={(open) => {
+            if (!open) setClosingOpen(false);
+          }}
+          chapterNumber={chapters.length + 1}
+          kicker="Encerramento"
+          themeTitle={closingDays[0].title}
+          lessons={closingDays.map((day) => ({ title: day.title, days: [day] }))}
+          declarationLabel={track?.declarationLabel ?? "Confissão de Fé"}
+          done={closingDays.every((day) => isDayCompleted(day.id))}
+          completing={completingChapter}
+          completeLabel="Concluir a Jornada"
+          doneLabel="Encerramento concluído"
+          onComplete={() => void completeClosingDays()}
         />
       )}
 
@@ -729,6 +790,72 @@ function ClosureCard({
           "Continue quando sentir que é o momento."
         </p>
       )}
+    </div>
+  );
+}
+
+// Encerramento de Confissões de Fé: o dia 30, lido depois da Reflexão final
+function ClosingDayCard({
+  title,
+  verseReference,
+  isCompleted,
+  locked,
+  onRead,
+}: {
+  title: string;
+  verseReference: string | null;
+  isCompleted: boolean;
+  locked: boolean;
+  onRead: () => void;
+}) {
+  if (locked) {
+    return (
+      <div className="flex items-center gap-3 p-4 rounded-xl border bg-muted/30 border-border/30 opacity-60">
+        <Lock className="w-4 h-4 text-muted-foreground shrink-0" />
+        <div className="flex-1">
+          <h3 className="font-medium text-muted-foreground">{title}</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Conclua os capítulos para abrir</p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={cn(
+      "p-5 rounded-xl border space-y-4",
+      isCompleted ? "bg-accent/10 border-accent/35" : "bg-card border-[hsl(var(--al-earth)/0.3)]"
+    )}>
+      <div className="flex items-start gap-2">
+        {isCompleted ? (
+          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
+        ) : (
+          <Sparkles className="w-5 h-5 text-[hsl(var(--al-earth))] mt-0.5 shrink-0" />
+        )}
+        <div>
+          <h3 className={cn("font-serif text-lg font-medium", isCompleted ? "text-muted-foreground" : "text-foreground")}>
+            {title}
+          </h3>
+          {verseReference && <p className="text-xs text-muted-foreground mt-0.5">{verseReference}</p>}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2 pl-7">
+        <Button
+          type="button"
+          variant={isCompleted ? "outline" : "default"}
+          size="sm"
+          className={cn("member-read-cta w-full", !isCompleted && "bg-[hsl(var(--al-earth))] text-white hover:bg-[hsl(var(--al-earth-2))]")}
+          onClick={onRead}
+        >
+          <BookOpen className="w-4 h-4 mr-2" />
+          {isCompleted ? "Reler" : "Ler encerramento"}
+        </Button>
+        {isCompleted && (
+          <Link to="/membros/app/conclusao" className="block">
+            <Button type="button" variant="ghost" size="sm" className="w-full">
+              Ver minha conclusão e certificado
+            </Button>
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

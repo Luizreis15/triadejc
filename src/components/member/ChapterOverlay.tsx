@@ -71,6 +71,10 @@ type ThemeChapterOverlayProps = {
   done: boolean;
   completing: boolean;
   onComplete: () => void;
+  /** Texto acima do título. Padrão: "Capítulo N". O encerramento usa "Encerramento". */
+  kicker?: string;
+  completeLabel?: string;
+  doneLabel?: string;
 };
 
 /** Confissões de Fé: o tema inteiro vira um capítulo, lido de uma vez. */
@@ -84,23 +88,26 @@ export function ThemeChapterOverlay({
   done,
   completing,
   onComplete,
+  kicker,
+  completeLabel = "Concluir capítulo",
+  doneLabel = "Capítulo concluído",
 }: ThemeChapterOverlayProps) {
   return (
     <ChapterOverlayShell
       open={open}
       onOpenChange={onOpenChange}
-      kicker={`Capítulo ${chapterNumber}`}
+      kicker={kicker ?? `Capítulo ${chapterNumber}`}
       title={themeTitle}
       footer={
         done ? (
           <Button variant="secondary" className="h-12 w-full" disabled>
             <CheckCircle2 className="mr-2 h-4 w-4" />
-            Capítulo concluído
+            {doneLabel}
           </Button>
         ) : (
           <Button className="member-read-cta h-12 w-full" onClick={onComplete} disabled={completing}>
             <CheckCircle2 className="mr-2 h-4 w-4" />
-            {completing ? "Concluindo..." : "Concluir capítulo"}
+            {completing ? "Concluindo..." : completeLabel}
           </Button>
         )
       }

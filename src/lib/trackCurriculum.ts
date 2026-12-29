@@ -1,5 +1,5 @@
 import { CAMINHAR_CURRICULUM, CAMINHAR_SLUG } from "@/lib/caminharCurriculum";
-import { CONFISSOES_CURRICULUM, CONFISSOES_SLUG, type ConfissaoModule } from "@/lib/confissoesCurriculum";
+import { CONFISSOES_CLOSING_DAY, CONFISSOES_CURRICULUM, CONFISSOES_SLUG, type ConfissaoModule } from "@/lib/confissoesCurriculum";
 
 export type TrackCurriculum = ConfissaoModule[];
 
@@ -9,14 +9,16 @@ export type TrackLessonPlacement = {
   lessonIndex: number;
 };
 
-const TRACKS: Record<string, { curriculum: TrackCurriculum; declarationLabel: string }> = {
+const TRACKS: Record<string, { curriculum: TrackCurriculum; declarationLabel: string; closingDayNumbers: number[] }> = {
   [CONFISSOES_SLUG]: {
     curriculum: CONFISSOES_CURRICULUM,
     declarationLabel: "Confissão de Fé",
+    closingDayNumbers: [CONFISSOES_CLOSING_DAY],
   },
   [CAMINHAR_SLUG]: {
     curriculum: CAMINHAR_CURRICULUM,
     declarationLabel: "Eu declaro",
+    closingDayNumbers: [],
   },
 };
 
@@ -88,4 +90,15 @@ export function isLessonUnlocked<D extends TrackDayRef>(
   if (index <= 0) return true;
   if (isLessonDone(units[index], isDayDone)) return true;
   return isLessonDone(units[index - 1], isDayDone);
+}
+
+/** Dias que fecham o módulo no Encerramento, fora dos capítulos (Confissões de Fé: dia 30). */
+export function trackClosingDays<D extends TrackDayRef>(
+  track: { closingDayNumbers: number[] } | null,
+  days: D[],
+): D[] {
+  if (!track) return [];
+  return track.closingDayNumbers
+    .map((number) => days.find((day) => day.day_number === number))
+    .filter((day): day is D => Boolean(day));
 }

@@ -1,4 +1,4 @@
-import { trackFor, trackLessonUnits, isLessonDone, type TrackDayRef } from "@/lib/trackCurriculum";
+import { trackFor, trackLessonUnits, trackClosingDays, isLessonDone, type TrackDayRef } from "@/lib/trackCurriculum";
 
 export type ModuleSteps = { done: number; total: number; percent: number };
 
@@ -21,7 +21,7 @@ export function countModuleSteps(input: {
 
   const track = trackFor(slug ?? undefined);
   if (track) {
-    // Confissões de Fé: as etapas são os capítulos que aparecem na tela (8), não as aulas de cada um.
+    // Confissões de Fé: as etapas são os capítulos que aparecem na tela (8) e o encerramento, não as aulas.
     const units = trackLessonUnits(track.curriculum, days);
     const chapters = new Map<number, boolean>();
     for (const unit of units) {
@@ -30,6 +30,10 @@ export function countModuleSteps(input: {
     }
     total = chapters.size;
     done = [...chapters.values()].filter(Boolean).length;
+    // O dia de encerramento (Confissões de Fé: dia 30) conta como mais uma etapa, depois dos capítulos.
+    const closing = trackClosingDays(track, days);
+    total += closing.length;
+    done += closing.filter((day) => isDayDone(day.id)).length;
   } else {
     total += days.length;
     done += days.filter((day) => isDayDone(day.id)).length;
