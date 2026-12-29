@@ -417,7 +417,7 @@ export default function JourneyCompletion() {
                 <p className="text-foreground italic font-serif leading-relaxed">
                   "{fav.confession_text}"
                 </p>
-                <div className="flex gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1">
                   <Button
                     variant="ghost"
                     size="sm"
