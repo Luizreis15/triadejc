@@ -1,34 +1,15 @@
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, FileDown, Gift } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { Skeleton } from "@/components/ui/skeleton";
-import { SignedFileLink } from "@/components/member/SignedFileLink";
-import { MemberEmptyState } from "@/components/member/MemberState";
 
 /**
  * Planner Presença: presente que acompanha a Jornada.
- * Não conta no progresso. Usa o PDF que já está em module_pdfs.
+ * Não conta no progresso. O PDF fica em public/pdfs desta versão do site,
+ * então trocar o arquivo aqui não mexe no Storage nem no site antigo.
  */
-export function usePlannerPdf() {
-  return useQuery({
-    queryKey: ["planner-presenca-pdf"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("module_pdfs")
-        .select("id, title, file_url")
-        .ilike("title", "Planner%Presen%")
-        .order("order_index")
-        .limit(1)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
-  });
-}
+const PLANNER_PDF_PATH = "/pdfs/planner-presenca-30-dias.pdf";
 
 export default function Planner() {
-  const { data: pdf, isLoading } = usePlannerPdf();
+  const plannerHref = new URL(PLANNER_PDF_PATH, window.location.origin).toString();
 
   return (
     <div className="space-y-6 pb-8">
@@ -49,29 +30,20 @@ export default function Planner() {
         </p>
       </section>
 
-      {isLoading ? (
-        <Skeleton className="h-20 w-full rounded-xl" />
-      ) : pdf ? (
-        <SignedFileLink
-          href={pdf.file_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/40 transition-colors"
-        >
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-            <FileDown className="w-5 h-5 text-primary" />
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-foreground">Baixar o Planner em PDF</p>
-            <p className="text-xs text-muted-foreground">Pode imprimir ou usar no celular</p>
-          </div>
-        </SignedFileLink>
-      ) : (
-        <MemberEmptyState
-          title="Planner em preparação"
-          body="O arquivo do Planner aparece aqui assim que for publicado."
-        />
-      )}
+      <a
+        href={plannerHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-3 p-4 bg-card rounded-xl border border-border/50 hover:border-primary/40 transition-colors"
+      >
+        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+          <FileDown className="w-5 h-5 text-primary" />
+        </div>
+        <div className="flex-1">
+          <p className="text-sm font-medium text-foreground">Baixar o Planner em PDF</p>
+          <p className="text-xs text-muted-foreground">Pode imprimir ou usar no celular</p>
+        </div>
+      </a>
     </div>
   );
 }

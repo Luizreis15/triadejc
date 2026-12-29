@@ -3,17 +3,18 @@ E=html.escape
 FONTS=open('/tmp/jpdf/fonts/local.css').read()
 IMG='/tmp/jpdf/v3/img'
 CSS=FONTS+r'''
-@page { size:A4; margin:21mm 20mm 22mm 20mm; background:#F6F3EC url(file://IMG/c2/page.jpg) no-repeat -20mm -21mm; background-size:210mm 297mm;
-  @bottom-left { content:"JORNADA DE TRANSFORMAÇÃO INTERIOR  ·  PLANNER PRESENÇA"; font:700 6pt Manrope; letter-spacing:.22em; color:#535C3D; vertical-align:top; padding-top:5mm }
-  @bottom-right { content:string(sec); font:700 6pt Manrope; letter-spacing:.22em; color:#8E7840; vertical-align:top; padding-top:5mm }
+@page { size:A4; margin:21mm 20mm 22mm 20mm; background:#F6F3EC url(file://IMG/c2/page-clean.jpg) no-repeat -20mm -21mm; background-size:210mm 297mm;
+  @top-center { content:""; width:170mm; border-bottom:.6pt solid #CDBF9F; vertical-align:bottom; margin-bottom:8mm }
+  @bottom-left { content:"JORNADA DE TRANSFORMAÇÃO INTERIOR  ·  PLANNER PRESENÇA"; width:120mm; border-top:.6pt solid #CDBF9F; font:700 6pt Manrope; letter-spacing:.22em; color:#535C3D; vertical-align:top; text-align:left; margin-top:5mm; padding-top:3.2mm }
+  @bottom-right { content:string(sec); width:50mm; border-top:.6pt solid #CDBF9F; font:700 6pt Manrope; letter-spacing:.22em; color:#8E7840; vertical-align:top; text-align:right; margin-top:5mm; padding-top:3.2mm }
 }
 @page cover { margin:0; background:#535C3D url(file://IMG/c3/cover.jpg) no-repeat; background-size:210mm 297mm;
-  @bottom-left{content:none} @bottom-right{content:none} }
+  @top-center{content:none;border:0} @bottom-left{content:none;border:0} @bottom-right{content:none;border:0} }
 html{ font-family:Manrope; font-size:9.6pt; color:#3E332D; line-height:1.5 }
 body{ margin:0 }
 .sec{ string-set:sec content(); display:block; height:0; overflow:hidden; visibility:hidden; font-size:1pt }
 section.pg{ break-before:page; position:relative }
-.top{ padding-top:5mm; display:flex; justify-content:space-between; align-items:flex-start }
+.top{ padding-top:1mm; display:flex; justify-content:space-between; align-items:flex-start }
 .kick{ font:700 6.8pt Manrope; letter-spacing:.3em; color:#8E7840; text-transform:uppercase }
 h1{ font:400 25pt/1.1 Fraunces; color:#535C3D; margin:2mm 0 1.5mm }
 h1 em{ font-style:italic }
