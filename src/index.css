@@ -620,6 +620,13 @@
     min-height: 100svh;
   }
 
+  /* A foto preenche a coluna sem esticar a página além da tela,
+     assim o nome da Jornada fica visível já na primeira vista. */
+  .al-auth-photo img {
+    position: absolute;
+    inset: 0;
+  }
+
   .al-auth-photo::after {
     background: linear-gradient(90deg, hsl(77 22% 14% / 0) 55%, hsl(77 22% 14% / 0.2) 85%, hsl(42 36% 95% / 0.9) 100%);
   }
