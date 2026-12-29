@@ -1,4 +1,5 @@
 -- Ajustes da Jordana (teste de 28/12): trocas de texto no banco da Jornada, num script só.
+-- VERSÃO FINAL (29/12): já inclui os versículos na NVI (item 9). O item 8 ("Você continua") não precisa de banco.
 -- NÃO é migration: fica em docs/ para o Edu revisar e rodar à mão no SQL Editor do Supabase da Jordana.
 -- Junta e substitui os scripts de 19/12 (renomear-produto... e textos-sela-capitulo6-confissoes.sql):
 -- quem rodar este não precisa rodar aqueles.
@@ -120,6 +121,53 @@ WHERE title LIKE '%Planner da Presença%';
 UPDATE public.module_cards SET content_md = replace(content_md, 'Planner da Presença', 'Planner Presença')
 WHERE content_md LIKE '%Planner da Presença%';
 
+-- 8. Versículos de Confissões de Fé por extenso, na NVI (item 9).
+--    Copiados da NVI (Biblica, no YouVersion) e conferidos um a um em 29/12. A tela já mostra estes textos.
+--    Só preenche dia com verse_text vazio e com a mesma referência daqui (o traço de intervalo pode ser – ou -).
+--    O dia 16 (antiga pausa, escondido na tela) fica de fora.
+UPDATE public.module_days d
+SET verse_text = v.texto
+FROM public.modules m,
+(VALUES
+  (1, 'Salmos 46:10', 'Parem de lutar e saibam que eu sou Deus! Serei exaltado entre as nações, serei exaltado na terra.'),
+  (2, 'Isaías 43:19', 'Vejam, eu farei uma coisa nova! Ela está prestes a acontecer! Vocês não a percebem? Até no deserto vou abrir um caminho e riachos no ermo.'),
+  (3, '1 Pedro 5:7', 'Lancem sobre ele toda a sua ansiedade, porque ele cuida de vocês.'),
+  (4, '2 Coríntios 12:9', 'Ele, porém, me disse: ‘A minha graça é suficiente para você, pois o meu poder se aperfeiçoa na fraqueza’. Portanto, eu me gloriarei ainda mais alegremente nas minhas fraquezas, para que o poder de Cristo repouse em mim.'),
+  (5, 'Filipenses 4:7', 'Então, a paz de Deus, que excede todo o entendimento, guardará o coração e os pensamentos de vocês em Cristo Jesus.'),
+  (6, 'Romanos 15:13', 'Que o Deus da esperança os encha de toda alegria e paz por crerem nele, para que vocês transbordem na esperança e no poder do Espírito Santo.'),
+  (7, '2 Coríntios 10:12', 'Não temos a pretensão de nos igualar ou de nos comparar com alguns que recomendam a si mesmos. Quando eles se medem e se comparam consigo mesmos, agem sem entendimento.'),
+  (8, 'Mateus 5:14', 'Vocês são a luz do mundo. Não se pode esconder uma cidade construída sobre um monte.'),
+  (9, 'Mateus 5:16', 'Da mesma forma, brilhe a luz de vocês diante dos homens, para que vejam as suas boas obras e glorifiquem a seu Pai, que está nos céus.'),
+  (10, 'Ester 4:14', 'Se você ficar calada nesta hora, socorro e livramento surgirão de outra parte para os judeus, mas você e a família do seu pai serão mortos. Quem sabe se não foi para um momento como este que você chegou à posição de rainha?'),
+  (11, 'Romanos 8:37', 'Mas em todas essas coisas somos mais que vencedores por meio daquele que nos amou.'),
+  (12, 'Deuteronômio 31:8', 'O próprio SENHOR irá à sua frente e estará com você; ele nunca o deixará nem o abandonará. Não tenha medo! Não desanime!'),
+  (13, 'João 15:16', 'Vocês não me escolheram, mas eu os escolhi e designei para que vão e deem fruto, um fruto que permaneça, a fim de que o Pai dê a vocês o que pedirem em meu nome.'),
+  (14, 'Gálatas 6:9', 'Não nos cansemos de fazer o bem, pois no tempo próprio colheremos se não desistirmos.'),
+  (15, 'Jeremias 31:3', 'O SENHOR lhe apareceu no passado, dizendo: ‘Eu a amei com amor eterno; com amor leal a atraí’.'),
+  (17, 'Tiago 1:5', 'Se algum de vocês tem falta de sabedoria, peça-a a Deus, que a todos dá generosamente sem reprovar ninguém, e lhe será concedida.'),
+  (18, 'Lamentações 3:22-23', 'Graças ao grande amor do SENHOR é que não somos consumidos, pois as suas misericórdias são inesgotáveis. Renovam-se cada manhã; grande é a sua fidelidade!'),
+  (19, '2 Coríntios 5:7', 'Pois vivemos por fé, não pelo que vemos.'),
+  (20, 'Provérbios 31:25', 'Reveste-se de força e dignidade; sorri diante do futuro.'),
+  (21, 'Filipenses 4:6-7', 'Não andem ansiosos por coisa alguma, mas em tudo, por meio da oração e da súplica, com ação de graças, apresentem os seus pedidos a Deus. Então, a paz de Deus, que excede todo o entendimento, guardará o coração e os pensamentos de vocês em Cristo Jesus.'),
+  (22, 'Tiago 1:19', 'Meus amados irmãos, tenham isto em mente: sejam todos prontos para ouvir, tardios para falar e tardios para irar-se.'),
+  (23, 'Mateus 5:9', 'Bem-aventurados os pacificadores, pois serão chamados filhos de Deus.'),
+  (24, 'Provérbios 15:1', 'A resposta calma desvia a fúria, mas a palavra ríspida desperta a ira.'),
+  (25, 'Colossenses 3:13', 'Suportem uns aos outros e perdoem as queixas que tiverem uns contra os outros. Perdoem como o Senhor os perdoou.'),
+  (26, 'Efésios 2:10', 'Porque fomos feitos por Deus, criados em Cristo Jesus, para boas obras, as quais Deus preparou previamente para que andássemos nelas.'),
+  (27, 'Romanos 8:1', 'Portanto, agora já não há condenação para os que estão em Cristo Jesus.'),
+  (28, '1 Coríntios 6:20', 'Foram comprados por um preço. Portanto, glorifiquem a Deus com o corpo de vocês.'),
+  (29, 'Provérbios 4:23', 'Acima de tudo, guarde o seu coração, pois dele origina a vida.'),
+  (30, 'Filipenses 1:6', 'Estou convencido de que aquele que começou a boa obra em vocês há de completá-la até o dia de Cristo Jesus.')
+) AS v(dia, referencia, texto)
+WHERE m.id = d.module_id AND m.slug = 'confissoes-de-fe'
+  AND d.day_number = v.dia
+  AND coalesce(btrim(d.verse_text), '') = ''
+  AND lower(regexp_replace(btrim(d.verse_reference), '[‐-―]', '-', 'g')) = lower(v.referencia);
+
+-- 9. "Você continua" (item 8): é o título do dia 30. Não muda nada no banco.
+--    O dia 30 saiu do Capítulo 8 e aparece no Encerramento, depois da Reflexão final, só pelo código.
+--    A frase do dia 19 ("importa como você continua") fica como está.
+
 COMMIT;
 
 -- Conferência (fica depois do COMMIT para o SQL Editor mostrar esta tabela): todas as linhas devem dar 0.
@@ -141,4 +189,8 @@ UNION ALL SELECT '"Planner da Presença"', (SELECT count(*) FROM public.module_p
 UNION ALL SELECT 'Segundos textos de Confissões sem confissão', count(*)
   FROM public.module_days d JOIN public.modules m ON m.id = d.module_id
   WHERE m.slug = 'confissoes-de-fe' AND d.day_number IN (9, 14, 23, 25, 28, 30)
-    AND coalesce(btrim(d.confession_text), '') = '';
+    AND coalesce(btrim(d.confession_text), '') = ''
+UNION ALL SELECT 'Versículos de Confissões sem texto (fora o dia 16)', count(*)
+  FROM public.module_days d JOIN public.modules m ON m.id = d.module_id
+  WHERE m.slug = 'confissoes-de-fe' AND d.day_number <> 16
+    AND coalesce(btrim(d.verse_reference), '') <> '' AND coalesce(btrim(d.verse_text), '') = '';
