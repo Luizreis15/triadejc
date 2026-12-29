@@ -708,7 +708,7 @@ function ClosureCard({
       </div>
       
       {card.content_md && (
-        <MarkdownPreview content={card.content_md} lineClamp={4} className="pl-7" />
+        <MarkdownPreview content={cleanContent(card.content_md)} lineClamp={4} className="pl-7" />
       )}
       
       <div className="flex gap-2 pl-7">
