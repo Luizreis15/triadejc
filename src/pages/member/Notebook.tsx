@@ -18,7 +18,7 @@ import { MemberErrorState } from "@/components/member/MemberState";
 import { MarkdownContent } from "@/components/member/MarkdownPreview";
 import { ChapterOverlayShell } from "@/components/member/ChapterOverlay";
 import { FinalReflectionOverlay } from "@/components/member/FinalReflection";
-import { cleanContent, finaleFor, finalReflectionKey } from "@/lib/novaEstrutura";
+import { finaleFor, finalReflectionKey } from "@/lib/novaEstrutura";
 import { buildJornadaPdf, JORNADA_NAME, type PdfPart } from "@/lib/jornadaPdf";
 
 /** O devocional de sete dias pertence ao Cadeias Invisíveis no banco. */
@@ -206,9 +206,11 @@ export default function Notebook() {
       module,
       name: finale.exercise,
       exercise,
-      instructions: cleanContent(exercise?.description || activity?.content_md || ""),
-      scripture: exercise?.scripture_text ? { text: exercise.scripture_text, reference: exercise.scripture_reference } : undefined,
-      questions: exercise?.prompt_questions.length ? exercise.prompt_questions : ["Escreva aqui o seu exercício."],
+      // As perguntas do exercício vêm da lista da Jordana (MODULE_FINALE), não do banco: lá ainda há
+      // "Aguardando conteúdo", "Pergunta placeholder" e, no Cadeias, as perguntas do Mapeando Minhas Cadeias.
+      instructions: "",
+      scripture: undefined,
+      questions: [...finale.exerciseQuestions],
       entry,
       answers: parseAnswers(entry?.content_md),
       activity,
@@ -536,7 +538,7 @@ function ModuleExerciseOverlay({
       kicker={item.module.title}
       title={`Exercício · ${item.name}`}
       footer={
-        <Button className="member-read-cta h-12 w-full" onClick={() => void save()} disabled={saving || !hasText(answers)}>
+        <Button className="member-read-cta h-12 w-full" onClick={() => void save()} disabled={saving || (!item.entry && !hasText(answers))}>
           <CheckCircle2 className="mr-2 h-4 w-4" />
           {saving ? "Salvando..." : "Salvar no Caderno"}
         </Button>

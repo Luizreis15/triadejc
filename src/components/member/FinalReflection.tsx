@@ -92,6 +92,7 @@ export function FinalReflectionOverlay({
     }
   };
 
+  // Com uma reflexão já guardada, salvar com os campos vazios apaga o que estava escrito.
   const filled = answers.some((answer) => answer.trim().length > 0);
 
   return (
@@ -101,7 +102,7 @@ export function FinalReflectionOverlay({
       kicker={moduleTitle}
       title="Reflexão final"
       footer={
-        <Button className="member-read-cta h-12 w-full" onClick={() => void save()} disabled={saving || !filled}>
+        <Button className="member-read-cta h-12 w-full" onClick={() => void save()} disabled={saving || (!filled && !entry?.id)}>
           <CheckCircle2 className="mr-2 h-4 w-4" />
           {saving ? "Salvando..." : "Salvar no Caderno"}
         </Button>
@@ -127,4 +128,15 @@ export function FinalReflectionOverlay({
       ))}
     </ChapterOverlayShell>
   );
+}
+
+/** A reflexão guardada tem alguma resposta escrita? (Salvar tudo vazio deixa a linha sem texto.) */
+export function reflectionHasText(content?: string | null) {
+  if (!content) return false;
+  try {
+    const parsed: unknown = JSON.parse(content);
+    return Array.isArray(parsed) && parsed.some((item) => typeof item?.answer === "string" && item.answer.trim().length > 0);
+  } catch {
+    return content.trim().length > 0;
+  }
 }

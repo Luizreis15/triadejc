@@ -18,7 +18,8 @@ import { useQuery as useRQQuery } from "@tanstack/react-query";
 import ProductDetail from "./ProductDetail";
 import { trackFor, trackLessonUnits, isLessonDone } from "@/lib/trackCurriculum";
 import { ThemeChapterOverlay } from "@/components/member/ChapterOverlay";
-import { FinalReflectionOverlay, useFinalReflection } from "@/components/member/FinalReflection";
+import { FinalReflectionOverlay, useFinalReflection, reflectionHasText } from "@/components/member/FinalReflection";
+import { useAuth } from "@/hooks/useAuth";
 import { isRetiredModule, isVisibleCard, isSelahCard, displayCardTitle, displayModuleDescription, finaleFor, cleanContent } from "@/lib/novaEstrutura";
 import { buildJornadaPdf, pdfFileName, JORNADA_NAME, type PdfPart } from "@/lib/jornadaPdf";
 import { countModuleSteps } from "@/lib/moduleProgress";
@@ -167,7 +168,33 @@ export default function ModuleDetail() {
 
   const finale = finaleFor(slug);
   const { data: reflectionEntry } = useFinalReflection(slug ?? "");
-  const reflectionSaved = !!reflectionEntry;
+  const reflectionSaved = reflectionHasText(reflectionEntry?.content_md);
+
+  // O exercício conta como feito quando há resposta escrita no Caderno (ou a atividade antiga foi marcada).
+  const { user } = useAuth();
+  const { data: exerciseWritten = false } = useRQQuery({
+    queryKey: ["exercise-entries", user?.id, slug],
+    enabled: !!user?.id && !!slug && !!finale,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("notebook_entries")
+        .select("content_md")
+        .eq("user_id", user!.id)
+        .eq("section", "exercise")
+        .eq("module_slug", slug!);
+      if (error) throw error;
+      return (data ?? []).some((row) => {
+        try {
+          const parsed: unknown = JSON.parse(row.content_md ?? "");
+          if (Array.isArray(parsed)) return parsed.some((v) => typeof v === "string" && v.trim());
+        } catch {
+          /* texto solto */
+        }
+        return !!row.content_md?.trim();
+      });
+    },
+  });
+  const exerciseDone = exerciseWritten || activityCards.some((card) => isCardCompleted(card.id));
 
   const completeChapter = async (index: number) => {
     const chapter = chapters[index];
@@ -226,13 +253,10 @@ export default function ModuleDetail() {
         parts.push({ kind: "section", label: `Dia ${day.day_number}`, title: day.title });
         dayParts(day, false);
       });
-      if (activityCards.length > 0) {
-        parts.push({ kind: "section", label: "Exercício", title: finale?.exercise ?? displayCardTitle(activityCards[0].title) });
-        activityCards.forEach((card, index) => {
-          if (index > 0 || !finale) parts.push({ kind: "title", text: displayCardTitle(card.title) });
-          if (card.content_md) parts.push({ kind: "markdown", text: cleanContent(card.content_md) });
-        });
-        parts.push({ kind: "note", text: "Escreva o exercício no seu Caderno, na área de membros, para ele ficar guardado." });
+      if (finale) {
+        parts.push({ kind: "section", label: "Exercício", title: finale.exercise });
+        parts.push({ kind: "questions", items: [...finale.exerciseQuestions], lines: 7 });
+        parts.push({ kind: "note", text: "Você também pode escrever o exercício no seu Caderno, na área de membros, para ele ficar guardado." });
       }
       if (finale) {
         parts.push({ kind: "section", label: "Reflexão final", title: "Antes de fechar o módulo" });
@@ -432,21 +456,11 @@ export default function ModuleDetail() {
         </div>
       )}
 
-      {/* EXERCÍCIO DO MÓDULO */}
-      {activityCards.length > 0 && (
+      {/* EXERCÍCIO DO MÓDULO: o mesmo nos três módulos, entre Capítulos e Reflexão final */}
+      {finale && slug && (
         <div ref={activityRef}>
-          <ContentSection
-            title={finale ? `Exercício · ${finale.exercise}` : "Exercício"}
-            icon={<PenLine className="w-5 h-5 text-accent" />}
-          >
-            {activityCards.map((card) => (
-              <ActivityCard
-                key={card.id}
-                card={card}
-                moduleSlug={slug!}
-                isCompleted={isCardCompleted(card.id)}
-              />
-            ))}
+          <ContentSection title={`Exercício · ${finale.exercise}`} icon={<PenLine className="w-5 h-5 text-accent" />}>
+            <ExerciseBlock questions={finale.exerciseQuestions} moduleSlug={slug} isCompleted={exerciseDone} />
           </ContentSection>
         </div>
       )}
@@ -719,57 +733,39 @@ function ClosureCard({
 }
 
 // Activity Card Component
-function ActivityCard({ 
-  card, 
+function ExerciseBlock({
+  questions,
   moduleSlug,
   isCompleted,
-}: { 
-  card: ModuleCard; 
+}: {
+  questions: string[];
   moduleSlug: string;
   isCompleted?: boolean;
 }) {
   return (
     <div className={cn(
-      "p-4 rounded-xl border space-y-3",
-      isCompleted 
-        ? "bg-accent/10 border-accent/35" 
+      "p-5 rounded-xl border space-y-3",
+      isCompleted
+        ? "bg-accent/10 border-accent/35"
         : "bg-gradient-to-br from-accent/10 to-accent/5 border-accent/35"
     )}>
-      <div className="flex items-start gap-2">
-        {isCompleted ? (
-          <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-        ) : (
-          <PenLine className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-        )}
-        <h3 className={cn(
-          "font-serif font-medium",
-          isCompleted ? "text-muted-foreground" : "text-foreground"
-        )}>{card.title}</h3>
-      </div>
-      
-      {card.content_md && (
-        <MarkdownPreview content={card.content_md} lineClamp={5} />
-      )}
-      
-      <div className="flex gap-2">
-        <Link to={`/membros/app/caderno?exercicio=${moduleSlug}`} className="flex-1">
-          <Button 
-            variant={isCompleted ? "outline" : "default"} 
-            className={cn(
-              "w-full",
-              !isCompleted && "bg-accent hover:bg-accent"
-            )}
-          >
-            <PenLine className="w-4 h-4 mr-2" />
-            {isCompleted ? "Ver no Caderno" : "Fazer no Caderno"}
-          </Button>
-        </Link>
-      </div>
-      {!isCompleted && (
-        <p className="text-xs text-muted-foreground">
-          Esta atividade fica concluída quando você salva o exercício no Caderno.
-        </p>
-      )}
+      <ol className="space-y-1.5 text-sm text-muted-foreground list-decimal pl-5">
+        {questions.map((question) => (
+          <li key={question}>{question}</li>
+        ))}
+      </ol>
+      <Link to={`/membros/app/caderno?exercicio=${moduleSlug}`} className="block">
+        <Button
+          variant={isCompleted ? "outline" : "default"}
+          className={cn("member-read-cta w-full", !isCompleted && "bg-accent hover:bg-accent")}
+        >
+          {isCompleted ? <CheckCircle2 className="w-4 h-4 mr-2" /> : <PenLine className="w-4 h-4 mr-2" />}
+          {isCompleted ? "Ver no Caderno" : "Fazer no Caderno"}
+        </Button>
+      </Link>
+      <p className="text-xs text-muted-foreground text-center">
+        O que você escrever fica guardado no seu Caderno.
+      </p>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { SignedFileLink } from "@/components/member/SignedFileLink";
 import { MemberEmptyState } from "@/components/member/MemberState";
 
 /**
- * Planner da Presença: presente que acompanha a Jornada.
+ * Planner Presença: presente que acompanha a Jornada.
  * Não conta no progresso. Usa o PDF que já está em module_pdfs.
  */
 export function usePlannerPdf() {
@@ -17,7 +17,7 @@ export function usePlannerPdf() {
       const { data, error } = await supabase
         .from("module_pdfs")
         .select("id, title, file_url")
-        .ilike("title", "Planner da Presen%")
+        .ilike("title", "Planner%Presen%")
         .order("order_index")
         .limit(1)
         .maybeSingle();
@@ -42,7 +42,7 @@ export default function Planner() {
           <Gift className="w-3.5 h-3.5" />
           Presente para você
         </span>
-        <h1 className="font-serif text-2xl font-semibold text-foreground">Planner da Presença</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">Planner Presença</h1>
         <p className="text-muted-foreground leading-relaxed">
           Um companheiro para os seus dias. Use no seu ritmo, junto com a Jornada ou depois dela,
           para guardar o que Deus for falando com você.

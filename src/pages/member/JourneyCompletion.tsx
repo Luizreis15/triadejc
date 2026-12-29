@@ -14,10 +14,17 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import jsPDF from "jspdf";
+import { findConfissaoLesson } from "@/lib/confissoesCurriculum";
+
+/** "Capítulo 1 · Chegar": de onde vem a confissão favorita, como o curso está dividido hoje. */
+function favoriteOrigin(dayNumber: number, title?: string | null) {
+  const place = findConfissaoLesson(dayNumber);
+  return place ? `Capítulo ${place.module.index} · ${place.module.title}` : title ?? "";
+}
 
 // Maintenance plan (static)
 const MAINTENANCE_PLAN = [
-  { day: 1, title: "Selá semanal: pausa e revisão", icon: "🧘" },
+  { day: 1, title: "Pausa e revisão da semana", icon: "🧘" },
   { day: 2, title: "Confissão Mestre (1–3 frases)", icon: "✨" },
   { day: 3, title: "Palavra + 1 decisão prática", icon: "📖" },
   { day: 4, title: "Oração curta + gratidão", icon: "🙏" },
@@ -194,73 +201,85 @@ export default function JourneyCompletion() {
     }
   };
 
-  // Generate certificate PDF
+  // Certificado em PDF, na identidade da Jornada: marfim, oliva e dourado.
   const generateCertificate = () => {
     const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
     const w = doc.internal.pageSize.getWidth();
     const h = doc.internal.pageSize.getHeight();
+    const OLIVA: [number, number, number] = [83, 92, 61];
+    const DOURADO: [number, number, number] = [182, 154, 92];
+    const CAFE: [number, number, number] = [74, 56, 48];
+    const AZUL: [number, number, number] = [25, 40, 63];
 
-    // Background
-    doc.setFillColor(37, 50, 68);
+    doc.setFillColor(246, 243, 236);
     doc.rect(0, 0, w, h, "F");
+    doc.setFillColor(...OLIVA);
+    doc.rect(0, 0, w, 7, "F");
+    doc.rect(0, h - 7, w, 7, "F");
 
-    // Inner frame
-    doc.setDrawColor(212, 158, 158);
-    doc.setLineWidth(1.5);
-    doc.roundedRect(15, 15, w - 30, h - 30, 5, 5, "S");
-    doc.roundedRect(18, 18, w - 36, h - 36, 4, 4, "S");
+    doc.setDrawColor(...DOURADO);
+    doc.setLineWidth(0.8);
+    doc.rect(14, 16, w - 28, h - 32);
+    doc.setLineWidth(0.25);
+    doc.rect(17.5, 19.5, w - 35, h - 39);
 
-    // Title
-    doc.setTextColor(240, 226, 210);
-    doc.setFontSize(14);
-    doc.setFont("helvetica", "normal");
-    doc.text("✦", w / 2, 38, { align: "center" });
+    // Losango dourado no topo (as fontes padrão não têm o ✦).
+    const cx = w / 2;
+    doc.setFillColor(...DOURADO);
+    doc.lines([[3, 3], [-3, 3], [-3, -3], [3, -3]], cx, 33, [1, 1], "F", true);
 
-    doc.setFontSize(28);
     doc.setFont("helvetica", "bold");
-    doc.setTextColor(255, 255, 255);
-    doc.text("Certificado de Conclusão", w / 2, 52, { align: "center" });
+    doc.setFontSize(9);
+    doc.setTextColor(...DOURADO);
+    doc.text(BRAND_NAME.toUpperCase(), cx, 49, { align: "center", charSpace: 1.4 });
 
-    // Divider
-    doc.setDrawColor(212, 158, 158);
+    doc.setFont("times", "bold");
+    doc.setFontSize(34);
+    doc.setTextColor(...OLIVA);
+    doc.text("Certificado de Conclusão", cx, 66, { align: "center" });
+
+    doc.setDrawColor(...DOURADO);
     doc.setLineWidth(0.5);
-    doc.line(w / 2 - 40, 58, w / 2 + 40, 58);
+    doc.line(cx - 32, 73, cx + 32, 73);
 
-    // Body
-    doc.setFontSize(13);
     doc.setFont("helvetica", "normal");
-    doc.setTextColor(240, 226, 210);
-    doc.text("Certificamos que", w / 2, 72, { align: "center" });
+    doc.setFontSize(12.5);
+    doc.setTextColor(...CAFE);
+    doc.text("Certificamos que", cx, 88, { align: "center" });
 
+    doc.setFont("times", "bolditalic");
+    doc.setFontSize(28);
+    doc.setTextColor(...AZUL);
+    doc.text(profile?.name || "Aluna", cx, 103, { align: "center" });
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(12.5);
+    doc.setTextColor(...CAFE);
+    doc.text("concluiu com dedicação a", cx, 117, { align: "center" });
+
+    doc.setFont("times", "bold");
     doc.setFontSize(22);
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(212, 158, 158);
-    doc.text(profile?.name || "Aluna", w / 2, 85, { align: "center" });
+    doc.setTextColor(...OLIVA);
+    doc.text(BRAND_NAME, cx, 131, { align: "center" });
 
-    doc.setFontSize(13);
-    doc.setFont("helvetica", "normal");
-    doc.setTextColor(240, 226, 210);
-    doc.text("concluiu com dedicação a", w / 2, 98, { align: "center" });
-
-    doc.setFontSize(18);
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(255, 255, 255);
-    doc.text("Jornada Confissões de Fé — 30 Dias", w / 2, 112, { align: "center" });
-
-    doc.setFontSize(12);
-    doc.setFont("helvetica", "normal");
-    doc.setTextColor(240, 226, 210);
     const dateStr = completionDate
       ? new Date(completionDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })
       : new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
-    doc.text(`Concluído em ${dateStr}`, w / 2, 125, { align: "center" });
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.setTextColor(...CAFE);
+    doc.text(`Concluído em ${dateStr}`, cx, 143, { align: "center" });
 
-    // Footer
-    doc.setFontSize(10);
-    doc.setTextColor(160, 160, 160);
-    doc.text(`${BRAND_NAME} · Jordana Cantarelli`, w / 2, h - 28, { align: "center" });
+    // Assinatura
+    doc.setDrawColor(...DOURADO);
+    doc.setLineWidth(0.4);
+    doc.line(cx - 38, h - 44, cx + 38, h - 44);
+    doc.setFont("times", "italic");
+    doc.setFontSize(15);
+    doc.setTextColor(...OLIVA);
+    doc.text("Jordana Cantarelli", cx, h - 37, { align: "center" });
 
-    doc.save("certificado-jornada-30-dias.pdf");
+    doc.save("certificado-jornada-de-transformacao-interior.pdf");
     toast({ title: "Certificado baixado! 🎓" });
   };
 
@@ -294,7 +313,7 @@ export default function JourneyCompletion() {
         <div className="space-y-2">
           <h1 className="font-serif text-2xl font-semibold text-foreground">Conclusão da Jornada</h1>
           <p className="text-muted-foreground max-w-sm">
-            Conclua o Dia 30 para liberar sua conclusão.
+            Conclua o último capítulo de Confissões de Fé para liberar sua conclusão.
           </p>
         </div>
         <Link to="/membros/app/modulos/confissoes-de-fe">
@@ -329,16 +348,11 @@ export default function JourneyCompletion() {
         </div>
         <div className="space-y-2">
           <h1 className="font-serif text-2xl font-semibold text-foreground">Você concluiu a Jornada</h1>
-          <p className="text-muted-foreground">30 dias. 30 passos. Uma nova fase.</p>
           <p className="text-sm text-muted-foreground italic">
             O que Deus começou em você não termina aqui.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-accent/15 text-accent px-3 py-1.5 rounded-full">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            {completedDaysCount}/30 dias
-          </span>
           <span className="inline-flex items-center text-xs font-medium bg-primary/10 text-primary px-3 py-1.5 rounded-full">
             📅 {formattedDate}
           </span>
@@ -349,18 +363,18 @@ export default function JourneyCompletion() {
       <section className="bg-card rounded-2xl border border-border/50 overflow-hidden">
         {/* Certificate preview */}
         <div className="bg-gradient-to-br from-[hsl(var(--primary))] to-[hsl(var(--primary)/0.8)] p-6 text-center space-y-2">
-          <p className="text-primary-foreground/60 text-xs uppercase tracking-widest">✦</p>
+          <p className="text-[hsl(var(--al-gold))] text-xs uppercase tracking-widest" aria-hidden>✦</p>
           <h2 className="font-serif text-xl font-semibold text-primary-foreground">Certificado de Conclusão</h2>
           <div className="w-16 h-px bg-primary-foreground/30 mx-auto" />
           <p className="text-primary-foreground/80 text-sm">
             {profile?.name || "Aluna"}
           </p>
-          <p className="text-primary-foreground/60 text-xs">
-            Jornada Confissões de Fé — 30 Dias
+          <p className="text-primary-foreground/70 text-xs">
+            {BRAND_NAME}
           </p>
         </div>
-        <div className="p-4 flex gap-3">
-          <Button onClick={generateCertificate} className="flex-1">
+        <div className="p-4 flex flex-col gap-3 sm:flex-row">
+          <Button onClick={generateCertificate} className="w-full sm:flex-1">
             <Download className="w-4 h-4 mr-2" />
             Baixar PDF
           </Button>
@@ -370,7 +384,7 @@ export default function JourneyCompletion() {
               generateCertificate();
               toast({ title: "PDF gerado para compartilhar! 📤" });
             }}
-            className="flex-1"
+            className="w-full sm:flex-1"
           >
             <Share2 className="w-4 h-4 mr-2" />
             Compartilhar
@@ -398,7 +412,7 @@ export default function JourneyCompletion() {
             {favorites.map((fav) => (
               <div key={fav.id} className="bg-card rounded-2xl border border-border/50 p-4 space-y-2">
                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  Dia {fav.day_number} — {fav.title}
+                  {favoriteOrigin(fav.day_number, fav.title)}
                 </p>
                 <p className="text-foreground italic font-serif leading-relaxed">
                   "{fav.confession_text}"
@@ -416,7 +430,7 @@ export default function JourneyCompletion() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => shareText(fav.confession_text || "", `Dia ${fav.day_number} — ${fav.title}`)}
+                    onClick={() => shareText(fav.confession_text || "", favoriteOrigin(fav.day_number, fav.title))}
                     className="h-8 text-xs"
                   >
                     <Share2 className="w-3.5 h-3.5 mr-1" />

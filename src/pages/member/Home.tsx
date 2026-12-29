@@ -250,7 +250,7 @@ export default function Home() {
         ))
       )}
 
-      {/* Presente: Planner da Presença. Fica fora do progresso. */}
+      {/* Presente: Planner Presença. Fica fora do progresso. */}
       <motion.section variants={itemVariants}>
         <Link
           to="/membros/app/planner"
@@ -261,7 +261,7 @@ export default function Home() {
           </div>
           <div className="flex-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--al-gold-text))]">Presente para você</p>
-            <p className="font-serif text-lg font-semibold text-foreground">Planner da Presença</p>
+            <p className="font-serif text-lg font-semibold text-foreground">Planner Presença</p>
           </div>
           <ArrowRight className="h-5 w-5 text-muted-foreground" />
         </Link>

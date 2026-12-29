@@ -104,7 +104,7 @@ export default function Login() {
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
         />
         <div className="absolute inset-x-0 bottom-0 z-10 hidden p-10 pb-12 min-[900px]:block">
-          <BrandWordmark className="text-5xl text-[hsl(42_36%_96%)]" emClassName="!text-[hsl(42_36%_96%)]" />
+          <BrandWordmark className="text-5xl text-[hsl(42_36%_96%)]" emClassName="!text-[hsl(42_36%_96%)]" smallClassName="!text-[hsl(42_36%_96%)]" />
           <p className="mt-4 max-w-sm font-serif text-lg italic leading-relaxed text-[hsl(42_30%_88%)]">
             {BRAND_TAGLINE}
           </p>

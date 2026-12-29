@@ -4,6 +4,7 @@ export type ModuleSteps = { done: number; total: number; percent: number };
 
 /**
  * Etapas de um módulo: leituras (cards) mais aulas (ou dias, fora das trilhas).
+ * Nas trilhas (Confissões de Fé) contam só os capítulos, como a aluna vê na tela.
  * Contar só os cards fazia Confissões de Fé fechar em 100% com a abertura lida
  * e Caminhar com Consciência aparecer como "0 de 0".
  */
@@ -20,9 +21,15 @@ export function countModuleSteps(input: {
 
   const track = trackFor(slug ?? undefined);
   if (track) {
+    // Confissões de Fé: as etapas são os capítulos que aparecem na tela (8), não as aulas de cada um.
     const units = trackLessonUnits(track.curriculum, days);
-    total += units.length;
-    done += units.filter((unit) => isLessonDone(unit, isDayDone)).length;
+    const chapters = new Map<number, boolean>();
+    for (const unit of units) {
+      const doneSoFar = chapters.get(unit.module.index) ?? true;
+      chapters.set(unit.module.index, doneSoFar && isLessonDone(unit, isDayDone));
+    }
+    total = chapters.size;
+    done = [...chapters.values()].filter(Boolean).length;
   } else {
     total += days.length;
     done += days.filter((day) => isDayDone(day.id)).length;

@@ -141,6 +141,8 @@ async function loadImage(url: string): Promise<{ data: string; ratio: number } |
 class Writer {
   doc: jsPDF;
   y = TOP;
+  /** Aperto do texto (1 = normal). Usado para não deixar poucas linhas sozinhas numa página. */
+  k = 1;
 
   constructor(private runningTitle: string) {
     this.doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
@@ -253,17 +255,18 @@ class Writer {
 
   lines(text: string, font: "times" | "helvetica", style: string, size: number, width = CONTENT_W) {
     this.doc.setFont(font, style);
-    this.doc.setFontSize(size);
+    this.doc.setFontSize(size * (this.k < 1 ? 0.5 + this.k / 2 : 1));
     return this.doc.splitTextToSize(sanitize(text), width) as string[];
   }
 
   /** Escreve linhas quebrando a página quando preciso. */
   write(lines: string[], x: number, lineHeight: number, rgb: RGB) {
+    const step = lineHeight * this.k;
     for (const line of lines) {
-      this.ensure(lineHeight);
+      this.ensure(step);
       this.color(rgb);
       this.doc.text(line, x, this.y);
-      this.y += lineHeight;
+      this.y += step;
     }
   }
 
@@ -417,40 +420,71 @@ class Writer {
   }
 }
 
+/** Menos que isto de texto na última página de uma seção conta como página quase vazia. */
+const SHORT_TAIL = 70;
+
+function renderPart(writer: Writer, part: PdfPart) {
+  switch (part.kind) {
+    case "section":
+      writer.section(part.label, part.title, part.newPage ?? true);
+      break;
+    case "title":
+      writer.title(part.text);
+      break;
+    case "markdown":
+      writer.markdown(part.text);
+      break;
+    case "verse":
+      writer.verse(part.text, part.reference);
+      break;
+    case "callout":
+      writer.callout(part.label, part.text);
+      break;
+    case "questions":
+      writer.questions(part.items, part.lines);
+      break;
+    case "answer":
+      writer.answer(part.question, part.answer);
+      break;
+    case "note":
+      writer.note(part.text);
+      break;
+  }
+}
+
+/** Partes agrupadas por seção: cada grupo começa numa página nova. */
+function groupBySection(parts: PdfPart[]) {
+  const groups: PdfPart[][] = [];
+  for (const part of parts) {
+    const startsPage = part.kind === "section" && (part.newPage ?? true);
+    if (startsPage || groups.length === 0) groups.push([]);
+    groups[groups.length - 1].push(part);
+  }
+  return groups;
+}
+
 export async function buildJornadaPdf(input: PdfDocument) {
   const writer = new Writer(input.runningTitle);
   await writer.cover(input.kicker, input.title, input.subtitle);
-  let started = false;
-  for (const part of input.parts) {
-    if (!started && part.kind !== "section") {
-      writer.newPage();
-    }
-    started = true;
-    switch (part.kind) {
-      case "section":
-        writer.section(part.label, part.title, part.newPage ?? true);
-        break;
-      case "title":
-        writer.title(part.text);
-        break;
-      case "markdown":
-        writer.markdown(part.text);
-        break;
-      case "verse":
-        writer.verse(part.text, part.reference);
-        break;
-      case "callout":
-        writer.callout(part.label, part.text);
-        break;
-      case "questions":
-        writer.questions(part.items, part.lines);
-        break;
-      case "answer":
-        writer.answer(part.question, part.answer);
-        break;
-      case "note":
-        writer.note(part.text);
-        break;
+  for (const group of groupBySection(input.parts)) {
+    const startsPage = group[0].kind === "section" && (group[0].newPage ?? true);
+    const before = writer.doc.getNumberOfPages();
+    const render = () => {
+      if (!startsPage) writer.newPage();
+      group.forEach((part) => renderPart(writer, part));
+    };
+    render();
+    // Poucas linhas sobrando sozinhas na última página: apertar um pouco o texto da seção
+    // para que elas caibam na página anterior.
+    for (const k of [0.94, 0.88, 0.82]) {
+      const pages = writer.doc.getNumberOfPages() - before;
+      const tail = writer.y - TOP;
+      if (pages < 2 || tail > SHORT_TAIL) break;
+      for (let page = writer.doc.getNumberOfPages(); page > before; page--) writer.doc.deletePage(page);
+      writer.doc.setPage(before);
+      writer.k = k;
+      render();
+      writer.k = 1;
     }
   }
   writer.footers();
